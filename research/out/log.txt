@@ -1,75 +1,65 @@
-2026-12-15 23:27:14,737 INFO 5961 symbols
-2026-12-15 23:27:23,951 INFO daily bars for 5959 symbols
-2026-12-15 23:27:24,317 INFO 4668 candidate symbol-days over 60 days (135293 symbol-days in price range)
-2026-12-15 23:35:52,964 INFO shares outstanding for 1318
-2026-12-15 23:35:54,683 INFO 2026-09-22: 63 candidates, 62 events so far
-2026-12-15 23:35:56,110 INFO 2026-09-23: 61 candidates, 118 events so far
-2026-12-15 23:35:56,973 INFO 2026-09-24: 44 candidates, 161 events so far
-2026-12-15 23:35:58,118 INFO 2026-09-25: 52 candidates, 207 events so far
-2026-12-15 23:35:59,299 INFO 2026-09-28: 51 candidates, 255 events so far
-2026-12-15 23:36:00,509 INFO 2026-09-29: 52 candidates, 299 events so far
-2026-12-15 23:36:01,834 INFO 2026-09-30: 62 candidates, 352 events so far
-2026-12-15 23:36:03,293 INFO 2026-10-01: 59 candidates, 409 events so far
-2026-12-15 23:36:04,099 INFO 2026-10-02: 40 candidates, 447 events so far
-2026-12-15 23:36:05,592 INFO 2026-10-05: 68 candidates, 514 events so far
-2026-12-15 23:36:06,509 INFO 2026-10-06: 37 candidates, 551 events so far
-2026-12-15 23:36:07,640 INFO 2026-10-07: 49 candidates, 598 events so far
-2026-12-15 23:36:08,476 INFO 2026-10-08: 41 candidates, 637 events so far
-2026-12-15 23:36:09,319 INFO 2026-10-09: 43 candidates, 678 events so far
-2026-12-15 23:36:10,236 INFO 2026-10-12: 42 candidates, 717 events so far
-2026-12-15 23:36:11,227 INFO 2026-10-13: 46 candidates, 760 events so far
-2026-12-15 23:36:12,169 INFO 2026-10-14: 42 candidates, 799 events so far
-2026-12-15 23:36:13,568 INFO 2026-10-15: 74 candidates, 869 events so far
-2026-12-15 23:36:14,488 INFO 2026-10-16: 48 candidates, 910 events so far
-2026-12-15 23:36:15,779 INFO 2026-10-19: 56 candidates, 960 events so far
-2026-12-15 23:36:17,115 INFO 2026-10-20: 66 candidates, 1019 events so far
-2026-12-15 23:36:18,019 INFO 2026-10-21: 45 candidates, 1060 events so far
-2026-12-15 23:36:19,212 INFO 2026-10-22: 53 candidates, 1109 events so far
-2026-12-15 23:36:20,384 INFO 2026-10-23: 55 candidates, 1160 events so far
-2026-12-15 23:36:21,542 INFO 2026-10-26: 51 candidates, 1208 events so far
-2026-12-15 23:36:23,291 INFO 2026-10-27: 92 candidates, 1295 events so far
-2026-12-15 23:36:24,823 INFO 2026-10-28: 78 candidates, 1372 events so far
-2026-12-15 23:36:26,023 INFO 2026-10-29: 62 candidates, 1431 events so far
-2026-12-15 23:36:26,722 INFO 2026-10-30: 35 candidates, 1464 events so far
-2026-12-15 23:36:27,962 INFO 2026-11-02: 62 candidates, 1520 events so far
-2026-12-15 23:36:29,601 INFO 2026-11-03: 95 candidates, 1606 events so far
-2026-12-15 23:36:31,471 INFO 2026-11-04: 101 candidates, 1702 events so far
-2026-12-15 23:36:32,917 INFO 2026-11-05: 62 candidates, 1753 events so far
-2026-12-15 23:36:35,682 INFO 2026-11-06: 135 candidates, 1880 events so far
-2026-12-15 23:36:56,035 INFO 2026-11-09: 144 candidates, 2011 events so far
-2026-12-15 23:36:57,656 INFO 2026-11-10: 72 candidates, 2079 events so far
-2026-12-15 23:37:00,366 INFO 2026-11-11: 119 candidates, 2193 events so far
-2026-12-15 23:37:01,813 INFO 2026-11-12: 67 candidates, 2258 events so far
-2026-12-15 23:37:03,948 INFO 2026-11-13: 77 candidates, 2330 events so far
-2026-12-15 23:37:05,448 INFO 2026-11-16: 65 candidates, 2392 events so far
-2026-12-15 23:37:07,249 INFO 2026-11-17: 76 candidates, 2463 events so far
-2026-12-15 23:37:09,006 INFO 2026-11-18: 94 candidates, 2551 events so far
-2026-12-15 23:37:10,637 INFO 2026-11-19: 68 candidates, 2615 events so far
-2026-12-15 23:37:11,958 INFO 2026-11-20: 55 candidates, 2667 events so far
-2026-12-15 23:37:17,940 INFO 2026-11-23: 286 candidates, 2915 events so far
-2026-12-15 23:37:20,431 INFO 2026-11-24: 117 candidates, 3025 events so far
-2026-12-15 23:37:22,514 INFO 2026-11-25: 92 candidates, 3111 events so far
-2026-12-15 23:37:24,826 INFO 2026-11-27: 112 candidates, 3218 events so far
-2026-12-15 23:37:27,750 INFO 2026-11-30: 134 candidates, 3344 events so far
-2026-12-15 23:37:31,119 INFO 2026-12-01: 162 candidates, 3494 events so far
-2026-12-15 23:37:34,142 INFO 2026-12-02: 134 candidates, 3621 events so far
-2026-12-15 23:37:36,212 INFO 2026-12-03: 96 candidates, 3713 events so far
-2026-12-15 23:37:37,698 INFO 2026-12-04: 74 candidates, 3784 events so far
-2026-12-15 23:37:39,152 INFO 2026-12-07: 82 candidates, 3862 events so far
-2026-12-15 23:37:40,341 INFO 2026-12-08: 76 candidates, 3934 events so far
-2026-12-15 23:37:41,726 INFO 2026-12-09: 96 candidates, 4025 events so far
-2026-12-15 23:37:42,947 INFO 2026-12-10: 77 candidates, 4097 events so far
-2026-12-15 23:37:55,112 INFO 2026-12-11: 91 candidates, 4182 events so far
-2026-12-15 23:37:57,170 INFO 2026-12-14: 97 candidates, 4271 events so far
-Traceback (most recent call last):
-  File "/home/runner/work/penny-alert-bot/penny-alert-bot/research/backtest.py", line 265, in <module>
-    main()
-  File "/home/runner/work/penny-alert-bot/penny-alert-bot/research/backtest.py", line 236, in main
-    mb = bars(api, cands[d].keys(), "1Min", s_, e_)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/penny-alert-bot/penny-alert-bot/research/backtest.py", line 51, in bars
-    d = api._get(f"{DATA}/v2/stocks/bars", p)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/penny-alert-bot/penny-alert-bot/alertbot/alpaca.py", line 56, in _get
-    raise RuntimeError(f"Alpaca rejected the API keys (HTTP {r.status_code}). Check ALPACA_API_KEY/SECRET.")
-RuntimeError: Alpaca rejected the API keys (HTTP 403). Check ALPACA_API_KEY/SECRET.
+2026-12-15 23:38:34,029 INFO 5961 symbols
+2026-12-15 23:38:43,155 INFO daily bars for 5959 symbols
+2026-12-15 23:38:43,435 INFO 4668 candidate symbol-days over 60 days (135293 symbol-days in price range)
+2026-12-15 23:45:58,914 INFO shares outstanding for 1318
+2026-12-15 23:46:00,703 INFO 2026-09-22: 63 candidates, 62 events so far
+2026-12-15 23:46:01,969 INFO 2026-09-23: 61 candidates, 118 events so far
+2026-12-15 23:46:02,854 INFO 2026-09-24: 44 candidates, 161 events so far
+2026-12-15 23:46:03,966 INFO 2026-09-25: 52 candidates, 207 events so far
+2026-12-15 23:46:05,247 INFO 2026-09-28: 51 candidates, 255 events so far
+2026-12-15 23:46:06,357 INFO 2026-09-29: 52 candidates, 299 events so far
+2026-12-15 23:46:07,482 INFO 2026-09-30: 62 candidates, 352 events so far
+2026-12-15 23:46:08,687 INFO 2026-10-01: 59 candidates, 409 events so far
+2026-12-15 23:46:09,467 INFO 2026-10-02: 40 candidates, 447 events so far
+2026-12-15 23:46:10,817 INFO 2026-10-05: 68 candidates, 514 events so far
+2026-12-15 23:46:11,523 INFO 2026-10-06: 37 candidates, 551 events so far
+2026-12-15 23:46:12,514 INFO 2026-10-07: 49 candidates, 598 events so far
+2026-12-15 23:46:13,320 INFO 2026-10-08: 41 candidates, 637 events so far
+2026-12-15 23:46:14,096 INFO 2026-10-09: 43 candidates, 678 events so far
+2026-12-15 23:46:15,161 INFO 2026-10-12: 42 candidates, 717 events so far
+2026-12-15 23:46:16,069 INFO 2026-10-13: 46 candidates, 760 events so far
+2026-12-15 23:46:16,882 INFO 2026-10-14: 42 candidates, 799 events so far
+2026-12-15 23:46:18,163 INFO 2026-10-15: 74 candidates, 869 events so far
+2026-12-15 23:46:19,008 INFO 2026-10-16: 48 candidates, 910 events so far
+2026-12-15 23:46:20,236 INFO 2026-10-19: 56 candidates, 960 events so far
+2026-12-15 23:46:21,263 INFO 2026-10-20: 66 candidates, 1019 events so far
+2026-12-15 23:46:21,951 INFO 2026-10-21: 45 candidates, 1060 events so far
+2026-12-15 23:46:23,148 INFO 2026-10-22: 53 candidates, 1109 events so far
+2026-12-15 23:46:24,162 INFO 2026-10-23: 55 candidates, 1160 events so far
+2026-12-15 23:46:25,139 INFO 2026-10-26: 51 candidates, 1208 events so far
+2026-12-15 23:46:26,590 INFO 2026-10-27: 92 candidates, 1295 events so far
+2026-12-15 23:46:27,735 INFO 2026-10-28: 78 candidates, 1372 events so far
+2026-12-15 23:46:28,806 INFO 2026-10-29: 62 candidates, 1431 events so far
+2026-12-15 23:46:29,408 INFO 2026-10-30: 35 candidates, 1464 events so far
+2026-12-15 23:46:30,434 INFO 2026-11-02: 62 candidates, 1520 events so far
+2026-12-15 23:46:31,808 INFO 2026-11-03: 95 candidates, 1606 events so far
+2026-12-15 23:46:33,808 INFO 2026-11-04: 101 candidates, 1702 events so far
+2026-12-15 23:46:35,076 INFO 2026-11-05: 62 candidates, 1753 events so far
+2026-12-15 23:46:37,203 INFO 2026-11-06: 135 candidates, 1880 events so far
+2026-12-15 23:47:01,503 INFO 2026-11-09: 144 candidates, 2011 events so far
+2026-12-15 23:47:02,802 INFO 2026-11-10: 72 candidates, 2079 events so far
+2026-12-15 23:47:04,856 INFO 2026-11-11: 119 candidates, 2193 events so far
+2026-12-15 23:47:06,030 INFO 2026-11-12: 67 candidates, 2258 events so far
+2026-12-15 23:47:07,522 INFO 2026-11-13: 77 candidates, 2330 events so far
+2026-12-15 23:47:08,593 INFO 2026-11-16: 65 candidates, 2392 events so far
+2026-12-15 23:47:09,942 INFO 2026-11-17: 76 candidates, 2463 events so far
+2026-12-15 23:47:11,376 INFO 2026-11-18: 94 candidates, 2551 events so far
+2026-12-15 23:47:12,603 INFO 2026-11-19: 68 candidates, 2615 events so far
+2026-12-15 23:47:13,637 INFO 2026-11-20: 55 candidates, 2667 events so far
+2026-12-15 23:47:18,782 INFO 2026-11-23: 286 candidates, 2915 events so far
+2026-12-15 23:47:20,875 INFO 2026-11-24: 117 candidates, 3025 events so far
+2026-12-15 23:47:22,348 INFO 2026-11-25: 92 candidates, 3111 events so far
+2026-12-15 23:47:23,945 INFO 2026-11-27: 112 candidates, 3218 events so far
+2026-12-15 23:47:25,850 INFO 2026-11-30: 134 candidates, 3344 events so far
+2026-12-15 23:47:28,496 INFO 2026-12-01: 162 candidates, 3494 events so far
+2026-12-15 23:47:30,533 INFO 2026-12-02: 134 candidates, 3621 events so far
+2026-12-15 23:47:32,174 INFO 2026-12-03: 96 candidates, 3713 events so far
+2026-12-15 23:47:33,381 INFO 2026-12-04: 74 candidates, 3784 events so far
+2026-12-15 23:47:34,714 INFO 2026-12-07: 82 candidates, 3862 events so far
+2026-12-15 23:47:35,856 INFO 2026-12-08: 76 candidates, 3934 events so far
+2026-12-15 23:47:37,147 INFO 2026-12-09: 96 candidates, 4025 events so far
+2026-12-15 23:47:38,323 INFO 2026-12-10: 77 candidates, 4097 events so far
+2026-12-15 23:47:59,615 INFO 2026-12-11: 91 candidates, 4182 events so far
+2026-12-15 23:48:01,367 INFO 2026-12-14: 97 candidates, 4271 events so far
+2026-12-15 23:48:02,855 INFO 2026-12-15: 83 candidates, 4346 events so far
+2026-12-15 23:48:02,913 INFO done: 4346 events

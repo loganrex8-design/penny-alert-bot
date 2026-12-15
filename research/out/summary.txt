@@ -1,0 +1,1 @@
+days=60 first=2026-09-22 last=2026-12-15 universe_symbol_days=135293 candidates=4668 events=4346
