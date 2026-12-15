@@ -32,7 +32,7 @@ FOOTER = "Signal only, not a prediction. Do your own research."
 SEC_FEED = "https://www.sec.gov/cgi-bin/browse-edgar"
 SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 USASPENDING = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
-ATOM = "{http://www.w3.org/2005/Atom}"
+ATOM = "{*}"  # any namespace, so a small change in the feed format doesn't break parsing
 
 IMPORTANT_ITEMS = {
     "1.01": "Material agreement (often contracts, deals)",
@@ -162,7 +162,23 @@ def check_filings(state, api, by_cik, session=requests):
         params = {"action": "getcurrent", "type": form, "owner": "include", "count": 100, "output": "atom"}
         r = session.get(SEC_FEED, params=params, headers=sec_headers(), timeout=30)
         r.raise_for_status()
-        for f in parse_filings_feed(r.text):
+        parsed = parse_filings_feed(r.text)
+        # Saved so problems can be diagnosed from the repository without reading GitHub logs
+        state.setdefault("diag_filings", {})[form] = {
+            "status": r.status_code,
+            "bytes": len(r.text),
+            "entries": len(parsed),
+            "head": "" if parsed else r.text[:300],
+        }
+        if not parsed:
+            try:
+                raw = ET.fromstring(r.text).findall(f"{ATOM}entry")
+                state["diag_filings"][form]["raw_entries"] = len(raw)
+                if raw:
+                    state["diag_filings"][form]["first_title"] = raw[0].findtext(f"{ATOM}title")
+            except ET.ParseError as exc:
+                state["diag_filings"][form]["parse_error"] = str(exc)
+        for f in parsed:
             if f["accession"] in seen or f["form"] != form:
                 continue
             seen.add(f["accession"])
