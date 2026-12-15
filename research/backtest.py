@@ -49,7 +49,7 @@ def bars(api, symbols, timeframe, start, end):
                 p["page_token"] = token
             try:
                 d = api._get(f"{DATA}/v2/stocks/bars", p)
-            except requests.HTTPError as exc:
+            except (requests.HTTPError, RuntimeError) as exc:
                 log.warning("bars failed for chunk at %s: %s", chunk[0], str(exc)[:200])
                 break
             for s, b in (d.get("bars") or {}).items():
@@ -232,7 +232,7 @@ def main():
     for d in sorted(cands):
         day0 = datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=NY)
         s_ = (day0 + timedelta(hours=4)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        e_ = (day0 + timedelta(hours=20)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        e_ = min(day0 + timedelta(hours=20), end).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         mb = bars(api, cands[d].keys(), "1Min", s_, e_)
         nw = news_by_symbol(api, cands[d].keys(), (day0 - timedelta(days=1)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), e_)
         for sym, (pc, avg) in cands[d].items():
