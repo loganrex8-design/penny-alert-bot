@@ -8,15 +8,18 @@ Every SCAN_INTERVAL_SECONDS during market hours it:
 Run it with:  python -m alertbot.scanner
 Send a test message with:  python -m alertbot.scanner --test
 """
+import json
 import logging
+import os
 import re
 import sys
 import time
 from collections import deque
 from datetime import datetime, timedelta, timezone
 
-from . import config, discord
+from . import config, discord, halts, scorecard
 from .alpaca import Alpaca, in_price_range, last_price, prev_close
+from .context import NY, context_fields, fetch_notes, format_halt, load_json
 
 log = logging.getLogger("scanner")
 
@@ -135,7 +138,16 @@ class SpikeDetector:
         return alerts
 
 
-def format_alert(alert, names):
+def format_alert(alert, names, notes=None, now=None):
+    msg = _format_alert(alert, names)
+    extra, tags = context_fields(alert["symbol"], notes or {}, now)
+    if tags:
+        msg["title"] += " · " + " ".join(tags)
+    msg["fields"] = msg["fields"] + extra
+    return msg
+
+
+def _format_alert(alert, names):
     sym = alert["symbol"]
     name = names.get(sym, "")
     chart = f"https://www.tradingview.com/chart/?symbol={sym}"
@@ -207,12 +219,100 @@ def send_test():
     return ok
 
 
+DATA_DIR = "data"  # server-only files (not in git)
+SCORELOG_PATH = os.path.join(DATA_DIR, "scorelog_scan.json")
+META_PATH = os.path.join(DATA_DIR, "scanner_meta.json")
+
+
+def save_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
+class Extras:
+    """Halt alerts, catalyst/dilution notes and the scorecard, run alongside the main scan."""
+
+    def __init__(self, api):
+        self.api = api
+        self.notes, self.notes_at = {}, -1e9
+        self.halt_state, self.halts_at = {}, -1e9
+        self.score_log = load_json(SCORELOG_PATH, [])
+        self.fill_at = -1e9
+        self.meta = load_json(META_PATH, {})
+
+    def refresh_notes(self):
+        if not config.NOTES_URL or time.monotonic() - self.notes_at < 300:
+            return
+        self.notes_at = time.monotonic()
+        try:
+            self.notes = fetch_notes(config.NOTES_URL)
+        except Exception as exc:
+            log.warning("Could not load catalyst notes: %s", exc)
+
+    def halts(self, stocks, now):
+        """stocks = {sym: (name, snap)}. Nasdaq asks for at most one request per minute; we use 2 minutes."""
+        if not config.HALT_ALERTS or time.monotonic() - self.halts_at < 120:
+            return
+        self.halts_at = time.monotonic()
+        try:
+            events = halts.check_halts(halts.fetch_halts(), self.halt_state, stocks)
+        except Exception as exc:
+            log.warning("Halt feed failed: %s", exc)
+            return
+        for kind, h in events[:20]:
+            sym = h["IssueSymbol"]
+            if discord.send(config.DISCORD_WEBHOOK_URL, **format_halt(kind, h, stocks[sym], self.notes, now)) and kind != "halted":
+                self.record(sym, "halt_resumed", last_price(stocks[sym][1]), now)
+
+    def record(self, sym, kind, price, now):
+        scorecard.record(self.score_log, sym, kind, price, now)
+        save_json(SCORELOG_PATH, self.score_log)
+
+    def fill(self, snaps, now):
+        if time.monotonic() - self.fill_at < 300:
+            return
+        self.fill_at = time.monotonic()
+        try:
+            snaps = dict(snaps)
+            missing = [x for x in scorecard.pending_symbols(self.score_log) if x not in snaps]
+            if missing:
+                snaps.update(self.api.snapshots(missing))
+            scorecard.fill(self.score_log, snaps, now)
+            save_json(SCORELOG_PATH, self.score_log)
+        except Exception as exc:
+            log.warning("Scorecard update failed: %s", exc)
+
+    def weekly_scorecard(self, now):
+        """Friday after the close: post how each alert type did over the last 7 days."""
+        ny = now.astimezone(NY)
+        week = ny.strftime("%G-W%V")
+        if ny.weekday() != 4 or (ny.hour, ny.minute) < (16, 15) or self.meta.get("scorecard_week") == week:
+            return
+        self.notes_at = -1e9
+        self.refresh_notes()
+        since = (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        entries = self.score_log + list(self.notes.get("scorelog", []))
+        discord.send(
+            config.DISCORD_WEBHOOK_URL,
+            "📈 Alert scorecard: last 7 days",
+            scorecard.format_summary(scorecard.summarize(entries, since), 7),
+            color=discord.BLUE,
+            footer="Past results don't guarantee future ones. Use this to tune settings, not to predict.",
+        )
+        self.meta["scorecard_week"] = week
+        save_json(META_PATH, self.meta)
+
+
 def run():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     if not config.DISCORD_WEBHOOK_URL:
         sys.exit("DISCORD_WEBHOOK_URL is not set. See the setup guide.")
     api = Alpaca()
     detector = SpikeDetector()
+    extras = Extras(api)
     universe, universe_day, errors, warned = {}, None, 0, False
 
     while True:
@@ -220,6 +320,7 @@ def run():
         try:
             clock = api.clock()
             if not clock.get("is_open"):
+                extras.weekly_scorecard(datetime.now(timezone.utc))
                 next_open = parse_ts(clock.get("next_open"))
                 wait = 300
                 if next_open:
@@ -238,17 +339,21 @@ def run():
                         config.DISCORD_WEBHOOK_URL,
                         "🟢 Scanner online",
                         f"Market is open. Watching {len(universe):,} stocks priced "
-                        f"${config.MIN_PRICE:.2f} to ${config.MAX_PRICE:.2f}.",
+                        f"${config.MIN_PRICE:.2f} to ${config.MAX_PRICE:.2f}, every minute.",
                         color=discord.GREY,
                     )
 
+            extras.refresh_notes()
             snaps = api.snapshots(universe.keys())
             now = datetime.now(timezone.utc)
             sent = 0
             for sym, snap in snaps.items():
                 for alert in detector.update(sym, snap, now):
-                    discord.send(config.DISCORD_WEBHOOK_URL, **format_alert(alert, universe))
+                    if discord.send(config.DISCORD_WEBHOOK_URL, **format_alert(alert, universe, extras.notes, now)):
+                        extras.record(sym, alert["type"], alert["price"], now)
                     sent += 1
+            extras.halts({s: (universe.get(s, ""), snap) for s, snap in snaps.items()}, now)
+            extras.fill(snaps, now)
             log.info("Scanned %d stocks, %d alerts, %.1fs", len(snaps), sent, time.monotonic() - loop_start)
             errors, warned = 0, False
         except Exception as exc:  # keep running no matter what; systemd also restarts us

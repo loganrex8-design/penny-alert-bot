@@ -108,5 +108,9 @@ HOT_KEYWORDS = _list(
     "buyback,Department of Defense,DoD,Army,Navy,Air Force,NASA,patent,uplisting",
 )
 
+# Where the server scanner reads catalyst/dilution notes found by the GitHub checks (public repo file).
+GITHUB_REPO = _str("GITHUB_REPO", "loganrex8-design/penny-alert-bot")
+NOTES_URL = _str("NOTES_URL", f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/state/state.json")
+
 ALPACA_DATA_URL = "https://data.alpaca.markets"
 ALPACA_TRADING_URL = _str("ALPACA_TRADING_URL", "https://paper-api.alpaca.markets")

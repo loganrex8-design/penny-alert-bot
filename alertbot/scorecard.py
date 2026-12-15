@@ -20,6 +20,7 @@ KEEP_DAYS = 35
 LABELS = {
     "big_move": "🚀 Up 15/20/40% today",
     "jump": "⚡ Jump since last check",
+    "volume_spike": "📊 1-minute volume spike",
     "surge": "📊 Heavy volume",
     "halt_resumed": "⏯️ Halt resumed",
     "filing": "📄 SEC filing",

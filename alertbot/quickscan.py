@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 from . import config, discord, halts, scorecard
 from .alpaca import Alpaca, last_price, prev_close
+from .context import context_fields, format_halt, load_json
 from .scanner import FOOTER, parse_ts, scan_snapshots
 
 log = logging.getLogger("quickscan")
@@ -29,6 +30,7 @@ NY = ZoneInfo("America/New_York")
 SESSION_MINUTES = 390  # 9:30 AM to 4:00 PM Eastern
 MAX_ALERTS_PER_RUN = 20
 QUICK_FOOTER = FOOTER + " Checked every few minutes, not live."
+
 
 
 def load_state(path=STATE_PATH):
@@ -107,24 +109,6 @@ def evaluate(stocks, state, day, fraction):
     return alerts
 
 
-def context_fields(sym, notes, now=None):
-    """'Catalyst confirmed' and dilution notes for a symbol, from what the scheduled checks found."""
-    now = now or datetime.now(timezone.utc)
-    fields, tags = [], []
-    since = (now.astimezone(NY) - timedelta(days=1)).strftime("%Y-%m-%d")
-    cats = [c for c in (notes.get("catalysts") or {}).get(sym, []) if c.get("day", "") >= since]
-    if cats:
-        tags.append("✅ catalyst")
-        fields.append(("✅ Catalyst confirmed", "\n".join(f"{c['what']} ({c['day']})" for c in cats[-3:]), False))
-    else:
-        fields.append(("Catalyst", "No news or filing found yet. Moves without news often fade fast.", False))
-    dil = (notes.get("dilution") or {}).get(sym)
-    if dil:
-        tags.append("⚠️ dilution")
-        fields.append(("⚠️ Dilution risk", f"{dil['what']} ({dil['day']})", False))
-    return fields, tags
-
-
 def format_alert(a, notes=None, now=None):
     sym = a["symbol"]
     chart = f"https://www.tradingview.com/chart/?symbol={sym}"
@@ -143,41 +127,6 @@ def format_alert(a, notes=None, now=None):
         title += " · " + " ".join(tags)
     return dict(title=title, description=a.get("name", ""), fields=fields + extra, color=color, url=chart,
                 footer=QUICK_FOOTER)
-
-
-def format_halt(kind, h, stock, notes=None, now=None):
-    sym = h.get("IssueSymbol")
-    name, snap = stock
-    price, pc = last_price(snap), prev_close(snap)
-    pct = (price - pc) / pc * 100 if price and pc else None
-    reason = halts.reason_text(h.get("ReasonCode"))
-    if kind == "halted":
-        title, color = f"⏸️ ${sym} HALTED ({h.get('ReasonCode') or '?'})", discord.GREY
-    else:
-        title, color = f"⏯️ ${sym} trading resumes", discord.PURPLE
-    fields = [
-        ("Reason", reason, False),
-        ("Last price", f"${price:.4g}" if price else "n/a", True),
-        ("Change today", f"{pct:+.1f}%" if pct is not None else "n/a", True),
-        ("Halted at (ET)", f"{h.get('HaltDate', '')} {h.get('HaltTime', '')}".strip(), True),
-    ]
-    if h.get("PauseThresholdPrice"):
-        fields.append(("Pause price", h["PauseThresholdPrice"], True))
-    if h.get("ResumptionTradeTime"):
-        fields.append(("Resumes (ET)", f"{h.get('ResumptionDate', '')} {h['ResumptionTradeTime']}".strip(), True))
-    extra, tags = context_fields(sym, notes or {}, now)
-    if tags:
-        title += " · " + " ".join(tags)
-    return dict(title=title, description=name, fields=fields + extra, color=color,
-                url=f"https://www.tradingview.com/chart/?symbol={sym}", footer=QUICK_FOOTER)
-
-
-def load_json(path, default):
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return default
 
 
 def main():
@@ -218,7 +167,7 @@ def main():
             log.exception("Halt feed failed")
     for kind, h in halt_events[:MAX_ALERTS_PER_RUN]:
         sym = h["IssueSymbol"]
-        if discord.send(config.DISCORD_WEBHOOK_URL, **format_halt(kind, h, stocks[sym], notes, now)) and kind != "halted":
+        if discord.send(config.DISCORD_WEBHOOK_URL, **format_halt(kind, h, stocks[sym], notes, now, QUICK_FOOTER)) and kind != "halted":
             scorecard.record(score_log, sym, "halt_resumed", last_price(stocks[sym][1]), now)
 
     for a in alerts[:MAX_ALERTS_PER_RUN]:
