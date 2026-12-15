@@ -25,6 +25,10 @@ log = logging.getLogger("scanner")
 
 EXCHANGES = {"NASDAQ", "NYSE", "AMEX", "ARCA", "BATS"}
 SKIP_NAME_RE = re.compile(r"\b(warrants?|units?|rights?)\b", re.IGNORECASE)
+# Leveraged/inverse ETFs, ETNs and funds aren't penny stocks and swamp the alerts
+FUND_NAME_RE = re.compile(
+    r"\b(ETF|ETN|ETP|fund|leveraged|inverse|daily target|ultra ?pro|ultra ?short|[1-9](\.\d+)?x)\b", re.IGNORECASE
+)
 FOOTER = "Signal only, not a prediction. Free IEX data sees only part of all trading volume."
 
 
@@ -191,6 +195,8 @@ def scan_snapshots(api):
         if not sym or "/" in sym or "." in sym:
             continue
         if config.SKIP_WARRANTS_UNITS_RIGHTS and SKIP_NAME_RE.search(name):
+            continue
+        if config.SKIP_FUNDS and FUND_NAME_RE.search(name):
             continue
         candidates[sym] = name
     log.info("Checking prices for %d listed stocks...", len(candidates))

@@ -160,10 +160,10 @@ class ScorecardTests(unittest.TestCase):
 
 class QuickScanStateTests(unittest.TestCase):
     def test_new_day_keeps_halts(self):
-        st = {"day": "2026-12-14", "halts": {"k": "halted"}, "levels": {"A": 15}}
+        st = {"day": "2026-12-14", "halts": {"k": "halted"}, "alerted": {"A": 15}, "sent_today": 9}
         quickscan.evaluate({}, st, "2026-12-15", 0.5)
         self.assertEqual(st["halts"], {"k": "halted"})
-        self.assertEqual(st["levels"], {})
+        self.assertEqual((st["alerted"], st["sent_today"]), ({}, 0))
 
 
 if __name__ == "__main__":

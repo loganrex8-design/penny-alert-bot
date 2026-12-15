@@ -110,6 +110,10 @@ class SpikeDetectorTests(unittest.TestCase):
         self.assertTrue(scanner.SKIP_NAME_RE.search("Acme Units"))
         self.assertFalse(scanner.SKIP_NAME_RE.search("United Microelectronics"))
         self.assertFalse(scanner.SKIP_NAME_RE.search("Bright Minds Biosciences"))
+        self.assertTrue(scanner.FUND_NAME_RE.search("Defiance Daily Target 2x Long LEU ETF"))
+        self.assertTrue(scanner.FUND_NAME_RE.search("T-Rex 2X Long WULF Daily Target"))
+        self.assertFalse(scanner.FUND_NAME_RE.search("Xenetic Biosciences Inc"))
+        self.assertFalse(scanner.FUND_NAME_RE.search("Nexgel Inc"))
 
 
 class UniverseTests(unittest.TestCase):
@@ -120,6 +124,8 @@ class UniverseTests(unittest.TestCase):
             {"symbol": "BIG", "name": "Big Inc", "tradable": True, "exchange": "NYSE"},
             {"symbol": "OTCX", "name": "Otc Inc", "tradable": True, "exchange": "OTC"},
             {"symbol": "PENYW", "name": "Penny Inc Warrants", "tradable": True, "exchange": "NASDAQ"},
+            {"symbol": "NBIX", "name": "Tradr 2X Long NBIS Daily ETF", "tradable": True, "exchange": "BATS"},
+            {"symbol": "FUND", "name": "Some Income Fund", "tradable": True, "exchange": "NYSE"},
         ]
         api.snapshots.side_effect = lambda syms: {s: {"prevDailyBar": {"c": 2.0 if s != "BIG" else 150}} for s in syms}
         self.assertEqual(scanner.build_universe(api), {"PENY": "Penny Inc"})

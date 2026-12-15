@@ -5,10 +5,22 @@ Everything runs on GitHub's servers. You only use your web browser.
 ## What runs
 | Job | How often | Alerts on |
 |---|---|---|
-| **Price scan** | Every 5 minutes during market hours (GitHub can run a few minutes late) | Stocks $0.20 to $5 that cross +15%, +20% or +40% today; jump 8%+ since the last check; or trade unusually heavy volume while rising |
+| **Price scan ("top picks")** | Every 5 minutes during market hours | The best-scoring movers among stocks $1 to $5, at most 20 a day (see below) |
 | **Trading halts** | Every 5 minutes during market hours | A stock in your price range is halted (with the reason) or resumes trading |
 | **Scheduled checks** | Every 15 minutes, around the clock | New SEC filings (8-K, 6-K), **dilution warnings** (S-1, S-3, 424B prospectuses, 8-K Item 3.02), news headlines, new federal contracts won by public companies |
 | **Weekly scorecard** | Fridays after the close | How each alert type actually did: average % change 15 minutes, 1 hour and at the close after the alert, and how often it went up |
+
+## How price alerts are picked
+Every 5 minutes, each stock priced $1 to $5 that's up at least 15% today (or 8%+ since the last check) gets a **score**:
+
+- **+1 point per 1% gained today** (counts up to 100)
+- **+15 points each time volume doubles** versus normal for that time of day (2x normal = 15, 4x = 30, 8x = 45)
+- **+25 points** if it had news, an SEC filing or a contract in the last day
+- **−30 points** if it filed to sell new shares in the last 30 days
+
+It needs a **score of 50 or more**, and at least $25,000 traded on IEX today, so you can get in and out. You get **one alert per stock per day**, plus one "🔁 still running" follow-up if it later passes +40%. The bot stops at **20 price alerts a day**, and sends the best scores first. Halt alerts are only sent for stocks that are up 10%+ today. Leveraged ETFs and funds are skipped.
+
+Examples: +25% on 8x volume scores 70 ✅. +40% on normal volume scores 40 ❌ (no buyers behind it). +30% with news on normal volume scores 59 ✅.
 
 ## Reading an alert
 - **✅ catalyst** in the title: the same stock had news, an SEC filing or a contract in the last day. The details are in the alert.
@@ -53,6 +65,11 @@ Repository → **Settings** → **Secrets and variables** → **Actions** → **
 | `MIN_CONTRACT_USD` | `1000000` | Smallest government contract to alert on |
 | `CONTRACTS_PENNY_ONLY` | `false` | `true` = only contracts won by stocks in your price range |
 | `HALT_ALERTS` | `true` | `false` turns halt alerts off |
+| `MAX_PRICE_ALERTS_PER_DAY` | `20` | Most price alerts in one day |
+| `MIN_SCORE` | `50` | Higher = fewer, stronger alerts |
+| `PICK_MIN_PRICE` | `1.00` | No price alerts below this price |
+| `MIN_IEX_DOLLAR_VOLUME` | `25000` | Minimum dollars traded today on IEX |
+| `HALT_MIN_PCT_TODAY` | `10` | Only alert halts on stocks up at least this % |
 
 To see the scorecard any time: **Actions** tab → **Weekly alert scorecard** → **Run workflow**.
 

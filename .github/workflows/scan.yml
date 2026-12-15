@@ -40,6 +40,11 @@ jobs:
           MIN_DAY_VOLUME: ${{ vars.MIN_DAY_VOLUME }}
           MIN_SURGE_PCT_TODAY: ${{ vars.MIN_SURGE_PCT_TODAY }}
           HALT_ALERTS: ${{ vars.HALT_ALERTS }}
+          MAX_PRICE_ALERTS_PER_DAY: ${{ vars.MAX_PRICE_ALERTS_PER_DAY }}
+          MIN_SCORE: ${{ vars.MIN_SCORE }}
+          PICK_MIN_PRICE: ${{ vars.PICK_MIN_PRICE }}
+          MIN_IEX_DOLLAR_VOLUME: ${{ vars.MIN_IEX_DOLLAR_VOLUME }}
+          HALT_MIN_PCT_TODAY: ${{ vars.HALT_MIN_PCT_TODAY }}
         run: python -m alertbot.quickscan
       - name: Save what was already alerted on
         if: always()

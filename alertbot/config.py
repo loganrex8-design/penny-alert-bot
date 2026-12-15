@@ -64,6 +64,7 @@ SEC_USER_AGENT = _str("SEC_USER_AGENT")
 MIN_PRICE = _float("MIN_PRICE", 0.20)
 MAX_PRICE = _float("MAX_PRICE", 5.00)
 SKIP_WARRANTS_UNITS_RIGHTS = _bool("SKIP_WARRANTS_UNITS_RIGHTS", True)
+SKIP_FUNDS = _bool("SKIP_FUNDS", True)  # leveraged ETFs, ETNs, funds
 
 # --- Real-time scanner triggers ----------------------------------------------
 SCAN_INTERVAL_SECONDS = _int("SCAN_INTERVAL_SECONDS", 60)
@@ -89,6 +90,17 @@ VOLUME_SURGE_MULTIPLIER = _float("VOLUME_SURGE_MULTIPLIER", 4)
 MIN_DAY_VOLUME = _int("MIN_DAY_VOLUME", 20000)
 # ...and the stock up at least this many % today.
 MIN_SURGE_PCT_TODAY = _float("MIN_SURGE_PCT_TODAY", 5)
+
+# --- "Top picks" filters for the quick scan (aim: 10-20 price alerts a day) ---
+MAX_PRICE_ALERTS_PER_DAY = _int("MAX_PRICE_ALERTS_PER_DAY", 20)
+# Score = % up today (max 100) + 15 per doubling of volume vs normal + 25 if news/filing - 30 if dilution filing
+MIN_SCORE = _float("MIN_SCORE", 50)
+# Skip price alerts on stocks under this price (sub-$1 moves were mostly untradeable on day one)
+PICK_MIN_PRICE = _float("PICK_MIN_PRICE", 1.00)
+# Skip stocks with less than this many dollars traded today on IEX (IEX is only a few % of all volume)
+MIN_IEX_DOLLAR_VOLUME = _float("MIN_IEX_DOLLAR_VOLUME", 25000)
+# Only send halt alerts for stocks up at least this % today (or already alerted)
+HALT_MIN_PCT_TODAY = _float("HALT_MIN_PCT_TODAY", 10)
 
 # --- Scheduled checks (GitHub Actions) ---------------------------------------
 FILING_FORMS = _list("FILING_FORMS", "8-K,6-K,S-1,S-1/A,F-1,S-3,F-3,424B3,424B4,424B5")
