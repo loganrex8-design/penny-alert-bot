@@ -100,16 +100,30 @@
     "what": "News: B. Riley Lowers Price Target on Applied Optoelectronics"
    }
   ],
+  "AAPG": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "AAPL": [
    {
     "day": "2026-12-15",
     "what": "News: Apple Launches Apple Intelligence in China with Alibaba Integration"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Apple Begins Shipping Mac Mini Assembled in Houston"
    }
   ],
   "ABBV": [
    {
     "day": "2026-12-15",
     "what": "News: AbbVie Launches New BOTOX Cosmetic Campaign"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Wall Street Analysts Update Ratings and Price Targets for AbbVie"
    }
   ],
   "ABG": [
@@ -128,12 +142,22 @@
    {
     "day": "2026-12-15",
     "what": "News: Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
    }
   ],
   "ABT": [
    {
     "day": "2026-12-15",
     "what": "News: Morgan Stanley Resumes Coverage of Abbott Laboratories"
+   }
+  ],
+  "ABVX": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "AC": [
@@ -246,10 +270,34 @@
     "what": "News: AGCO Foundation and CEJA Launch EU Farmers' Wellbeing and Resilience Initiative"
    }
   ],
+  "AHG": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "AIB": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
+  "AIN": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
   "ALAB": [
    {
     "day": "2026-12-15",
     "what": "News: Piper Sandler Initiates Coverage on Astera Labs with Overweight Rating"
+   }
+  ],
+  "ALBBV": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Bank of \u00c5land Raises Long-Term Profitability Target"
    }
   ],
   "ALBOA": [
@@ -346,6 +394,12 @@
     "what": "News: ICORP Sarl Acquires 22.47% Stake in Angus Energy plc"
    }
   ],
+  "ANIP": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 1.02, 2.03, 9.01)"
+   }
+  ],
   "ANORA": [
    {
     "day": "2026-12-15",
@@ -438,6 +492,24 @@
     "what": "News: Aspo Applies for ESL Shipping Group Listing and Announces Name Change"
    }
   ],
+  "ASST": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01)"
+   }
+  ],
+  "ASTL": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "ATCO.A": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Atlas Copco Receives Analyst Downgrade"
+   }
+  ],
   "ATH.PRA": [
    {
     "day": "2026-12-15",
@@ -498,10 +570,28 @@
     "what": "News: Auddia Announces Exclusive Agreement to Market AI Computing Capacity on Texas Ranchland"
    }
   ],
+  "AVAL": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "AVAV": [
    {
     "day": "2026-12-15",
     "what": "News: AeroVironment's P550\u2122 System Completes MOSA Verification for U.S. Army"
+   }
+  ],
+  "AVBC": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
+   }
+  ],
+  "AVCRF": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "AVGO": [
@@ -522,10 +612,24 @@
     "what": "News: BofA Adjusts Price Target on Avantor to $15 From $18, Keeps Neutral Rating"
    }
   ],
+  "AXP": [
+   {
+    "day": "2026-12-15",
+    "what": "News: American Express Partners with National Society of Accountants for New Business Card"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: American Express Agrees to $180 Million Settlement in Antitrust Class Actions"
+   }
+  ],
   "AZN": [
    {
     "day": "2026-12-15",
     "what": "News: AstraZeneca to Acquire Rhythm Pharmaceuticals for Up to $11.2 Billion"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "AZZ": [
@@ -592,12 +696,22 @@
    {
     "day": "2026-12-15",
     "what": "News: Deutsche Bank Upgrades Brookfield Asset Management to Buy"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
    }
   ],
   "BAT": [
    {
     "day": "2026-12-15",
     "what": "News: Eurobattery Minerals AB Announces Intention to Convene Extraordinary General Meeting"
+   }
+  ],
+  "BAYN": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Lung Cancer Research Foundation and Bayer Announce New Research Awards"
    }
   ],
   "BB": [
@@ -688,6 +802,12 @@
     "what": "News: National Bank Downgrades Brookfield Infrastructure Partners to Sector Perform"
    }
   ],
+  "BITTI": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Bittium Biosignals Makes Recommended Cash Public Takeover Bid for Zenicor Medical Systems"
+   }
+  ],
   "BJ": [
    {
     "day": "2026-12-15",
@@ -704,12 +824,28 @@
    {
     "day": "2026-12-15",
     "what": "News: Eldridge Capital Management Provides \u20ac76 Million Loan to BlackRock Real Estate"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: BlackRock Outlook on Emerging Market Bonds"
    }
   ],
   "BLLN": [
    {
     "day": "2026-12-15",
     "what": "News: BillionToOne Launches Northstar Clear\u2122 Molecular Residual Disease Test"
+   }
+  ],
+  "BMA": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "BMHL": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "BMIN": [
@@ -748,6 +884,12 @@
     "what": "News: BlueNord Announces Share Issue to Strengthen Balance Sheet Ahead of ConocoPhillips Acquisition"
    }
   ],
+  "BNTX": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "BO": [
    {
     "day": "2026-12-15",
@@ -770,6 +912,16 @@
    {
     "day": "2026-12-15",
     "what": "News: BOS Intelligent Robotics Division Receives $440,000 in Follow-On Orders"
+   }
+  ],
+  "BP": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "BPAI": [
@@ -806,6 +958,12 @@
     "what": "News: Bruker Receives FDA Clearance for Bruker Wave\u2122 Rapid AST System"
    }
   ],
+  "BSBK": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
+   }
+  ],
   "BSE": [
    {
     "day": "2026-12-15",
@@ -818,10 +976,22 @@
     "what": "News: Basilea and CARB-X Enter Strategic Collaboration Framework to Strengthen Antibiotic Innovation"
    }
   ],
+  "BSRR": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02)"
+   }
+  ],
   "BT.A": [
    {
     "day": "2026-12-15",
     "what": "News: BT and Nokia expand strategic partnership"
+   }
+  ],
+  "BTQ": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "BURU": [
@@ -830,10 +1000,22 @@
     "what": "News: NYSE American Initiates Delisting Procedure for Nuburu"
    }
   ],
+  "BUSE": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
   "BWLK": [
    {
     "day": "2026-12-15",
     "what": "News: Boardwalktech Partners with IBM to Automate Controls Testing and Monitoring"
+   }
+  ],
+  "BX": [
+   {
+    "day": "2026-12-15",
+    "what": "News: LODAS Markets Announces Secondary Market Auctions for Blackstone Private Credit Fund"
    }
   ],
   "BXP": [
@@ -924,6 +1106,12 @@
     "what": "News: Wells Fargo Adjusts Price Target on Casey's General Stores to $815"
    }
   ],
+  "CAT": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Caterpillar Inc. Maintains Quarterly Dividend"
+   }
+  ],
   "CAT31": [
    {
     "day": "2026-12-15",
@@ -966,6 +1154,18 @@
     "what": "News: CareDx Announces New AlloHeme\u2122 Data at ASH 2026"
    }
   ],
+  "CEG": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Constellation Energy Price Target to $400"
+   }
+  ],
+  "CENX": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 7.01, 9.01)"
+   }
+  ],
   "CGNX": [
    {
     "day": "2026-12-15",
@@ -984,16 +1184,40 @@
     "what": "News: Charter Communications Plans to Stop $200 Million Annual Lakers Rights Payments and Wind Down SportsNet"
    }
   ],
+  "CHYM": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 9.01)"
+   }
+  ],
   "CIG": [
    {
     "day": "2026-12-15",
     "what": "News: CI Games Announces Lords of the Fallen II Expansion for 2028"
    }
   ],
+  "CIIT": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 2.02, 9.01)"
+   }
+  ],
   "CISC": [
    {
     "day": "2026-12-15",
     "what": "News: Ciscom Corp. Reports Continued Revenue Growth and Improved Profitability for November 2026"
+   }
+  ],
+  "CISS": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "CLBT": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Cellebrite Launches the Cellebrite Foundation"
    }
   ],
   "CLDX": [
@@ -1038,12 +1262,26 @@
    {
     "day": "2026-12-15",
     "what": "News: Chipotle Mexican Grill Authorizes $1.30 Billion Share Repurchase Program"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01)"
    }
   ],
   "CMND": [
    {
     "day": "2026-12-15",
     "what": "News: Clearmind Medicine Highlights U.S. Senate Appropriations Committee Directives Supporting Psychedelic Research"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "CMPR": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.07)"
    }
   ],
   "CMS": [
@@ -1058,10 +1296,22 @@
     "what": "News: Centene Foundation and Health Net Participate in 'Keep What Matters' Philanthropic Campaign"
    }
   ],
+  "CNL": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "CO": [
    {
     "day": "2026-12-15",
     "what": "News: Groupe Plesio (Casino Group) Announces Debt Repayment by Subsidiary Quatrim"
+   }
+  ],
+  "COCP": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
    }
   ],
   "CODX": [
@@ -1070,10 +1320,22 @@
     "what": "News: Co-Diagnostics Establishes Cross-Regional Technology-Sharing Ecosystem for International Joint Ventures"
    }
   ],
+  "COF": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
   "COGT": [
    {
     "day": "2026-12-15",
     "what": "News: Cogent Biosciences Submits IND Application for CGT1145"
+   }
+  ],
+  "COP": [
+   {
+    "day": "2026-12-15",
+    "what": "News: ConocoPhillips and Other Major Oil Companies Under Investigation by US Lawmakers"
    }
   ],
   "COR": [
@@ -1092,6 +1354,16 @@
    {
     "day": "2026-12-15",
     "what": "News: Cosmos Health Reports 38% Month-Over-Month Growth in November U.S. E-Commerce Sales"
+   }
+  ],
+  "COST": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Daiwa Securities Raises Costco Wholesale Price Target"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Japanese Haircare Brand &honey Launches New Product Set at Costco"
    }
   ],
   "CRBG": [
@@ -1134,12 +1406,28 @@
    {
     "day": "2026-12-15",
     "what": "News: CrowdStrike Receives AV-Comparatives Approved Business Product Award"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Open Secure AI Alliance Expands to Over 300 Members"
    }
   ],
   "CRWV": [
    {
     "day": "2026-12-15",
     "what": "News: New Street Initiates Coverage on CoreWeave With Buy Rating"
+   }
+  ],
+  "CSBR": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 2.02, 9.01)"
+   }
+  ],
+  "CSCO": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Cisco Establishes AI Research Consortium and Appoints Chief AI Advisor"
    }
   ],
   "CSGP": [
@@ -1202,6 +1490,18 @@
     "what": "News: Barclays Downgrades CubeSmart to Equalweight"
    }
   ],
+  "CURR": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "CVS": [
+   {
+    "day": "2026-12-15",
+    "what": "News: CVS Health Releases Study on Weather-Based Patient Outreach"
+   }
+  ],
   "CVX": [
    {
     "day": "2026-12-15",
@@ -1230,6 +1530,12 @@
     "what": "News: Flamingo Las Vegas Celebrates 80th Anniversary with Historical Exhibit and Enhancements"
    }
   ],
+  "CZZL": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "D": [
    {
     "day": "2026-12-15",
@@ -1240,6 +1546,12 @@
     "what": "News: Morgan Stanley Adjusts Dominion Energy Price Target"
    }
   ],
+  "DAKT": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
+   }
+  ],
   "DAL": [
    {
     "day": "2026-12-14",
@@ -1248,6 +1560,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Delta Connection Aircraft Involved in Ground Collision at JFK"
+   }
+  ],
+  "DASH": [
+   {
+    "day": "2026-12-15",
+    "what": "News: DoorDash and American Airlines Announce Partnership for AAdvantage Miles"
    }
   ],
   "DB": [
@@ -1288,6 +1606,10 @@
    {
     "day": "2026-12-15",
     "what": "News: DEFSEC Technologies Inc. Reports Fiscal 2026 Financial Results"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "DFTX": [
@@ -1300,6 +1622,10 @@
    {
     "day": "2026-12-15",
     "what": "News: Wells Fargo Adjusts Price Target on Dollar General to $130 From $125"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Vinci Concessions CEO Proposes Contract Extensions to Offset Tax Impacts"
    }
   ],
   "DGX": [
@@ -1330,6 +1656,22 @@
    {
     "day": "2026-12-15",
     "what": "News: JPMorgan Upgrades HF Sinclair to Overweight"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
+   }
+  ],
+  "DIS": [
+   {
+    "day": "2026-12-15",
+    "what": "News: BofA Securities Raises Price Target on The Walt Disney Company"
+   }
+  ],
+  "DJT": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.07, 7.01, 9.01)"
    }
   ],
   "DLO": [
@@ -1342,6 +1684,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Barclays Upgrades Digital Realty Trust to Overweight"
+   }
+  ],
+  "DMAA": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 2.03, 9.01)"
    }
   ],
   "DOLE": [
@@ -1366,6 +1714,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Barclays Upgrades DiamondRock Hospitality to Overweight"
+   }
+  ],
+  "DRTS": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Alpha Tau Medical to Present at the J.P. Morgan 2027 Healthcare Conference"
    }
   ],
   "DTC": [
@@ -1404,6 +1758,12 @@
     "what": "News: Goldman Sachs Adjusts Devon Energy Price Target to $50"
    }
   ],
+  "DYNR": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
+   }
+  ],
   "ECR": [
    {
     "day": "2026-12-15",
@@ -1440,10 +1800,26 @@
     "what": "News: European Green Transition Issues Positive Year-End Update"
    }
   ],
+  "EH": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "EHC": [
    {
     "day": "2026-12-15",
     "what": "News: Encompass Health CEO Mark Tarr to Retire in May 2027; COO Patrick Tuer Named Successor"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 9.01)"
+   }
+  ],
+  "EHGO": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "EIX": [
@@ -1470,10 +1846,38 @@
     "what": "News: elumeo SE Reports Progress in Share Buy-Back Programme"
    }
   ],
+  "ELE": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "ELMT": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
+   }
+  ],
+  "ELVA": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "ENEA": [
    {
     "day": "2026-12-15",
     "what": "News: Enea Reports Share Buybacks for December 7\u201311, 2026"
+   }
+  ],
+  "ENSC": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.07, 8.01, 9.01)"
    }
   ],
   "ENTRA": [
@@ -1510,12 +1914,24 @@
    {
     "day": "2026-12-15",
     "what": "News: Barclays Upgrades Equinix to Overweight"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Equinix Supports Amogy Ammonia-to-Power Pilot in Singapore"
    }
   ],
   "EQNR": [
    {
     "day": "2026-12-15",
     "what": "News: Equinor ASA: Share Buy-Back Transactions"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "EQT": [
@@ -1558,6 +1974,12 @@
     "what": "News: Evaxion Unveils Novel Cancer Antigen Targets from the Dark Genome"
    }
   ],
+  "EVLI": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Inderes Downgrades Evli Plc Rating"
+   }
+  ],
   "EVR": [
    {
     "day": "2026-12-15",
@@ -1574,6 +1996,12 @@
    {
     "day": "2026-12-15",
     "what": "News: ExGen Resources Reports Updated Pre-Feasibility Study Results for Empire Project"
+   }
+  ],
+  "F": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 2.03, 9.01)"
    }
   ],
   "FA": [
@@ -1598,6 +2026,10 @@
    {
     "day": "2026-12-15",
     "what": "News: First Bancorp Declares Cash Dividend"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
    }
   ],
   "FCPT": [
@@ -1680,6 +2112,12 @@
     "what": "News: Fuller, Smith & Turner PLC Announces Share Buyback and Program Extension"
    }
   ],
+  "FTEK": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02)"
+   }
+  ],
   "FUSE": [
    {
     "day": "2026-12-15",
@@ -1692,6 +2130,12 @@
     "what": "News: Futu Appoints Ginnie Ding as Global Ambassador"
    }
   ],
+  "G": [
+   {
+    "day": "2026-12-15",
+    "what": "News: DZ Bank Adjusts Fair Value for Generali"
+   }
+  ],
   "G5EN": [
    {
     "day": "2026-12-15",
@@ -1702,6 +2146,12 @@
    {
     "day": "2026-12-15",
     "what": "News: GoingPublic Media AG Reports Nine-Month 2026 Financial Results"
+   }
+  ],
+  "GAMG": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 7.01, 9.01)"
    }
   ],
   "GAP": [
@@ -1722,10 +2172,20 @@
     "what": "News: Green Canada Uranium Corp. Announces 2027 Exploration Plans for Marshall Property"
    }
   ],
+  "GDHG": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "GE": [
    {
     "day": "2026-12-15",
     "what": "News: GE Aerospace Foundation Announces $1 Million Investment in Malaysia Workforce Training"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: GE Aerospace Announces $350 Million Investment in New Ohio Manufacturing Facility"
    }
   ],
   "GEHC": [
@@ -1766,6 +2226,12 @@
     "what": "News: GFG's THE ICONIC Extends Credit Facilities and Invests in Automation"
    }
   ],
+  "GFS": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "GGL": [
    {
     "day": "2026-12-15",
@@ -1782,6 +2248,10 @@
    {
     "day": "2026-12-15",
     "what": "News: Gilead Sciences Senior Vice President of Finance Robert Mecca to Depart"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Price Target on Gilead Sciences to $198 From $183"
    }
   ],
   "GIS": [
@@ -1802,6 +2272,12 @@
     "what": "News: Gulf Keystone Petroleum Reports Production Recovery and Sets Merger Vote Date"
    }
   ],
+  "GLDG": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "GLDR": [
    {
     "day": "2026-12-15",
@@ -1818,6 +2294,22 @@
    {
     "day": "2026-12-15",
     "what": "News: General Motors Announces Executive Leadership Changes"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 7.01, 9.01)"
+   }
+  ],
+  "GME": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
+   }
+  ],
+  "GMHS": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "GNTX": [
@@ -1840,12 +2332,28 @@
    {
     "day": "2026-12-15",
     "what": "News: Alphabet Expands Commercial Partnership with The New York Times"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Alphabet's Google Cloud Expands Partnership With Ingram Micro for Global AI Adoption"
    }
   ],
   "GORD": [
    {
     "day": "2026-12-15",
     "what": "News: Gordon Mining Group Inc. Announces Upcoming Shareholder Meeting Date"
+   }
+  ],
+  "GOTV": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.02, 9.01)"
+   }
+  ],
+  "GPRK": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "GRASIM": [
@@ -1858,6 +2366,10 @@
    {
     "day": "2026-12-15",
     "what": "News: GRK Infra Plc: Share Repurchase 7.12\u201314.12.2026"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: GRK Infra Completes EUR 20 Million Share Repurchase Program"
    }
   ],
   "GS": [
@@ -1930,6 +2442,16 @@
     "what": "News: Raymond James Initiates Coverage of HCI Group with Outperform Rating"
    }
   ],
+  "HDB": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "HERC": [
    {
     "day": "2026-12-15",
@@ -1970,6 +2492,12 @@
     "what": "News: Honda Unveils Future Mobility Technologies"
    }
   ],
+  "HOOD": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Deutsche Bank Adjusts Robinhood Markets Price Target to $85 From $115"
+   }
+  ],
   "HP": [
    {
     "day": "2026-12-15",
@@ -1980,6 +2508,10 @@
    {
     "day": "2026-12-14",
     "what": "News: HPE Executive Vice President Neil B. MacDonald Sells 165,000 Shares"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Hewlett Packard Enterprise Participates in Open Secure AI Alliance Growth"
    }
   ],
   "HRNY": [
@@ -2000,6 +2532,12 @@
     "what": "News: Hostelworld Group plc Announces CEO Departure and Succession Plan"
    }
   ],
+  "HTB": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
+   }
+  ],
   "HTGC": [
    {
     "day": "2026-12-15",
@@ -2018,6 +2556,12 @@
     "what": "News: Wells Fargo Adjusts Price Target on Hubbell to $463 From $525"
    }
   ],
+  "HUHU": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "HUM": [
    {
     "day": "2026-12-15",
@@ -2028,10 +2572,32 @@
     "what": "News: Humana and DUOS Partnership Reports Improved Health Outcomes for Louisiana Veterans"
    }
   ],
+  "HYFT": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "HYPE": [
    {
     "day": "2026-12-15",
     "what": "News: Hyperscale Technologies Ltd. Completes Relocation of Mining Fleet to Idaho"
+   }
+  ],
+  "IACQ": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
+  "IBG": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "IBT.B": [
@@ -2050,6 +2616,16 @@
    {
     "day": "2026-12-15",
     "what": "News: Intercontinental Exchange Launches World's First Middle East Sulphur Futures"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Deutsche Bank Adjusts Price Target on Intercontinental Exchange to $203 From $192"
+   }
+  ],
+  "ICL": [
+   {
+    "day": "2026-12-15",
+    "what": "News: ICL Group Receives Augury Innovation Excellence Award"
    }
   ],
   "ICU": [
@@ -2068,6 +2644,12 @@
    {
     "day": "2026-12-15",
     "what": "News: IDEX Biometrics ASA: Mandatory notification of trade and disclosure of large shareholding"
+   }
+  ],
+  "IE": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 8.01, 9.01)"
    }
   ],
   "IG": [
@@ -2106,10 +2688,22 @@
     "what": "News: Swiss Federal Supreme Court Confirms Cartel Fines Against Implenia"
    }
   ],
+  "IMRN": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "ING": [
    {
     "day": "2026-12-15",
     "what": "News: ING Groep N.V. Reports Progress on Share Buyback Programme"
+   }
+  ],
+  "INMD": [
+   {
+    "day": "2026-12-15",
+    "what": "News: InMode Ltd. and BTL Industries Settle Patent Infringement Litigation"
    }
   ],
   "INRN": [
@@ -2184,6 +2778,28 @@
     "what": "News: Ipsos Conducts Quantitative Survey for European Central Bank on Euro Banknote Designs"
    }
   ],
+  "IRS": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "ISOU": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "ISP": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Intesa Sanpaolo provides \u20ac70 million in project financing to Hergo Renewables"
+   }
+  ],
   "IT": [
    {
     "day": "2026-12-15",
@@ -2194,6 +2810,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Itera Wins Information, Communication Technology Contract in Oslo, Norway"
+   }
+  ],
+  "ITG": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 2.03, 9.01)"
    }
   ],
   "IVT": [
@@ -2222,6 +2844,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Johnson Controls Selected by RWE for Amernet Heat Pump Project"
+   }
+  ],
+  "JD": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "JDC": [
@@ -2254,10 +2882,28 @@
     "what": "News: JLL Forecasts Decline in German Commercial Property Sales for 2027"
    }
   ],
+  "JPM": [
+   {
+    "day": "2026-12-15",
+    "what": "News: JPMorgan Chase Bank Co-Originates $90.3 Million Loan for Miami Office Campus"
+   }
+  ],
   "JSE": [
    {
     "day": "2026-12-15",
     "what": "News: General Secretary and President of Vietnam Meets with Jadestone Energy Leadership"
+   }
+  ],
+  "JYD": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "JZ": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "KAMUX": [
@@ -2314,6 +2960,12 @@
     "what": "News: Kyndryl Launches AI-Powered Cybersecurity Service Using Anthropic's Claude Mythos"
    }
   ],
+  "KEP": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "KEY": [
    {
     "day": "2026-12-15",
@@ -2330,12 +2982,32 @@
    {
     "day": "2026-12-15",
     "what": "News: Kraft Heinz Appoints CEO Steve Cahillane as Chair of the Board"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
+  "KKR": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Ownership Works Appoints Libbi Lee to Lead European Expansion"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Deutsche Bank Adjusts Price Target on KKR to $112 From $115"
    }
   ],
   "KMR": [
    {
     "day": "2026-12-15",
     "what": "News: Kenmare Resources Announces Extension of PUSU Deadline for Possible Offer"
+   }
+  ],
+  "KNF": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
    }
   ],
   "KOD": [
@@ -2360,6 +3032,12 @@
     "what": "News: CocoWild Announces National Retail Distribution Through Kroger"
    }
   ],
+  "KRAQ": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 8.01, 9.01)"
+   }
+  ],
   "KRC": [
    {
     "day": "2026-12-15",
@@ -2370,6 +3048,24 @@
    {
     "day": "2026-12-15",
     "what": "News: BofA Securities Adjusts Krystal Biotech Price Target to $410 From $390"
+   }
+  ],
+  "KT": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "KVYO": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 9.01)"
+   }
+  ],
+  "KYTX": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01)"
    }
   ],
   "LAES": [
@@ -2420,6 +3116,12 @@
     "what": "News: Lucky Minerals Inc. Enters Agreement to Acquire Gerido Project"
    }
   ],
+  "LLY": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Tampa General Hospital Amends Lawsuit Against Eli Lilly Over 340B Discounts"
+   }
+  ],
   "LMGAB": [
    {
     "day": "2026-12-15",
@@ -2454,6 +3156,12 @@
     "what": "News: Lenzing AG: Managers' Transaction Notice (Oberbank AG)"
    }
   ],
+  "LOBO": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "LOIHDE": [
    {
     "day": "2026-12-15",
@@ -2464,6 +3172,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Lonza Acquires ADC Technology from Syndivia"
+   }
+  ],
+  "LPBB": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
    }
   ],
   "LPLA": [
@@ -2496,6 +3210,12 @@
     "what": "News: Lectra Announces Aggregated Share Buyback Transactions"
    }
   ],
+  "LTGO": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
+   }
+  ],
   "LUN": [
    {
     "day": "2026-12-15",
@@ -2514,6 +3234,12 @@
     "what": "News: Deutsche Bank Cuts Price Target on LyondellBasell Industries to $55 From $60"
    }
   ],
+  "LYEL": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01)"
+   }
+  ],
   "LYG": [
    {
     "day": "2026-12-15",
@@ -2524,6 +3250,24 @@
    {
     "day": "2026-12-15",
     "what": "News: Lytix Biopharma Announces Phase II NeoLIPA Study Results and Investor Webcast"
+   }
+  ],
+  "LYTS": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
+  "LZ": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 7.01, 9.01)"
+   }
+  ],
+  "LZM": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "M": [
@@ -2578,6 +3322,12 @@
     "what": "News: Matas Share Buy-Back Programme: Reporting of Transactions in Week 50"
    }
   ],
+  "MB": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "MBRX": [
    {
     "day": "2026-12-15",
@@ -2610,6 +3360,10 @@
    {
     "day": "2026-12-15",
     "what": "News: Morgan Stanley Resumes Coverage of Medtronic with Overweight Rating"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Medtronic Participates in Financing Round for Nyra Medical"
    }
   ],
   "MEDS": [
@@ -2634,10 +3388,20 @@
     "what": "News: MEKO Appoints Safin Sherzad as Chain Manager for Carpeople"
    }
   ],
+  "MESO": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "MET": [
    {
     "day": "2026-12-15",
     "what": "News: MetLife Reports Security Incident Affecting US Group Benefits Portals"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01)"
    }
   ],
   "META": [
@@ -2650,6 +3414,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Mets\u00e4 Board Sets 90% Scope 1 and 2 Emissions Reduction Target by 2035"
+   }
+  ],
+  "METSO": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Barclays upgrades Metso rating to 'neutral'"
    }
   ],
   "MFC": [
@@ -2668,6 +3438,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Magma Silver Appoints Peruvian Social, Environmental and Permitting Consultants"
+   }
+  ],
+  "MGNO": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
    }
   ],
   "MIA": [
@@ -2694,10 +3470,28 @@
     "what": "News: \u00c9xxita Be Circular Enters Partnership with MediaMarkt"
    }
   ],
+  "MLTX": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 8.01, 9.01)"
+   }
+  ],
+  "MMA": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "MMM": [
    {
     "day": "2026-12-15",
     "what": "News: 3M Tournament Selected for PGA Tour Championship Series Beginning in 2028"
+   }
+  ],
+  "MMTX": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
    }
   ],
   "MNC": [
@@ -2724,6 +3518,12 @@
     "what": "News: Montero Mining Expands Avispa Copper-Molybdenum Project Land Position"
    }
   ],
+  "MPC": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Price Target on Marathon Petroleum"
+   }
+  ],
   "MRK": [
    {
     "day": "2026-12-15",
@@ -2746,6 +3546,10 @@
    {
     "day": "2026-12-14",
     "what": "News: Piper Sandler Downgrades Marsh & McLennan Companies to Neutral"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Marsh & McLennan Companies to Remove 'McLennan' from Legal Name"
    }
   ],
   "MRU": [
@@ -2776,6 +3580,16 @@
    {
     "day": "2026-12-15",
     "what": "News: Vensure Employer Solutions Announces Strategic Collaboration with Microsoft"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Microsoft Recognizes KPI Partners as Fabric Featured Partner"
+   }
+  ],
+  "MT": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "MTEK": [
@@ -2838,6 +3652,12 @@
     "what": "News: Nasdaq Launches Agentic AI Capabilities for Regulatory Reporting Platform"
    }
   ],
+  "NEE": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts NextEra Energy Price Target to $115"
+   }
+  ],
   "NEM": [
    {
     "day": "2026-12-15",
@@ -2854,6 +3674,12 @@
     "what": "News: Repurchases of shares in Neobo during week 50, 2026"
    }
   ],
+  "NEOV": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 7.01, 9.01)"
+   }
+  ],
   "NET": [
    {
     "day": "2026-12-15",
@@ -2864,6 +3690,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Newbury Pharmaceuticals Strengthens Partnership for Ibrutinib Nordic Launch"
+   }
+  ],
+  "NEWT": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 2.02, 9.01)"
    }
   ],
   "NFG": [
@@ -2884,10 +3716,24 @@
     "what": "News: Nuvau Minerals Announces 2027 Exploration Plans and Matagami PEA Update"
    }
   ],
+  "NMP": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
+   }
+  ],
   "NOK": [
    {
     "day": "2026-12-15",
     "what": "News: Nokia and BT Expand Strategic Partnership Through 2034"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Nokia Announces New Energy Efficiency Initiatives for Network Solutions"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Nokia Reportedly Plans 205 Job Cuts in Finland"
    }
   ],
   "NOTEK": [
@@ -2912,6 +3758,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Jefferies & Co. Adjusts NRG Energy Price Target"
+   }
+  ],
+  "NRIX": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 8.01, 9.01)"
    }
   ],
   "NRN": [
@@ -2948,6 +3800,16 @@
    {
     "day": "2026-12-15",
     "what": "News: Nucor CEO Leon Topalian to Retire, COO Stephen Laxton Named Successor"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 9.01)"
+   }
+  ],
+  "NVCR": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
    }
   ],
   "NVDA": [
@@ -2968,6 +3830,14 @@
    {
     "day": "2026-12-15",
     "what": "News: Novo Nordisk Receives WHO Nod for Seven Injectable Semaglutide Products"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Novo Nordisk Receives ANVISA Approval for FREHEMGO in Brazil"
    }
   ],
   "NVR": [
@@ -2980,6 +3850,10 @@
    {
     "day": "2026-12-15",
     "what": "News: Novartis Receives FDA Approval for Khondaya (ianalumab)"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "NVT": [
@@ -2988,16 +3862,34 @@
     "what": "News: Wells Fargo Upgrades nVent Electric to Overweight"
    }
   ],
+  "NVTS": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 7.01, 9.01)"
+   }
+  ],
   "NWG": [
    {
     "day": "2026-12-15",
     "what": "News: NEWAG S.A. Enters Consortium for Quantum Technology Research"
    }
   ],
+  "NWSA": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
+   }
+  ],
   "NWX": [
    {
     "day": "2026-12-15",
     "what": "News: NORDWEST Handel AG Announces Management Board Contract Extension"
+   }
+  ],
+  "NXAT": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "NXI": [
@@ -3022,6 +3914,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Orell F\u00fcssli and Swiss National Bank Sell Stake in Landqart AG"
+   }
+  ],
+  "OGI": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "OHI": [
@@ -3062,6 +3960,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Onfolio Advances Three Proposed Acquisitions"
+   }
+  ],
+  "OPRA": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "OR": [
@@ -3118,6 +4022,12 @@
     "what": "News: Aarsleff Continues Share Programme for Executive Management and Employees"
    }
   ],
+  "PAF": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Pan African Resources PLC Receives Major Holdings Notification"
+   }
+  ],
   "PAMPALO": [
    {
     "day": "2026-12-15",
@@ -3134,6 +4044,12 @@
    {
     "day": "2026-12-15",
     "what": "News: JPMorgan Downgrades Par Pacific to Neutral"
+   }
+  ],
+  "PASW": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "PAT": [
@@ -3156,6 +4072,30 @@
    {
     "day": "2026-12-15",
     "what": "News: Psyence Biomedical Exports First Ibogaine Consignment for U.S. Program"
+   }
+  ],
+  "PBMLF": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "PBR": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "PBR.A": [
@@ -3216,6 +4156,14 @@
    {
     "day": "2026-12-15",
     "what": "News: Pfizer Reaffirms 2026 Guidance and Issues 2027 Financial Outlook"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Pfizer Exercises Second Field Option Under Novavax License Agreement"
    }
   ],
   "PFG": [
@@ -3228,6 +4176,10 @@
    {
     "day": "2026-12-15",
     "what": "News: Wells Fargo Adjusts Price Target on Parker-Hannifin"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Goldman Sachs Adjusts Price Target on Parker-Hannifin to $1,103 From $1,114"
    }
   ],
   "PHD": [
@@ -3244,6 +4196,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Philips Launches New Evnia 32-inch QD-OLED Gaming Monitor"
+   }
+  ],
+  "PHOS": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "PIPR": [
@@ -3282,6 +4240,12 @@
     "what": "News: Plazza Launches Residential Development in Switzerland"
    }
   ],
+  "PLNH": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 2.01, 3.03, 5.01, 5.02, 5.03, 7.01, 9.01)"
+   }
+  ],
   "PLTR": [
    {
     "day": "2026-12-15",
@@ -3316,6 +4280,10 @@
    {
     "day": "2026-12-15",
     "what": "News: PowerBank Regains Compliance with Nasdaq Minimum Bid Price Requirement"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "PPL": [
@@ -3334,10 +4302,22 @@
     "what": "News: PRF Technologies Announces First Patient Dosed in Phase 2 OcuRing\u2122-K Clinical Trial"
    }
   ],
+  "PRI": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 9.01)"
+   }
+  ],
   "PROXI": [
    {
     "day": "2026-12-15",
     "what": "News: Proximar Seafood Restructuring Gets Shareholder and Bondholder Approval"
+   }
+  ],
+  "PRQR": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "PRU": [
@@ -3364,6 +4344,12 @@
     "what": "News: Parsons Awarded $95M Classified PACOM Contract"
    }
   ],
+  "PSX": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Price Target on Phillips 66"
+   }
+  ],
   "PTP": [
    {
     "day": "2026-12-15",
@@ -3374,6 +4360,14 @@
    {
     "day": "2026-12-15",
     "what": "News: Prudential General Insurance Hong Kong Launches \"Prudential Furkid Bus Tour\""
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "PUM": [
@@ -3398,12 +4392,22 @@
    {
     "day": "2026-12-15",
     "what": "News: Palvella Therapeutics Doses First Patient in Phase 3 VIRTA Trial of QTORIN\u2122 Rapamycin"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 8.01, 9.01)"
    }
   ],
   "PXM": [
    {
     "day": "2026-12-15",
     "what": "News: Polimex Mostostal Signs Annex to Insurance Guarantee Cooperation Agreement"
+   }
+  ],
+  "PYXS": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 8.01)"
    }
   ],
   "QDE": [
@@ -3430,6 +4434,12 @@
     "what": "News: Questor Technology Inc. Awarded Two Purchase Orders Totaling $1.6 Million"
    }
   ],
+  "QUAD": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
+   }
+  ],
   "RAUTE": [
    {
     "day": "2026-12-15",
@@ -3446,10 +4456,32 @@
     "what": "News: Roblox Begins Testing Skippable Pre-Roll Video Ads on Mobile"
    }
   ],
+  "RCEL": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 7.01, 9.01)"
+   }
+  ],
   "REALFI": [
    {
     "day": "2026-12-15",
     "what": "News: Realfiction Achieves Performance Targets for Nematic SLM Architecture"
+   }
+  ],
+  "REGN": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Price Target for Regeneron Pharmaceuticals"
+   }
+  ],
+  "REKR": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 2.03, 9.01)"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 9.01)"
    }
   ],
   "RELY": [
@@ -3512,6 +4544,12 @@
     "what": "News: Rakovina Therapeutics Announces Q3 2026 Financial Results and Provides Corporate Update"
    }
   ],
+  "RLNDF": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "RLVNC": [
    {
     "day": "2026-12-15",
@@ -3554,6 +4592,12 @@
     "what": "News: Wells Fargo Adjusts Price Target on Rockwell Automation to $390"
    }
   ],
+  "ROP": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Roche Reports Positive Phase III CELESTIMO Study Results for Lunsumio"
+   }
+  ],
   "RPI": [
    {
     "day": "2026-12-15",
@@ -3574,6 +4618,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Restore plc Announces Share Buyback Transactions"
+   }
+  ],
+  "RTO": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "RTX": [
@@ -3616,10 +4666,36 @@
     "what": "News: RWS Holdings Reports FY26 Revenue of \u00a3701.1 Million"
    }
   ],
+  "RY": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: RBC Capital Markets Acts as Joint Lead Manager for Southern Cross Gold's US$175 Million Private Placement"
+   }
+  ],
+  "RYAAY": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "RYTM": [
    {
     "day": "2026-12-15",
     "what": "News: AstraZeneca to Acquire Rhythm Pharmaceuticals"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 8.01, 9.01)"
+   }
+  ],
+  "RZAI": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "SAF.H": [
@@ -3628,10 +4704,26 @@
     "what": "News: Seasif Exploration Announces Closing of Non-Brokered Private Placement"
    }
   ],
+  "SAIH": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "SAIL": [
    {
     "day": "2026-12-15",
     "what": "News: SailPoint Partners with Hydden to Secure AI Agents and Non-Human Identities"
+   }
+  ],
+  "SAN": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "SANN": [
@@ -3706,6 +4798,18 @@
     "what": "News: Cantor Fitzgerald Initiates Coverage on SCHMID Group N.V."
    }
   ],
+  "SHW": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Goldman Sachs Adjusts Sherwin-Williams Price Target to $425 From $400"
+   }
+  ],
+  "SIEB": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01)"
+   }
+  ],
   "SIVE": [
    {
     "day": "2026-12-15",
@@ -3720,6 +4824,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Notification of Share Disposal by Entity Related to Supervisory Board Member"
+   }
+  ],
+  "SKHY": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "SKUR": [
@@ -3738,6 +4848,10 @@
    {
     "day": "2026-12-15",
     "what": "News: SLB to Supply 55 Kilometers of Umbilical Systems for Guyana Offshore Project"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02)"
    }
   ],
   "SLG.B": [
@@ -3752,6 +4866,12 @@
     "what": "News: Scotiabank Lowers Price Target for SM Energy"
    }
   ],
+  "SMHI": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 8.01, 9.01)"
+   }
+  ],
   "SNG": [
    {
     "day": "2026-12-15",
@@ -3764,10 +4884,22 @@
     "what": "News: SulNOx Granted Patent in Indonesia for Fuel Oil Reclamation Technology"
    }
   ],
+  "SNUS-PH": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 2.02, 7.01, 9.01)"
+   }
+  ],
   "SNY": [
    {
     "day": "2026-12-15",
     "what": "News: Sandoz Launches Insulin Biosimilar Ondibta in Europe"
+   }
+  ],
+  "SO": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Price Target on Southern Company"
    }
   ],
   "SOFI": [
@@ -3784,6 +4916,12 @@
    {
     "day": "2026-12-15",
     "what": "News: SolidX Qualified for National Danish Procurement System"
+   }
+  ],
+  "SPAI": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 8.01, 9.01)"
    }
   ],
   "SPCB": [
@@ -3810,6 +4948,10 @@
    {
     "day": "2026-12-15",
     "what": "News: S&P Global Assigns Credit Ratings to Cholamandalam Investment"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Wells Fargo Maintains Buy Rating on S&P Global"
    }
   ],
   "SPINN": [
@@ -3828,6 +4970,24 @@
    {
     "day": "2026-12-15",
     "what": "News: SciSparc Signs Non-Binding LOI to Acquire 52% Stake in AI-Powered Drone Company"
+   }
+  ],
+  "SPWH": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 7.01, 9.01)"
+   }
+  ],
+  "SRE": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Sempra Price Target to $104 From $107"
+   }
+  ],
+  "SRL": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "SSH1V": [
@@ -3866,6 +5026,24 @@
     "what": "News: Stend\u00f6rren Fastigheter Acquires Industrial Property in L\u00e4nna for SEK 130 Million"
    }
   ],
+  "STERV": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Stora Enso Extraordinary General Meeting Approves Cross-Border Partial Demerger"
+   }
+  ],
+  "STKE": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "STKH": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "STM": [
    {
     "day": "2026-12-15",
@@ -3876,6 +5054,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Stamper Oil & Gas Closes CA$2.2 Million Private Placement of Units"
+   }
+  ],
+  "STRR": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 1.01, 9.01)"
    }
   ],
   "STT": [
@@ -3896,6 +5080,12 @@
     "what": "News: Surgical Science Announces Share Buyback Program and New Dividend Policy"
    }
   ],
+  "SVM": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "SWICH": [
    {
     "day": "2026-12-15",
@@ -3908,6 +5098,12 @@
     "what": "News: Goldman Sachs Downgrades Stanley Black & Decker to Sell"
    }
   ],
+  "SWRD": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.08, 8.01, 9.01)"
+   }
+  ],
   "SXGC": [
    {
     "day": "2026-12-15",
@@ -3918,6 +5114,12 @@
    {
     "day": "2026-12-15",
     "what": "News: SLAM Exploration Reports Initial Assay Results from Moose Lake Antimony Project"
+   }
+  ],
+  "SXTC": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "SYK": [
@@ -3944,6 +5146,12 @@
     "what": "News: TELUS Digital Releases Research on CISO Perspectives Regarding AI Security"
    }
   ],
+  "TAC": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "TAG": [
    {
     "day": "2026-12-15",
@@ -3968,6 +5176,12 @@
     "what": "News: Talon Resources to Acquire Remaining 10% Interest in Wedgetail Mining Corp"
    }
   ],
+  "TD": [
+   {
+    "day": "2026-12-15",
+    "what": "News: TD Bank Reports on Canadian Housing Starts for November 2026"
+   }
+  ],
   "TDC": [
    {
     "day": "2026-12-15",
@@ -3984,6 +5198,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Terra Balcanica Resources Corp. Announces Positive Assay Results from Terra North Resources' Charlot-Neely Lake Project"
+   }
+  ],
+  "TEVA": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Teva Launches Two Interchangeable Denosumab Biosimilars in the U.S."
    }
   ],
   "TFC": [
@@ -4018,10 +5238,34 @@
     "what": "News: BofA Adjusts Price Target on TG Therapeutics to $25 From $21, Keeps Underperform Rating"
    }
   ],
+  "TIMB": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "TINGS.B": [
    {
     "day": "2026-12-15",
     "what": "News: Tingsvalvet acquires property in Eskilstuna"
+   }
+  ],
+  "TITC": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Eurobank Equities Adjusts Titan S.A. Target Price"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Fitch Ratings Upgrades Titan S.A. Credit Rating to BBB-"
    }
   ],
   "TJX": [
@@ -4086,6 +5330,12 @@
     "what": "News: Interactive Strength Publishes Q3 2026 Shareholder Letter Highlighting Record Revenue Growth"
    }
   ],
+  "TROO": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "TRP": [
    {
     "day": "2026-12-15",
@@ -4148,6 +5398,10 @@
    {
     "day": "2026-12-15",
     "what": "News: Texas Instruments Announces Support for Thread Group's New 'Tweed' Protocol"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Texas Instruments to Present at CES 2027 Foundry Program"
    }
   ],
   "TYL": [
@@ -4236,10 +5490,22 @@
     "what": "News: Uniphar CEO Gerard Rabbette and Associate Sell Shares"
    }
   ],
+  "URSB": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.04, 9.01)"
+   }
+  ],
   "UU.": [
    {
     "day": "2026-12-15",
     "what": "News: United Utilities Group Receives Ofwat Approval for \u00a3750 Million Investment"
+   }
+  ],
+  "UZX": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "V": [
@@ -4290,16 +5556,64 @@
     "what": "News: Vincit Oyj: Share Repurchase Disclosure (Dec 7\u201311, 2026)"
    }
   ],
+  "VIST": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "VIT.B": [
    {
     "day": "2026-12-15",
     "what": "News: Swedbank Adds Vitec Software Group to Sector Favorites List"
    }
   ],
+  "VIV": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "VLGEA": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 5.02, 5.07, 8.01, 9.01)"
+   }
+  ],
+  "VLO": [
+   {
+    "day": "2026-12-15",
+    "what": "News: RBC Capital Markets Identifies Valero Energy as Well-Positioned in Refining Sector"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Price Target for Valero Energy"
+   }
+  ],
   "VLTSA": [
    {
     "day": "2026-12-15",
     "what": "News: Voltalia SA: Total number of shares and voting rights as of November 30, 2026"
+   }
+  ],
+  "VMET": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
+  "VNCE": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 2.02, 9.01)"
    }
   ],
   "VRSK": [
@@ -4316,6 +5630,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Analysts Adjust Price Targets for Vertiv Holdings Co."
+   }
+  ],
+  "VRTX": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Morgan Stanley Adjusts Vertex Pharmaceuticals Price Target to $664"
    }
   ],
   "VSAT": [
@@ -4408,6 +5728,12 @@
     "what": "News: Goldman Sachs Downgrades Waste Connections to Neutral"
    }
   ],
+  "WF": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "WGLD": [
    {
     "day": "2026-12-15",
@@ -4432,10 +5758,22 @@
     "what": "News: Wipro Survey Finds 96% of Enterprises Expect Higher AI Spending in 2027"
    }
   ],
+  "WIX": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Bluevine and Wix Launch New Integration for Small Businesses"
+   }
+  ],
   "WIZZ": [
    {
     "day": "2026-12-15",
     "what": "News: Wizz Air Reports Data Breach Involving Customer Information"
+   }
+  ],
+  "WKSP": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
    }
   ],
   "WM": [
@@ -4444,10 +5782,22 @@
     "what": "News: WM Announces Planned 9.3% Dividend Increase and $3 Billion Share Repurchase Authorization"
    }
   ],
+  "WRN": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
+   }
+  ],
   "WRV": [
    {
     "day": "2026-12-15",
     "what": "News: CEO of Webrock Ventures Purchases 250,000 Shares"
+   }
+  ],
+  "WSE": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "WSHP": [
@@ -4538,6 +5888,12 @@
     "what": "News: Expion Energy Enters Asset Purchase Agreement to Sell Battery Business to Solidion Technology"
    }
   ],
+  "XRPN": [
+   {
+    "day": "2026-12-15",
+    "what": "8-K filing (items 7.01, 9.01)"
+   }
+  ],
   "XSPRAY": [
    {
     "day": "2026-12-15",
@@ -4552,6 +5908,12 @@
    {
     "day": "2026-12-15",
     "what": "News: Edgewater Wireless Announces Approval of Warrants Extension"
+   }
+  ],
+  "YFOR": [
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "YOC": [
@@ -4570,6 +5932,10 @@
    {
     "day": "2026-12-14",
     "what": "News: Yatra Online, Inc. to Sell Controlling Stake in Indian Subsidiary to ixigo"
+   },
+   {
+    "day": "2026-12-15",
+    "what": "6-K filing"
    }
   ],
   "YUM": [
@@ -4637,11 +6003,390 @@
     "day": "2026-12-15",
     "what": "News: Zscaler Participates in Open Secure AI Alliance"
    }
+  ],
+  "ZURN": [
+   {
+    "day": "2026-12-15",
+    "what": "News: Zurich Insurance Group and Sixth Street Partner to Launch New Reinsurance Syndicate"
+   }
   ]
  },
- "diag_errors": {},
- "dilution": {},
- "news_since": "2026-12-15T14:58:32Z",
+ "diag_errors": {
+  "filings": {
+   "error": "HTTPError: 400 Client Error: Bad Request for url: https://data.alpaca.markets/v2/stocks/snapshots?symbols=ITG%2CJD%2CJHI%2CJYD%2CJZ%2CKDK%2CKEP%2CKHC%2CKNF%2CKRAQ%2CKT%2CKVYO%2CKYTX%2CLARS%2CLOBO%2CLPBB%2CLTGO%2CLYEL%2CLYTS%2CLZ%2CLZM%2CMAIA%2CMB%2CMBX%2CMESO%2CMET%2CMGAM%2CMGNO%2CMLTX%2CMMA%2CMMTX%2CMT%2CMTTN | HTTP 400 https://data.alpaca.markets/v2/stocks/snapshots | '{\"message\":\"code=400, message=invalid symbol: SNUS-PH\"}\\n'",
+   "when": "2026-12-15T16:33:03Z"
+  }
+ },
+ "diag_filings": {
+  "424B3": {
+   "bytes": 51193,
+   "entries": 88,
+   "head": "",
+   "status": 200
+  },
+  "424B4": {
+   "bytes": 498,
+   "entries": 0,
+   "head": "<?xml version=\"1.0\" encoding=\"ISO-8859-1\" ?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n<title>Latest Filings - Tue, 15 Dec 2026 11:33:0 EST - No recent filings</title>\n<link rel=\"alternate\" href=\"/cgi-bin/browse-edgar?action=getcurrent\"/>\n<link rel=\"self\" href=\"/cgi-bin/browse-edgar?action=getcurre",
+   "raw_entries": 0,
+   "status": 200
+  },
+  "424B5": {
+   "bytes": 13406,
+   "entries": 23,
+   "head": "",
+   "status": 200
+  },
+  "6-K": {
+   "bytes": 56289,
+   "entries": 100,
+   "head": "",
+   "status": 200
+  },
+  "8-K": {
+   "bytes": 72998,
+   "entries": 100,
+   "head": "",
+   "status": 200
+  },
+  "F-1": {
+   "bytes": 4416,
+   "entries": 7,
+   "head": "",
+   "status": 200
+  },
+  "F-3": {
+   "bytes": 1046,
+   "entries": 1,
+   "head": "",
+   "status": 200
+  },
+  "S-1": {
+   "bytes": 8918,
+   "entries": 15,
+   "head": "",
+   "status": 200
+  },
+  "S-1/A": {
+   "bytes": 5558,
+   "entries": 9,
+   "head": "",
+   "status": 200
+  },
+  "S-3": {
+   "bytes": 6696,
+   "entries": 11,
+   "head": "",
+   "status": 200
+  }
+ },
+ "dilution": {
+  "AASE": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "ABGC": {
+   "day": "2026-12-15",
+   "what": "Updated registration of new shares to sell"
+  },
+  "AKAN": {
+   "day": "2026-12-15",
+   "what": "Registering new shares to sell (foreign company)"
+  },
+  "AUID": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "AUUD": {
+   "day": "2026-12-15",
+   "what": "Updated registration of new shares to sell"
+  },
+  "AXNX": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "BDRX": {
+   "day": "2026-12-15",
+   "what": "Registering new shares to sell (foreign company)"
+  },
+  "CHRN": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "CISS": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "CLDT": {
+   "day": "2026-12-15",
+   "what": "Shelf registration: can sell new shares at any time"
+  },
+  "CNTM": {
+   "day": "2026-12-15",
+   "what": "Updated registration of new shares to sell"
+  },
+  "COCP": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "CTOR": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "CURR": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "DCOY": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "DNTH": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "DUK": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "EARS": {
+   "day": "2026-12-15",
+   "what": "Updated registration of new shares to sell"
+  },
+  "ELPW": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "EPD": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "ERAS": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "EVRL": {
+   "day": "2026-12-15",
+   "what": "Registering new shares to sell"
+  },
+  "FFM": {
+   "day": "2026-12-15",
+   "what": "Updated registration of new shares to sell"
+  },
+  "FFR": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "FJET": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "GBC": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "HMR": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "HNNA": {
+   "day": "2026-12-15",
+   "what": "Shelf registration: can sell new shares at any time"
+  },
+  "HWC": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "IMC": {
+   "day": "2026-12-15",
+   "what": "Registering new shares to sell (foreign company)"
+  },
+  "INLF": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "ISPC": {
+   "day": "2026-12-15",
+   "what": "Registering new shares to sell"
+  },
+  "JHI": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "KDK": {
+   "day": "2026-12-15",
+   "what": "Shelf registration: can sell new shares at any time"
+  },
+  "LARS": {
+   "day": "2026-12-15",
+   "what": "Updated registration of new shares to sell"
+  },
+  "MAIA": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "MBX": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "MGAM": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "MTTN": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "MW": {
+   "day": "2026-12-15",
+   "what": "Updated registration of new shares to sell"
+  },
+  "NANO": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "NCIQ": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "NCTY": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "NEOV": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "NIVF": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "NRUC": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "OLB": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "ORKA": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "PDSB": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "PEBO": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "PLTM": {
+   "day": "2026-12-15",
+   "what": "Registering new shares to sell"
+  },
+  "PMVP": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "PROK": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "QNT": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "REKR": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "RNST": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "SEV": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "SLGB": {
+   "day": "2026-12-15",
+   "what": "Registering new shares to sell (foreign company)"
+  },
+  "SUPA": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "SWRD": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "SXTC": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "TBIT": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "TD": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "TLWR": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "TROO": {
+   "day": "2026-12-15",
+   "what": "Shelf registration: can sell new shares at any time (foreign company)"
+  },
+  "USAR": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "VERI": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "WAMFF": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "WBX": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "WELL": {
+   "day": "2026-12-15",
+   "what": "Prospectus supplement: shares being sold now (often from a shelf)"
+  },
+  "WHK": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "WHLR": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "XLAB": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "XNDU": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  },
+  "XPRO": {
+   "day": "2026-12-15",
+   "what": "8-K Item 3.02: sold unregistered shares"
+  },
+  "YOUL": {
+   "day": "2026-12-15",
+   "what": "Prospectus: shares being offered/resold"
+  }
+ },
+ "news_since": "2026-12-15T16:13:03Z",
  "scorelog": [
   {
    "p0": 0.7949,
@@ -4670,6 +6415,7 @@
   {
    "p0": 1.35,
    "p15": 1.35,
+   "p60": 1.35,
    "sym": "PBM",
    "t": "2026-12-15T14:48:05Z",
    "type": "news"
@@ -4677,6 +6423,7 @@
   {
    "p0": 0.208,
    "p15": 0.2527,
+   "p60": 0.2771,
    "sym": "BZAI",
    "t": "2026-12-15T14:48:06Z",
    "type": "news"
@@ -4684,6 +6431,7 @@
   {
    "p0": 0.9024,
    "p15": 0.9024,
+   "p60": 1.04,
    "sym": "MEDS",
    "t": "2026-12-15T14:48:07Z",
    "type": "news"
@@ -4691,6 +6439,7 @@
   {
    "p0": 1.08,
    "p15": 1.08,
+   "p60": 1.46,
    "sym": "HIND",
    "t": "2026-12-15T14:48:07Z",
    "type": "news"
@@ -4698,6 +6447,7 @@
   {
    "p0": 2.37,
    "p15": 2.37,
+   "p60": 2.37,
    "sym": "PEI",
    "t": "2026-12-15T14:48:08Z",
    "type": "news"
@@ -4705,6 +6455,7 @@
   {
    "p0": 2.09,
    "p15": 2.14,
+   "p60": 2.17,
    "sym": "BFRG",
    "t": "2026-12-15T14:48:08Z",
    "type": "news"
@@ -4712,6 +6463,7 @@
   {
    "p0": 0.5256,
    "p15": 0.5256,
+   "p60": 0.5256,
    "sym": "OXBR",
    "t": "2026-12-15T14:48:09Z",
    "type": "news"
@@ -4719,6 +6471,7 @@
   {
    "p0": 2.38,
    "p15": 2.38,
+   "p60": 2.38,
    "sym": "ZONE",
    "t": "2026-12-15T14:48:10Z",
    "type": "news"
@@ -4726,6 +6479,7 @@
   {
    "p0": 1.485,
    "p15": 1.485,
+   "p60": 1.485,
    "sym": "XBIO",
    "t": "2026-12-15T14:48:10Z",
    "type": "news"
@@ -4733,6 +6487,7 @@
   {
    "p0": 0.7225,
    "p15": 0.72,
+   "p60": 0.72,
    "sym": "YYAI",
    "t": "2026-12-15T14:48:11Z",
    "type": "news"
@@ -4740,6 +6495,7 @@
   {
    "p0": 0.5641,
    "p15": 0.62,
+   "p60": 0.635,
    "sym": "ICU",
    "t": "2026-12-15T14:48:11Z",
    "type": "news"
@@ -4747,6 +6503,7 @@
   {
    "p0": 1.79,
    "p15": 1.79,
+   "p60": 1.62,
    "sym": "XPON",
    "t": "2026-12-15T14:48:12Z",
    "type": "news"
@@ -4754,6 +6511,7 @@
   {
    "p0": 1.42,
    "p15": 1.42,
+   "p60": 1.42,
    "sym": "XGPU",
    "t": "2026-12-15T14:48:13Z",
    "type": "news"
@@ -4761,6 +6519,7 @@
   {
    "p0": 2.425,
    "p15": 2.425,
+   "p60": 2.425,
    "sym": "CRIS",
    "t": "2026-12-15T14:48:13Z",
    "type": "news"
@@ -4768,976 +6527,1379 @@
   {
    "p0": 0.5177,
    "p15": 0.5177,
+   "p60": 0.4767,
    "sym": "NCPL",
    "t": "2026-12-15T14:48:14Z",
+   "type": "news"
+  },
+  {
+   "p0": 4.505,
+   "sym": "ICL",
+   "t": "2026-12-15T16:33:04Z",
    "type": "news"
   }
  ],
  "seen_contracts": [
-  "CONT_AWD_6982AF27C000002_6925_-NONE-_-NONE-",
-  "CONT_AWD_140A1627F0135_1450_140A1627D0018_1450",
-  "CONT_AWD_36A79727F0040_3600_SPE2D117D0023_9700",
-  "CONT_AWD_140RR027C0006_1406_-NONE-_-NONE-",
-  "CONT_AWD_19AQMM27P0156_1900_-NONE-_-NONE-",
-  "CONT_AWD_47QSWA27F0BCC_4732_47QSWA18D005X_4732",
-  "CONT_AWD_36C25727N0133_3600_36C25727D0012_3600",
-  "CONT_AWD_1332KP27F0001_1330_1305M423DNEEA0007_1330",
-  "CONT_AWD_2031JG27F51652_2044_2031JG20D00010_2044",
-  "CONT_AWD_1305M327F0001_1330_47QRAA19D003U_4732",
-  "CONT_AWD_36C77627N0051_3600_36C77626D0087_3600",
-  "CONT_AWD_36C26027K0003_3600_36C26023D0020_3600",
-  "CONT_AWD_47QFCA27F0008_4732_47QFCA22D0308_4732",
-  "CONT_AWD_70B06C27F00000070_7014_70RDAD21A00000010_7001",
-  "CONT_AWD_49100427C0007_4900_-NONE-_-NONE-",
-  "CONT_AWD_140PP027C0016_1406_-NONE-_-NONE-",
-  "CONT_AWD_86615527F00005_8600_GS00F275CA_4732",
-  "CONT_AWD_75H70627F80013_7527_36F79725D0190_3600",
-  "CONT_AWD_2031JG27F51651_2044_2031JG20D00010_2044",
-  "CONT_AWD_47PE5527F0070_4740_47PE1921D0017_4740",
-  "CONT_AWD_36C25527C0002_3600_-NONE-_-NONE-",
-  "CONT_AWD_47QACA27F0043_4732_47QTSA25A0020_4732",
-  "CONT_AWD_70T03027F8503N004_7013_47QTCA18D00GV_4732",
-  "CONT_AWD_75N98027C00007_7529_-NONE-_-NONE-",
-  "CONT_AWD_70B02C27F00000040_7014_70B02C27A00000002_7014",
-  "CONT_AWD_70CMSW27C00000001_7012_-NONE-_-NONE-",
-  "CONT_AWD_140D0427F1153_1406_140D0423D0001_1406",
-  "CONT_AWD_86615527F00002_8600_GS00F045DA_4732",
-  "CONT_AWD_123J1427C0335_12K2_-NONE-_-NONE-",
-  "CONT_AWD_36C10X27K0138_3600_36C10G25D0025_3600",
-  "CONT_AWD_19AQMM27F0109_1900_GS35F688GA_4732",
-  "CONT_AWD_36A79727F0052_3600_SPE2D117D0023_9700",
-  "CONT_AWD_70FA3127F00000001_7022_70FA3126A00000002_7022",
-  "CONT_AWD_36C24227N0080_3600_36C24226D0024_3600",
-  "CONT_AWD_13TECH27F0003_1323_NNG15SC92B_8000",
-  "CONT_AWD_75FCMC27F0014_7530_75FCMC19D0091_7530",
-  "CONT_AWD_75FCMC27F0013_7530_47QTCA19D00LF_4732",
-  "CONT_AWD_12445227F0005_12C2_12445225D0001_12C2",
-  "CONT_AWD_49100427C0006_4900_-NONE-_-NONE-",
-  "CONT_AWD_1333BJ27F00184002_1344_1333BJ26A00180002_1344",
-  "CONT_AWD_75N99027F00001_7529_75N99023A00002_7529",
-  "CONT_AWD_47QACA27F0040_4732_47QACA26A0049_4732",
-  "CONT_AWD_191NLE27F0004_1900_19AQMM25D0182_1900",
-  "CONT_AWD_6933A227F00023N_6938_693JF725D000032_6938",
-  "CONT_AWD_49100427C0005_4900_-NONE-_-NONE-",
-  "CONT_AWD_697DCK27C00033_6920_-NONE-_-NONE-",
-  "CONT_AWD_6933A227F00019N_6938_693JF725D000032_6938",
-  "CONT_AWD_70RTAC27FR0000003_7001_80TECH26D0519_8000",
   "CONT_AWD_36C24527N0136_3600_36C24523D0117_3600",
-  "CONT_AWD_70US0927F3OTH3207_7009_70US0926D70092111_7009",
-  "CONT_AWD_7571MN27F66002_7571_75P00124D00004_7570",
-  "CONT_AWD_9531CB27F0007_955F_NNG15SC65B_8000",
-  "CONT_AWD_123J1427C0326_12K2_-NONE-_-NONE-",
-  "CONT_AWD_70B01C27F00000011_7014_70B01C26D00000027_7014",
-  "CONT_AWD_6933A227F00020N_6938_693JF725D000032_6938",
-  "CONT_AWD_693JF727F00006N_6938_693JF723D000005_6938",
-  "CONT_AWD_68HERF27C0002_6800_-NONE-_-NONE-",
-  "CONT_AWD_70B02C27F00000041_7014_70B02C27A00000001_7014",
-  "CONT_AWD_70Z03827FA0000033_7008_70Z03827DL0000001_7008",
-  "CONT_AWD_15PNJD27F00000001_1550_GS00F354CA_4732",
-  "CONT_AWD_75FCMC27F0007_7530_75FCMC19D0091_7530",
-  "CONT_AWD_47PC5227F0071_4740_47PE0321D0008_4740",
-  "CONT_AWD_693JJ627F00003N_6930_GS35F464AA_4732",
-  "CONT_AWD_36C10X27F0014_3600_24322625D0002_2400",
-  "CONT_AWD_140PP027C0015_1406_-NONE-_-NONE-",
-  "CONT_AWD_123J1427C0334_12K2_-NONE-_-NONE-",
-  "CONT_AWD_7571MN27C00004_7571_-NONE-_-NONE-",
   "CONT_AWD_49100427C0004_4900_-NONE-_-NONE-",
-  "CONT_AWD_697DCK27F00074_6920_697DCK27D00003_6920",
-  "CONT_AWD_36C25027N0129_3600_36C10X24D0008_3600",
-  "CONT_AWD_15BCTS27F00000036_1540_15BCTS24D00000010_1540",
-  "CONT_AWD_191BWC27P0032_19BM_-NONE-_-NONE-",
-  "CONT_AWD_123J1427C0336_12K2_-NONE-_-NONE-",
-  "CONT_AWD_6933A227F00024N_6938_693JF725D000032_6938",
-  "CONT_AWD_49100427C0003_4900_-NONE-_-NONE-",
-  "CONT_AWD_123J1427C0327_12K2_-NONE-_-NONE-",
-  "CONT_AWD_68HERL27F0017_6800_68HE0P24A0007_6800",
-  "CONT_AWD_128PTA27F0019_1205_47QSWA18D008F_4732",
   "CONT_AWD_123J1427C0317_12K2_-NONE-_-NONE-",
-  "CONT_AWD_123J1427C0313_12K2_-NONE-_-NONE-",
-  "CONT_AWD_70Z03827FC0000003_7008_SPE4A125G0015_9700",
-  "CONT_AWD_70CMSW27FR0000021_7012_70B03C23D00000006_7014",
-  "CONT_AWD_70ZH0327F09230001_7008_70Z02322D09230001_7008",
-  "CONT_AWD_13TECH27F0007_1323_NNG15SD27B_8000",
-  "CONT_AWD_1333BJ27F00180001_1344_47QTCA22D002X_4732",
-  "CONT_AWD_140PP027C0010_1406_-NONE-_-NONE-",
-  "CONT_AWD_49100427C0002_4900_-NONE-_-NONE-",
-  "CONT_AWD_36C25727C0013_3600_-NONE-_-NONE-",
-  "CONT_AWD_75H70527F06008_7527_75H70524D00013_7527",
   "CONT_AWD_49100427F0027_4900_49100426D0002_4900",
-  "CONT_AWD_7571TE27F80076_7571_NNG15SD70B_8000",
-  "CONT_AWD_86615527F00001_8600_47QRAA18D001P_4732",
-  "CONT_AWD_6923G227F00005N_6938_693JF723D000002_6938",
-  "CONT_AWD_36C24727N0050_3600_36C77625D0006_3600",
-  "CONT_AWD_6973GH27C00019_6920_-NONE-_-NONE-",
+  "CONT_AWD_123J1427C0316_12K2_-NONE-_-NONE-",
   "CONT_AWD_36C10X27N0031_3600_36C10X26D0022_3600",
-  "CONT_AWD_36A79727N0020_3600_VA797H17D0022_3600",
-  "CONT_AWD_75FCMC27F0011_7530_47QTCA22D0077_4732",
-  "CONT_AWD_123J1427C0325_12K2_-NONE-_-NONE-",
-  "CONT_AWD_123J1427C0328_12K2_-NONE-_-NONE-",
-  "CONT_AWD_15UBRY27F00000061_1542_15UC0C24D00000193_1542",
-  "CONT_AWD_140PP027C0022_1406_-NONE-_-NONE-",
-  "CONT_AWD_75N98027F00002_7529_75N98022D00014_7529",
-  "CONT_AWD_36C25027N0173_3600_36C25025D0047_3600",
-  "CONT_AWD_1145PC27F0003_1145_1145PC27A0001_1145",
+  "CONT_AWD_36C10X27K0138_3600_36C10G25D0025_3600",
+  "CONT_AWD_1332KP27F0001_1330_1305M423DNEEA0007_1330",
+  "CONT_AWD_36C25727C0013_3600_-NONE-_-NONE-",
+  "CONT_AWD_697DCK27F00074_6920_697DCK27D00003_6920",
+  "CONT_AWD_80TECH27F0046_8000_80TECH26A0008_8000",
+  "CONT_AWD_36C24727N0050_3600_36C77625D0006_3600",
+  "CONT_AWD_123J1427C0334_12K2_-NONE-_-NONE-",
+  "CONT_AWD_1605JW27C0003_1605_-NONE-_-NONE-",
+  "CONT_AWD_70CMSW27FR0000021_7012_70B03C23D00000006_7014",
+  "CONT_AWD_693JF727F00006N_6938_693JF723D000005_6938",
+  "CONT_AWD_70CMSW27C00000001_7012_-NONE-_-NONE-",
   "CONT_AWD_2031JG27F00057_2044_2031JG25D00002_2044",
   "CONT_AWD_36C77627N0058_3600_36C77624D0003_3600",
-  "CONT_AWD_80TECH27F0046_8000_80TECH26A0008_8000",
-  "CONT_AWD_80AFRC27C0001_8000_-NONE-_-NONE-",
-  "CONT_AWD_36C26227P0213_3600_-NONE-_-NONE-",
-  "CONT_AWD_47PE5527F0078_4740_47PE1921D0017_4740",
-  "CONT_AWD_68HERW27F0032_6800_68HERC23D0008_6800",
-  "CONT_AWD_70ZA0127FBSRR0002_7008_70Z03821DB2000002_7008",
-  "CONT_AWD_140GG027F0075_1406_140G0123D0002_1434",
-  "CONT_AWD_6973GH27F00233_6920_6973GH22D00010_6920",
-  "CONT_AWD_86614327C00001_8600_-NONE-_-NONE-",
-  "CONT_AWD_2032H527F00020_2050_47QRAA22D00E3_4732",
-  "CONT_AWD_123J1427C0329_12K2_-NONE-_-NONE-",
-  "CONT_AWD_36C10X27K0142_3600_36C10G25D0013_3600",
-  "CONT_AWD_70Z03827FJ0000030_7008_70Z03824DJ0000002_7008",
-  "CONT_AWD_89243327FFE400809_8900_89243322DFE000019_8900",
   "CONT_AWD_70FB8027F00000007_7022_70FB7026D00000015_7022",
+  "CONT_AWD_75FCMC27F0007_7530_75FCMC19D0091_7530",
+  "CONT_AWD_697DCK27C00033_6920_-NONE-_-NONE-",
+  "CONT_AWD_6933A227F00020N_6938_693JF725D000032_6938",
+  "CONT_AWD_75H70527F06008_7527_75H70524D00013_7527",
+  "CONT_AWD_36C10X27F0014_3600_24322625D0002_2400",
+  "CONT_AWD_140D0427F1153_1406_140D0423D0001_1406",
+  "CONT_AWD_6982AF27C000002_6925_-NONE-_-NONE-",
+  "CONT_AWD_49100427C0002_4900_-NONE-_-NONE-",
+  "CONT_AWD_70ZH0327F09230001_7008_70Z02322D09230001_7008",
+  "CONT_AWD_75FCMC27F0011_7530_47QTCA22D0077_4732",
+  "CONT_AWD_140A1627F0135_1450_140A1627D0018_1450",
+  "CONT_AWD_6933A227F00023N_6938_693JF725D000032_6938",
+  "CONT_AWD_6973GH27C00019_6920_-NONE-_-NONE-",
+  "CONT_AWD_1333P227F0001_1335_1333P226A00000003_1335",
+  "CONT_AWD_70B06C27F00000070_7014_70RDAD21A00000010_7001",
+  "CONT_AWD_47QSWA27F0BCC_4732_47QSWA18D005X_4732",
+  "CONT_AWD_36A79727F0040_3600_SPE2D117D0023_9700",
+  "CONT_AWD_70B01C27F00000011_7014_70B01C26D00000027_7014",
+  "CONT_AWD_123J1427C0329_12K2_-NONE-_-NONE-",
+  "CONT_AWD_140GG027F0075_1406_140G0123D0002_1434",
+  "CONT_AWD_6933A227F00019N_6938_693JF725D000032_6938",
+  "CONT_AWD_15PNJD27F00000001_1550_GS00F354CA_4732",
+  "CONT_AWD_36C25027N0129_3600_36C10X24D0008_3600",
+  "CONT_AWD_36C25727N0133_3600_36C25727D0012_3600",
+  "CONT_AWD_47PE5527F0070_4740_47PE1921D0017_4740",
+  "CONT_AWD_123J1427C0313_12K2_-NONE-_-NONE-",
   "CONT_AWD_6982AF27C000003_6925_-NONE-_-NONE-",
+  "CONT_AWD_70RTAC27FR0000003_7001_80TECH26D0519_8000",
+  "CONT_AWD_123J1427C0336_12K2_-NONE-_-NONE-",
+  "CONT_AWD_68HERL27F0017_6800_68HE0P24A0007_6800",
+  "CONT_AWD_70ZA0127FBSRR0002_7008_70Z03821DB2000002_7008",
+  "CONT_AWD_70Z03827FJ0000030_7008_70Z03824DJ0000002_7008",
+  "CONT_AWD_7571MN27F66002_7571_75P00124D00004_7570",
+  "CONT_AWD_2031JG27F51651_2044_2031JG20D00010_2044",
+  "CONT_AWD_2032H527F00020_2050_47QRAA22D00E3_4732",
+  "CONT_AWD_36C77627N0051_3600_36C77626D0087_3600",
+  "CONT_AWD_7571TE27F80076_7571_NNG15SD70B_8000",
+  "CONT_AWD_75N99027F00001_7529_75N99023A00002_7529",
+  "CONT_AWD_70US0927F3OTH3207_7009_70US0926D70092111_7009",
+  "CONT_AWD_1333BJ27F00180001_1344_47QTCA22D002X_4732",
+  "CONT_AWD_123J1427C0327_12K2_-NONE-_-NONE-",
+  "CONT_AWD_70Z03827FA0000033_7008_70Z03827DL0000001_7008",
+  "CONT_AWD_6923G227F00005N_6938_693JF723D000002_6938",
+  "CONT_AWD_75H70627F80013_7527_36F79725D0190_3600",
+  "CONT_AWD_13TECH27F0007_1323_NNG15SD27B_8000",
+  "CONT_AWD_75FCMC27F0014_7530_75FCMC19D0091_7530",
+  "CONT_AWD_70T03027F8503N004_7013_47QTCA18D00GV_4732",
   "CONT_AWD_697DCK27F00065_6920_697DCK22D00001_6920",
-  "CONT_AWD_1605JW27C0003_1605_-NONE-_-NONE-",
-  "CONT_AWD_123J1427C0316_12K2_-NONE-_-NONE-",
-  "CONT_AWD_1333P227F0001_1335_1333P226A00000003_1335"
+  "CONT_AWD_47QFCA27F0008_4732_47QFCA22D0308_4732",
+  "CONT_AWD_75N98027C00007_7529_-NONE-_-NONE-",
+  "CONT_AWD_12445227F0005_12C2_12445225D0001_12C2",
+  "CONT_AWD_36C24227N0080_3600_36C24226D0024_3600",
+  "CONT_AWD_6933A227F00024N_6938_693JF725D000032_6938",
+  "CONT_AWD_47PE5527F0078_4740_47PE1921D0017_4740",
+  "CONT_AWD_7571MN27C00004_7571_-NONE-_-NONE-",
+  "CONT_AWD_68HERF27C0002_6800_-NONE-_-NONE-",
+  "CONT_AWD_13TECH27F0003_1323_NNG15SC92B_8000",
+  "CONT_AWD_36C10X27K0142_3600_36C10G25D0013_3600",
+  "CONT_AWD_140PP027C0015_1406_-NONE-_-NONE-",
+  "CONT_AWD_123J1427C0326_12K2_-NONE-_-NONE-",
+  "CONT_AWD_70B02C27F00000040_7014_70B02C27A00000002_7014",
+  "CONT_AWD_49100427C0006_4900_-NONE-_-NONE-",
+  "CONT_AWD_15BCTS27F00000036_1540_15BCTS24D00000010_1540",
+  "CONT_AWD_68HERW27F0032_6800_68HERC23D0008_6800",
+  "CONT_AWD_36C26227P0213_3600_-NONE-_-NONE-",
+  "CONT_AWD_47QACA27F0040_4732_47QACA26A0049_4732",
+  "CONT_AWD_123J1427C0328_12K2_-NONE-_-NONE-",
+  "CONT_AWD_9531CB27F0007_955F_NNG15SC65B_8000",
+  "CONT_AWD_1145PC27F0003_1145_1145PC27A0001_1145",
+  "CONT_AWD_36C26027K0003_3600_36C26023D0020_3600",
+  "CONT_AWD_75FCMC27F0013_7530_47QTCA19D00LF_4732",
+  "CONT_AWD_49100427C0007_4900_-NONE-_-NONE-",
+  "CONT_AWD_70Z03827FC0000003_7008_SPE4A125G0015_9700",
+  "CONT_AWD_19AQMM27P0156_1900_-NONE-_-NONE-",
+  "CONT_AWD_140PP027C0022_1406_-NONE-_-NONE-",
+  "CONT_AWD_19AQMM27F0109_1900_GS35F688GA_4732",
+  "CONT_AWD_191BWC27P0032_19BM_-NONE-_-NONE-",
+  "CONT_AWD_47QACA27F0043_4732_47QTSA25A0020_4732",
+  "CONT_AWD_36C25027N0173_3600_36C25025D0047_3600",
+  "CONT_AWD_140PP027C0016_1406_-NONE-_-NONE-",
+  "CONT_AWD_128PTA27F0019_1205_47QSWA18D008F_4732",
+  "CONT_AWD_15UBRY27F00000061_1542_15UC0C24D00000193_1542",
+  "CONT_AWD_49100427C0005_4900_-NONE-_-NONE-",
+  "CONT_AWD_140PP027C0010_1406_-NONE-_-NONE-",
+  "CONT_AWD_86615527F00001_8600_47QRAA18D001P_4732",
+  "CONT_AWD_89243327FFE400809_8900_89243322DFE000019_8900",
+  "CONT_AWD_80AFRC27C0001_8000_-NONE-_-NONE-",
+  "CONT_AWD_123J1427C0325_12K2_-NONE-_-NONE-",
+  "CONT_AWD_693JJ627F00003N_6930_GS35F464AA_4732",
+  "CONT_AWD_123J1427C0335_12K2_-NONE-_-NONE-",
+  "CONT_AWD_36A79727N0020_3600_VA797H17D0022_3600",
+  "CONT_AWD_86615527F00002_8600_GS00F045DA_4732",
+  "CONT_AWD_1333BJ27F00184002_1344_1333BJ26A00180002_1344",
+  "CONT_AWD_75N98027F00002_7529_75N98022D00014_7529",
+  "CONT_AWD_1305M327F0001_1330_47QRAA19D003U_4732",
+  "CONT_AWD_36A79727F0052_3600_SPE2D117D0023_9700",
+  "CONT_AWD_2031JG27F51652_2044_2031JG20D00010_2044",
+  "CONT_AWD_191NLE27F0004_1900_19AQMM25D0182_1900",
+  "CONT_AWD_47PC5227F0071_4740_47PE0321D0008_4740",
+  "CONT_AWD_86615527F00005_8600_GS00F275CA_4732",
+  "CONT_AWD_140RR027C0006_1406_-NONE-_-NONE-",
+  "CONT_AWD_6973GH27F00233_6920_6973GH22D00010_6920",
+  "CONT_AWD_70B02C27F00000041_7014_70B02C27A00000001_7014",
+  "CONT_AWD_86614327C00001_8600_-NONE-_-NONE-",
+  "CONT_AWD_49100427C0003_4900_-NONE-_-NONE-",
+  "CONT_AWD_70FA3127F00000001_7022_70FA3126A00000002_7022",
+  "CONT_AWD_36C25527C0002_3600_-NONE-_-NONE-"
  ],
- "seen_filings": [],
+ "seen_filings": [
+  "0000927628-26-000166",
+  "0001493152-26-056783",
+  "0001193125-26-494640",
+  "0001213900-26-129399",
+  "0001171843-26-008048",
+  "0001104659-26-137025",
+  "0001217160-26-000101",
+  "0001062993-26-006514",
+  "0001214659-26-015435",
+  "0001193125-26-496760",
+  "0001398344-26-021818",
+  "0001493152-26-056439",
+  "0001292814-26-005540",
+  "0001213900-26-129142",
+  "0001286139-26-000039",
+  "0001330399-26-000180",
+  "0001062993-26-006539",
+  "0001193125-26-494479",
+  "0001213900-26-129188",
+  "0001654954-26-010552",
+  "0001672688-26-000156",
+  "0001615165-26-000014",
+  "0000811830-26-000061",
+  "0001493152-26-056714",
+  "0001628280-26-079055",
+  "0001956827-26-000031",
+  "0001326160-26-000055",
+  "0001683168-26-009512",
+  "0001628280-26-079107",
+  "0000070502-26-000871",
+  "0001737450-26-000034",
+  "0001520138-26-000577",
+  "0001493152-26-056703",
+  "0001193125-26-494457",
+  "0001171843-26-008044",
+  "0000070502-26-000827",
+  "0001185185-26-005991",
+  "0001542574-26-000566",
+  "0001493152-26-056701",
+  "0001171843-26-008045",
+  "0001193125-26-494557",
+  "0001193125-26-496716",
+  "0001104659-26-137157",
+  "0001193125-26-496737",
+  "0001193125-26-496654",
+  "0001683168-26-009522",
+  "0001893417-26-000025",
+  "0001493152-26-056775",
+  "0001210708-26-000124",
+  "0001437749-26-039730",
+  "0001213900-26-129474",
+  "0001062993-26-006528",
+  "0000070502-26-000865",
+  "0001104659-26-136981",
+  "0000927089-26-000204",
+  "0001213900-26-129111",
+  "0001437749-26-039776",
+  "0001193125-26-496704",
+  "0001213900-26-129379",
+  "0001193125-26-496147",
+  "0000070502-26-000841",
+  "0001213900-26-129377",
+  "0001628280-26-079083",
+  "0001213900-26-129479",
+  "0001262976-26-000062",
+  "0001193125-26-496741",
+  "0001683168-26-009456",
+  "0001099219-26-000069",
+  "0000103595-26-000025",
+  "0001104659-26-136591",
+  "0001193125-26-496790",
+  "0001437749-26-039727",
+  "0001214659-26-015434",
+  "0001104659-26-137174",
+  "0001104659-26-137181",
+  "0001279569-26-001154",
+  "0001213900-26-128951",
+  "0001493152-26-056477",
+  "0001213900-26-129252",
+  "0001493152-26-056423",
+  "0001104659-26-136572",
+  "0000037996-26-000222",
+  "0001292814-26-005534",
+  "0001345099-26-000113",
+  "0001493152-26-056780",
+  "0001753926-26-002420",
+  "0001493152-26-056707",
+  "0001193125-26-494438",
+  "0001493152-26-056773",
+  "0001193125-26-496219",
+  "0001213900-26-129447",
+  "0001493152-26-056435",
+  "0001104659-26-137023",
+  "0001527541-26-000495",
+  "0001493152-26-056422",
+  "0001213900-26-128701",
+  "0000070502-26-000877",
+  "0001213900-26-129548",
+  "0001213900-26-128774",
+  "0001193125-26-494651",
+  "0001292814-26-005538",
+  "0001628280-26-078940",
+  "0001437749-26-039777",
+  "0001437749-26-039779",
+  "0001193125-26-496242",
+  "0001140361-26-048062",
+  "0000070502-26-000857",
+  "0001193125-26-496050",
+  "0000070502-26-000839",
+  "0001628280-26-079067",
+  "0001331757-26-000223",
+  "0001140361-26-048071",
+  "0001292814-26-005532",
+  "0001140361-26-048006",
+  "0001062993-26-006541",
+  "0001835830-26-000051",
+  "0000070502-26-000833",
+  "0001193125-26-496712",
+  "0001213900-26-129194",
+  "0001193125-26-493997",
+  "0001213900-26-128889",
+  "0001193125-26-496167",
+  "0001654954-26-010550",
+  "0001645113-26-000093",
+  "0001213900-26-129175",
+  "0000070502-26-000829",
+  "0001104659-26-136431",
+  "0001193125-26-495954",
+  "0001213900-26-129389",
+  "0000070502-26-000867",
+  "0001140361-26-048028",
+  "0001493152-26-056709",
+  "0001213900-26-129357",
+  "0001493152-26-056680",
+  "0001481792-26-000153",
+  "0000078003-26-000139",
+  "0001104659-26-137085",
+  "0001477932-26-007550",
+  "0001193125-26-494614",
+  "0001213900-26-129459",
+  "0001493152-26-056774",
+  "0001637459-26-000095",
+  "0001213900-26-129481",
+  "0000950103-26-019232",
+  "0001104659-26-136979",
+  "0000070502-26-000886",
+  "0001185185-26-006001",
+  "0001326380-26-000086",
+  "0001654954-26-010548",
+  "0000950103-26-019243",
+  "0001477932-26-007545",
+  "0001193125-26-495926",
+  "0000070502-26-000835",
+  "0001683168-26-009520",
+  "0001628280-26-078963",
+  "0001171843-26-008043",
+  "0001193125-26-496656",
+  "0001213900-26-129001",
+  "0001628280-26-078939",
+  "0001628280-26-079090",
+  "0001104659-26-137021",
+  "0001493152-26-056705",
+  "0001493152-26-056782",
+  "0001829126-26-013421",
+  "0001058090-26-000112",
+  "0001493152-26-056354",
+  "0001709048-26-000275",
+  "0001628280-26-078947",
+  "0001213900-26-129109",
+  "0001193125-26-496733",
+  "0001437749-26-039736",
+  "0001104659-26-137101",
+  "0001527541-26-000499",
+  "0000919574-26-008457",
+  "0001279569-26-001150",
+  "0001493152-26-056777",
+  "0001217160-26-000098",
+  "0000070502-26-000875",
+  "0001185185-26-005985",
+  "0001292814-26-005542",
+  "0001185185-26-006020",
+  "0001104659-26-137088",
+  "0000950103-26-019248",
+  "0000933267-26-000101",
+  "0001104659-26-137022",
+  "0001213900-26-129323",
+  "0001193125-26-494648",
+  "0001193125-26-496297",
+  "0001193125-26-496157",
+  "0001213900-26-129359",
+  "0001193125-26-493789",
+  "0001213900-26-129455",
+  "0001213900-26-129509",
+  "0001437749-26-039505",
+  "0001213900-26-129381",
+  "0001493152-26-056751",
+  "0001193125-26-496224",
+  "0001493152-26-056781",
+  "0000314489-26-000084",
+  "0001193125-26-494442",
+  "0000070502-26-000831",
+  "0001213900-26-129482",
+  "0001654954-26-010542",
+  "0000070502-26-000849",
+  "0001213900-26-129478",
+  "0001213900-26-129337",
+  "0001104659-26-136906",
+  "0000070502-26-000873",
+  "0000070502-26-000847",
+  "0001193125-26-496792",
+  "0001104659-26-136554",
+  "0001104659-26-137169",
+  "0000070502-26-000869",
+  "0001731122-26-001532",
+  "0000070502-26-000845",
+  "0001654954-26-010534",
+  "0001538263-26-000125",
+  "0001193125-26-496160",
+  "0001193125-26-496648",
+  "0001213900-26-129508",
+  "0001193125-26-496220",
+  "0001213900-26-129312",
+  "0001217160-26-000096",
+  "0001213900-26-129476",
+  "0001493152-26-056741",
+  "0001193125-26-496757",
+  "0001493152-26-056787",
+  "0001171843-26-008049",
+  "0001193125-26-496201",
+  "0001918704-26-039001",
+  "0001654954-26-010539",
+  "0001527541-26-000497",
+  "0001217160-26-000094",
+  "0000070502-26-000855",
+  "0001213900-26-129124",
+  "0001214659-26-015433",
+  "0001213900-26-129341",
+  "0001193125-26-494202",
+  "0000070502-26-000879",
+  "0001493152-26-056719",
+  "0001213900-26-129365",
+  "0001104659-26-137005",
+  "0001193125-26-496203",
+  "0001193125-26-496491",
+  "0001213900-26-128939",
+  "0001213900-26-129387",
+  "0000804269-26-000036",
+  "0001213900-26-129466",
+  "0000070502-26-000851",
+  "0001193125-26-496732",
+  "0001213900-26-129421",
+  "0001104659-26-136989",
+  "0001628280-26-078670",
+  "0001193125-26-496788",
+  "0001213900-26-129058",
+  "0001493152-26-056786",
+  "0001193125-26-496751",
+  "0001663577-26-000400",
+  "0001193125-26-496657",
+  "0001213900-26-128924",
+  "0001437749-26-039758",
+  "0001654954-26-010536",
+  "0001171843-26-008036",
+  "0001539497-26-003329",
+  "0001279569-26-001152",
+  "0001062993-26-006509",
+  "0001213900-26-129200",
+  "0001549595-26-000061",
+  "0001628280-26-078680",
+  "0001193125-26-496806",
+  "0000933267-26-000099",
+  "0001213900-26-129332",
+  "0000070502-26-000837",
+  "0001493152-26-056690",
+  "0001193125-26-496727",
+  "0000785161-26-000254",
+  "0001213900-26-129477",
+  "0000070502-26-000861",
+  "0001193125-26-495200",
+  "0001628280-26-078684",
+  "0000943374-26-000516",
+  "0001493152-26-056776",
+  "0001776985-26-000089",
+  "0001493152-26-056424",
+  "0001292814-26-005536",
+  "0001193125-26-496745",
+  "0000070502-26-000843",
+  "0001193125-26-496798",
+  "0000070502-26-000863",
+  "0001213900-26-129358",
+  "0001753926-26-002410",
+  "0000811589-26-000167",
+  "0001437749-26-039760",
+  "0000943374-26-000514",
+  "0001140361-26-047805",
+  "0001292814-26-005530",
+  "0001193125-26-496229",
+  "0001213900-26-129030",
+  "0000070502-26-000853",
+  "0001628280-26-078961",
+  "0001564708-26-000282",
+  "0001331754-26-000249",
+  "0001213900-26-129488",
+  "0001628280-26-079042",
+  "0001213900-26-129449",
+  "0000070502-26-000859",
+  "0001654954-26-010544",
+  "0001213900-26-129467",
+  "0001279569-26-001156",
+  "0000029915-26-000110",
+  "0001104659-26-137173",
+  "0000950103-26-019242",
+  "0000070502-26-000883",
+  "0001243429-26-000123",
+  "0001477932-26-007542",
+  "0000070502-26-000881",
+  "0001437749-26-039771",
+  "0001193125-26-496936",
+  "0001663577-26-000402",
+  "0001325878-26-000255",
+  "0001104659-26-137100",
+  "0001918704-26-039003",
+  "0001171520-26-000350",
+  "0001795586-26-000059"
+ ],
  "seen_news": [
-  "144333201",
-  "144434300",
-  "144404808",
-  "144346231",
-  "144255077",
-  "144435449",
-  "144405895",
-  "144435438",
-  "144261731",
-  "144345169",
-  "144320754",
-  "144321556",
-  "144269514",
-  "144345166",
-  "144435432",
-  "144405903",
-  "144261983",
-  "144269222",
-  "144254687",
-  "144404780",
-  "144345662",
-  "144345648",
-  "144345171",
-  "144345636",
-  "144255083",
-  "144255106",
-  "144333200",
-  "144404781",
-  "144436786",
-  "144435452",
-  "144289251",
-  "144405890",
-  "144404807",
-  "144345163",
-  "144254681",
-  "144405902",
-  "144436770",
-  "144320747",
-  "144404792",
-  "144261728",
-  "144269224",
-  "144254837",
-  "144320757",
-  "144435517",
-  "144254682",
-  "144255108",
-  "144435444",
-  "144404784",
-  "144269546",
-  "144345693",
-  "144404796",
-  "144255078",
-  "144254830",
-  "144435440",
-  "144435434",
-  "144231210",
-  "144255110",
-  "144332787",
-  "144436760",
-  "144231228",
-  "144345619",
-  "144231276",
-  "144404815",
-  "144404763",
-  "144435506",
-  "144436759",
-  "144231236",
-  "144254673",
-  "144332790",
-  "144269553",
-  "144269541",
-  "144249566",
-  "144254671",
-  "144249653",
-  "144310272",
-  "144435469",
-  "144345660",
-  "144255099",
-  "144254692",
-  "144320750",
-  "144254844",
-  "144321150",
-  "144436782",
-  "144345650",
-  "144435497",
-  "144345161",
-  "144231231",
-  "144269212",
-  "144233639",
-  "144269528",
-  "144321146",
-  "144345613",
-  "144255105",
-  "144309906",
-  "144404765",
-  "144254672",
-  "144345659",
-  "144345614",
-  "144269520",
-  "144436779",
-  "144346774",
-  "144404818",
-  "144320744",
-  "144255094",
-  "144345165",
-  "144254853",
-  "144254684",
-  "144345155",
-  "144269551",
-  "144254825",
-  "144236109",
-  "144255101",
-  "144321143",
-  "144345157",
-  "144345677",
-  "144405884",
-  "144438085",
-  "144435455",
-  "144254883",
-  "144254850",
-  "144255081",
-  "144436803",
-  "144346773",
-  "144254845",
-  "144435447",
-  "144255096",
-  "144249557",
-  "144321141",
-  "144231233",
-  "144436795",
-  "144249554",
-  "144405896",
-  "144231216",
-  "144404770",
-  "144254863",
-  "144269524",
-  "144269234",
-  "144261727",
-  "144255100",
-  "144231220",
-  "144255112",
-  "144255085",
-  "144435439",
-  "144231219",
-  "144435507",
-  "144254691",
-  "144435457",
-  "144269555",
-  "144404806",
-  "144254867",
-  "144435422",
-  "144435525",
-  "144254685",
-  "144436776",
-  "144404749",
-  "144255354",
-  "144435437",
-  "144249649",
-  "144404761",
-  "144321153",
-  "144254874",
-  "144434289",
-  "144254849",
-  "144435460",
-  "144231278",
-  "144249562",
-  "144345696",
-  "144438088",
-  "144269214",
-  "144269218",
-  "144435483",
-  "144436778",
-  "144231234",
-  "144435484",
-  "144269879",
-  "144269231",
-  "144435487",
-  "144345639",
-  "144254828",
-  "144254688",
-  "144345160",
-  "144404760",
-  "144404762",
-  "144345615",
-  "144236108",
-  "144254669",
-  "144345688",
-  "144254860",
-  "144269536",
-  "144404739",
-  "144254689",
-  "144346775",
-  "144254866",
-  "144321144",
-  "144345644",
-  "144435445",
-  "144434295",
-  "144254879",
-  "144254695",
-  "144404800",
-  "144404735",
-  "144436767",
-  "144255111",
-  "144254846",
-  "144435492",
-  "144435512",
-  "144255113",
-  "144261730",
-  "144309907",
-  "144345152",
-  "144255090",
-  "144436761",
-  "144434280",
-  "144288899",
-  "144404788",
-  "144434291",
-  "144278928",
-  "144321156",
-  "144345678",
-  "144269223",
-  "144345168",
-  "144435503",
-  "144254841",
-  "144404801",
-  "144269226",
-  "144345151",
-  "144269549",
-  "144438083",
-  "144435465",
-  "144345676",
-  "144254674",
-  "144404774",
-  "144236106",
-  "144345645",
-  "144247897",
-  "144269542",
-  "144434288",
-  "144249651",
-  "144436783",
-  "144236105",
-  "144435448",
-  "144288893",
-  "144236107",
-  "144269539",
-  "144321148",
-  "144254696",
-  "144435504",
-  "144435466",
-  "144255097",
-  "144254838",
-  "144404791",
-  "144435451",
-  "144346223",
-  "144345663",
-  "144345153",
-  "144404741",
-  "144436752",
-  "144434293",
-  "144249648",
-  "144269540",
-  "144435450",
-  "144435462",
-  "144435501",
-  "144249564",
-  "144254847",
-  "144255098",
-  "144346224",
-  "144255069",
-  "144269225",
-  "144249568",
-  "144309904",
-  "144404789",
-  "144345642",
-  "144254839",
-  "144254843",
-  "144345156",
-  "144436774",
-  "144435420",
-  "144236162",
-  "144269538",
-  "144438084",
-  "144345173",
-  "144435454",
-  "144333198",
-  "144436773",
-  "144289248",
-  "144436756",
-  "144435474",
-  "144320742",
-  "144320755",
-  "144435464",
-  "144254683",
-  "144254856",
-  "144249650",
-  "144436764",
-  "144345687",
-  "144436787",
-  "144254859",
-  "144405889",
-  "144435518",
-  "144405901",
-  "144269217",
-  "144231238",
-  "144269552",
-  "144345657",
-  "144255082",
-  "144345159",
-  "144269220",
-  "144333199",
-  "144289252",
-  "144231218",
-  "144404751",
-  "144435461",
-  "144269530",
-  "144435442",
-  "144404742",
-  "144321147",
-  "144346230",
-  "144435482",
-  "144333197",
-  "144254824",
-  "144404812",
-  "144321136",
-  "144404778",
-  "144269521",
-  "144346227",
-  "144404767",
-  "144435522",
-  "144345672",
-  "144321139",
-  "144254875",
-  "144435505",
-  "144405909",
-  "144231215",
-  "144249552",
-  "144436805",
-  "144231237",
-  "144404756",
-  "144254835",
-  "144231209",
-  "144345605",
-  "144404810",
-  "144345686",
-  "144345633",
-  "144404802",
-  "144404787",
-  "144435490",
-  "144254698",
-  "144269878",
-  "144231222",
-  "144346770",
-  "144249558",
-  "144345630",
-  "144435425",
-  "144255104",
-  "144289247",
-  "144345697",
-  "144435463",
-  "144269221",
-  "144435424",
-  "144404743",
-  "144269211",
-  "144434277",
-  "144289253",
-  "144435485",
-  "144404797",
-  "144345666",
-  "144269215",
-  "144436802",
-  "144345669",
-  "144404804",
-  "144278926",
-  "144345653",
-  "144269209",
-  "144254870",
-  "144404785",
-  "144435513",
-  "144404753",
-  "144345616",
-  "144435476",
-  "144435498",
-  "144438087",
-  "144345621",
-  "144320748",
-  "144255072",
-  "144435426",
-  "144345622",
-  "144255084",
-  "144332788",
-  "144231277",
-  "144254885",
-  "144288898",
-  "144404750",
-  "144236102",
-  "144254820",
-  "144434287",
-  "144269535",
-  "144249644",
-  "144435502",
-  "144435495",
-  "144254881",
-  "144435470",
-  "144254693",
-  "144404758",
-  "144236100",
-  "144269205",
-  "144435516",
-  "144255092",
-  "144436799",
-  "144404772",
-  "144435491",
-  "144278932",
-  "144254878",
-  "144404747",
-  "144435514",
-  "144269230",
-  "144261979",
-  "144345655",
-  "144254857",
-  "144289249",
-  "144278925",
-  "144404782",
-  "144254861",
-  "144435510",
-  "144404752",
-  "144321557",
-  "144254823",
-  "144345652",
-  "144269509",
-  "144404799",
-  "144345649",
-  "144249553",
-  "144404757",
-  "144435429",
-  "144249567",
-  "144231230",
-  "144269544",
-  "144269207",
-  "144309908",
-  "144435458",
-  "144254822",
-  "144404773",
-  "144255353",
-  "144404795",
-  "144435509",
-  "144436771",
-  "144404775",
-  "144345170",
-  "144231223",
-  "144405905",
-  "144436765",
-  "144345667",
-  "144435459",
-  "144345674",
-  "144269545",
-  "144254836",
-  "144269547",
-  "144435527",
-  "144436753",
-  "144436769",
-  "144255068",
-  "144346771",
-  "144231224",
-  "144254670",
-  "144435479",
-  "144345664",
-  "144435486",
-  "144261980",
-  "144269511",
-  "144261734",
-  "144345162",
-  "144320756",
-  "144435471",
-  "144321145",
-  "144435428",
-  "144254862",
-  "144436777",
-  "144345164",
-  "144436792",
-  "144254876",
-  "144254877",
-  "144434286",
-  "144254810",
-  "144269206",
-  "144405898",
-  "144404786",
-  "144269554",
-  "144434299",
-  "144435441",
-  "144255116",
-  "144435421",
-  "144346233",
-  "144231211",
-  "144261733",
-  "144254832",
-  "144435508",
-  "144404814",
-  "144269532",
-  "144435478",
+  "144254831",
   "144436763",
-  "144320749",
-  "144405893",
-  "144345692",
-  "144269232",
-  "144236101",
-  "144346225",
-  "144345158",
-  "144269510",
-  "144434298",
-  "144345685",
-  "144434296",
-  "144333202",
-  "144269233",
-  "144345611",
-  "144254680",
-  "144345637",
-  "144345690",
-  "144310633",
-  "144435473",
-  "144404793",
-  "144254840",
-  "144345643",
-  "144404817",
-  "144254842",
-  "144404783",
-  "144435456",
-  "144249647",
-  "144249563",
-  "144255080",
-  "144269228",
-  "144436804",
-  "144434282",
-  "144435488",
-  "144404768",
-  "144321151",
-  "144254880",
-  "144435521",
-  "144254677",
-  "144254819",
-  "144288896",
-  "144345673",
-  "144435446",
-  "144405897",
-  "144269526",
-  "144345651",
-  "144345635",
-  "144255115",
-  "144405892",
-  "144345682",
-  "144404809",
-  "144255075",
-  "144345618",
-  "144254848",
-  "144436794",
-  "144434301",
-  "144249551",
-  "144254700",
-  "144309911",
-  "144237760",
-  "144345617",
-  "144345167",
-  "144269525",
-  "144236163",
-  "144345623",
-  "144320743",
-  "144269534",
-  "144278930",
-  "144288903",
-  "144404759",
-  "144269219",
-  "144436755",
-  "144269529",
-  "144435520",
-  "144269533",
-  "144345656",
-  "144255107",
-  "144436754",
-  "144435431",
-  "144236104",
-  "144255076",
-  "144269216",
-  "144255102",
-  "144404816",
-  "144254858",
-  "144404771",
-  "144345670",
-  "144254697",
-  "144269548",
-  "144404777",
-  "144254829",
-  "144289250",
-  "144436800",
-  "144249645",
-  "144435472",
-  "144261982",
-  "144436798",
-  "144254699",
-  "144404811",
-  "144405908",
-  "144435467",
-  "144321138",
-  "144254868",
-  "144278924",
-  "144320746",
-  "144436768",
-  "144434284",
-  "144435524",
-  "144321140",
-  "144345683",
-  "144345641",
-  "144255086",
-  "144345612",
-  "144404794",
-  "144261732",
-  "144345632",
-  "144405906",
-  "144255087",
-  "144435519",
-  "144436793",
-  "144254678",
-  "144261981",
-  "144254679",
-  "144231213",
-  "144436785",
+  "144436795",
+  "144236108",
   "144436791",
-  "144345172",
-  "144309905",
-  "144255118",
-  "144404736",
-  "144255103",
-  "144254821",
-  "144405904",
-  "144345620",
-  "144436784",
-  "144345646",
-  "144435430",
-  "144434297",
-  "144332789",
-  "144249560",
-  "144255079",
-  "144278927",
-  "144288901",
-  "144345600",
-  "144269537",
-  "144309912",
-  "144249556",
-  "144405891",
-  "144254884",
-  "144254676",
-  "144309910",
-  "144231226",
-  "144249561",
-  "144345640",
-  "144404746",
-  "144249555",
-  "144288902",
-  "144435427",
-  "144346228",
-  "144345671",
-  "144435493",
-  "144436781",
-  "144404734",
-  "144434294",
-  "144404769",
-  "144346232",
-  "144345680",
-  "144345694",
-  "144254851",
-  "144435500",
-  "144434279",
-  "144254855",
-  "144254864",
-  "144436780",
-  "144346229",
-  "144345695",
-  "144346226",
-  "144435480",
-  "144254869",
-  "144254882",
-  "144435443",
-  "144404748",
-  "144438086",
-  "144269227",
-  "144261729",
-  "144231227",
-  "144404764",
-  "144345629",
-  "144254865",
-  "144254872",
-  "144231235",
-  "144404766",
-  "144405899",
-  "144249646",
-  "144435494",
-  "144346772",
-  "144435436",
-  "144404805",
-  "144345668",
-  "144345625",
-  "144321155",
-  "144254871",
-  "144434281",
-  "144404740",
-  "144236103",
-  "144321152",
-  "144269543",
-  "144254852",
-  "144404738",
-  "144321154",
-  "144434292",
-  "144255117",
-  "144321142",
-  "144288895",
-  "144345684",
-  "144436766",
-  "144269522",
-  "144254694",
-  "144435515",
-  "144269527",
-  "144332786",
-  "144435496",
-  "144320753",
-  "144320751",
-  "144254854",
-  "144345658",
-  "144345628",
-  "144255352",
-  "144269556",
-  "144320745",
-  "144231225",
-  "144434278",
+  "144436804",
+  "144404776",
+  "144435434",
   "144249565",
-  "144254826",
-  "144404755",
-  "144434283",
-  "144435423",
-  "144405894",
-  "144288897",
-  "144436775",
+  "144320745",
+  "144249566",
+  "144346773",
+  "144231233",
+  "144435453",
+  "144436801",
+  "144345614",
+  "144435487",
+  "144550125",
+  "144434289",
+  "144404794",
+  "144436780",
+  "144269511",
+  "144436758",
+  "144435523",
+  "144249562",
+  "144249560",
+  "144435498",
+  "144254822",
+  "144254862",
+  "144404744",
+  "144404800",
+  "144269539",
+  "144436787",
+  "144321143",
+  "144404752",
+  "144309905",
+  "144345684",
+  "144345171",
+  "144269223",
+  "144332786",
+  "144512523",
+  "144434300",
+  "144269215",
+  "144231210",
+  "144231209",
+  "144236102",
+  "144551446",
+  "144261727",
+  "144590719",
+  "144321140",
+  "144255117",
+  "144255096",
+  "144254819",
+  "144512518",
+  "144435452",
+  "144435470",
+  "144255105",
+  "144249551",
+  "144435455",
+  "144434282",
+  "144551442",
+  "144255103",
+  "144436800",
+  "144435527",
+  "144289250",
+  "144436783",
+  "144289253",
   "144254834",
-  "144269229",
-  "144436790",
+  "144345665",
+  "144333202",
+  "144435501",
+  "144551463",
+  "144321141",
+  "144236106",
+  "144404814",
+  "144435446",
+  "144551470",
   "144436797",
-  "144255089",
-  "144345679",
-  "144255114",
-  "144436757",
-  "144254686",
-  "144236164",
+  "144345663",
+  "144404739",
+  "144249647",
+  "144269546",
+  "144436764",
+  "144345693",
+  "144254689",
   "144269213",
-  "144231214",
-  "144404754",
-  "144254675",
-  "144345154",
+  "144321149",
+  "144405909",
+  "144255094",
+  "144405893",
+  "144269224",
+  "144231234",
+  "144512520",
+  "144551474",
+  "144255080",
+  "144404773",
+  "144269555",
+  "144278930",
+  "144405899",
+  "144346222",
+  "144345670",
+  "144254830",
+  "144320757",
+  "144269232",
+  "144269551",
+  "144309908",
+  "144321138",
+  "144550126",
+  "144404807",
+  "144436774",
+  "144254682",
+  "144231217",
+  "144436784",
+  "144345622",
+  "144231235",
+  "144254870",
+  "144405902",
+  "144436796",
+  "144345658",
+  "144254683",
+  "144269524",
+  "144254885",
+  "144436754",
+  "144345635",
+  "144551447",
+  "144436794",
+  "144404796",
+  "144404746",
+  "144345615",
+  "144254676",
+  "144512515",
+  "144405900",
+  "144269226",
+  "144288899",
+  "144254839",
+  "144550121",
+  "144404742",
+  "144435465",
+  "144288900",
+  "144405898",
+  "144269205",
+  "144404743",
+  "144435488",
+  "144321152",
+  "144404762",
+  "144236104",
+  "144254872",
+  "144436766",
+  "144435461",
+  "144269520",
+  "144255104",
+  "144254846",
+  "144269210",
+  "144435503",
+  "144269230",
+  "144231229",
+  "144434294",
+  "144278926",
+  "144404808",
+  "144345674",
+  "144405896",
+  "144346233",
+  "144404777",
+  "144404784",
+  "144435515",
   "144345647",
   "144254833",
-  "144404744",
-  "144404790",
-  "144435499",
-  "144269235",
-  "144404798",
-  "144435468",
-  "144346222",
-  "144345624",
-  "144231217",
-  "144435523",
-  "144321135",
-  "144278929",
-  "144254873",
-  "144345634",
-  "144435453",
-  "144404813",
-  "144435435",
-  "144436762",
-  "144345627",
-  "144345681",
-  "144254690",
-  "144231232",
-  "144249559",
-  "144269210",
-  "144255093",
-  "144269531",
-  "144278931",
-  "144288900",
-  "144231229",
-  "144405900",
-  "144436772",
-  "144255073",
-  "144435489",
-  "144254831",
-  "144345675",
-  "144404776",
-  "144435511",
-  "144436758",
-  "144345691",
-  "144345665",
-  "144436796",
-  "144321149",
-  "144309909",
-  "144269208",
-  "144255109",
-  "144345654",
+  "144345668",
   "144404745",
+  "144254690",
+  "144345697",
+  "144404809",
+  "144269509",
+  "144321148",
+  "144320756",
+  "144551441",
+  "144551461",
+  "144269549",
+  "144321144",
+  "144435436",
+  "144236163",
+  "144255075",
+  "144435460",
+  "144436779",
+  "144404780",
+  "144254851",
+  "144512517",
+  "144511227",
+  "144255111",
+  "144269222",
+  "144231227",
+  "144435463",
+  "144269526",
+  "144435519",
+  "144434299",
+  "144436788",
+  "144345677",
+  "144261983",
+  "144345685",
+  "144435422",
+  "144404793",
+  "144346775",
+  "144346230",
+  "144345672",
+  "144254835",
+  "144404782",
+  "144321557",
+  "144310633",
+  "144551445",
+  "144404806",
+  "144254696",
+  "144345660",
+  "144254697",
+  "144345626",
+  "144320742",
+  "144404765",
+  "144435454",
+  "144269209",
+  "144269227",
+  "144405889",
+  "144254844",
+  "144345689",
+  "144345605",
+  "144435490",
+  "144436769",
+  "144345151",
+  "144435522",
+  "144435513",
+  "144345621",
+  "144261979",
+  "144261982",
+  "144404767",
+  "144404810",
+  "144249644",
+  "144404749",
+  "144404798",
+  "144436755",
+  "144438085",
+  "144345681",
+  "144255068",
+  "144345659",
+  "144249552",
+  "144254864",
+  "144345600",
+  "144269552",
+  "144254821",
+  "144552826",
+  "144404734",
+  "144551460",
+  "144249557",
+  "144435459",
+  "144436798",
+  "144255106",
+  "144436793",
+  "144435468",
+  "144550124",
+  "144436782",
+  "144345696",
+  "144404804",
+  "144404817",
+  "144269538",
+  "144254687",
+  "144345611",
+  "144254698",
+  "144321142",
+  "144289252",
+  "144309912",
+  "144550122",
+  "144550114",
+  "144309911",
+  "144255112",
+  "144254857",
+  "144345154",
+  "144551466",
+  "144345686",
+  "144551459",
+  "144261733",
+  "144233639",
+  "144269527",
+  "144435504",
+  "144346227",
+  "144404750",
+  "144434298",
+  "144346223",
+  "144404818",
+  "144254847",
+  "144345657",
+  "144436799",
+  "144249567",
+  "144255108",
+  "144551450",
+  "144550123",
+  "144434293",
+  "144404751",
+  "144255084",
+  "144231218",
+  "144231232",
+  "144405908",
+  "144255354",
+  "144345666",
+  "144269536",
+  "144254685",
+  "144309904",
+  "144231220",
+  "144231224",
+  "144231221",
+  "144434284",
+  "144269514",
+  "144269544",
+  "144269879",
+  "144255090",
+  "144404748",
+  "144550119",
+  "144404792",
+  "144435474",
+  "144404747",
+  "144434283",
+  "144288894",
+  "144261732",
+  "144511226",
+  "144436768",
+  "144255078",
+  "144551455",
+  "144436805",
+  "144435426",
+  "144269531",
+  "144269510",
+  "144345625",
+  "144320752",
+  "144551462",
+  "144345643",
+  "144345645",
+  "144231237",
+  "144255102",
+  "144551472",
+  "144435485",
+  "144269523",
+  "144255100",
+  "144435450",
+  "144333198",
+  "144345632",
+  "144345673",
+  "144255115",
+  "144404778",
+  "144435445",
+  "144346772",
+  "144552824",
+  "144269541",
+  "144254670",
+  "144404789",
+  "144269878",
+  "144320744",
+  "144435456",
+  "144254688",
+  "144345656",
+  "144249555",
+  "144332790",
+  "144254848",
+  "144269219",
+  "144269535",
+  "144405906",
+  "144436778",
+  "144346231",
+  "144249553",
+  "144333199",
+  "144255118",
+  "144345678",
+  "144254877",
+  "144254823",
+  "144435506",
+  "144435521",
+  "144345641",
+  "144345669",
+  "144404791",
+  "144551468",
+  "144550113",
+  "144404755",
+  "144254832",
+  "144255107",
+  "144435518",
+  "144321137",
+  "144289247",
+  "144236101",
+  "144254692",
+  "144345159",
+  "144404816",
+  "144511224",
+  "144345168",
+  "144254680",
+  "144434296",
+  "144345155",
+  "144435525",
+  "144254825",
+  "144435495",
+  "144404757",
+  "144345624",
+  "144254879",
+  "144255352",
+  "144255077",
+  "144249646",
+  "144288897",
+  "144404813",
+  "144333197",
+  "144320750",
+  "144254873",
+  "144254673",
+  "144346228",
+  "144254849",
+  "144404797",
+  "144255089",
+  "144254671",
+  "144346229",
+  "144435443",
+  "144551457",
+  "144269543",
+  "144551475",
+  "144345617",
+  "144435502",
+  "144269534",
+  "144255110",
+  "144404756",
+  "144345695",
+  "144552825",
+  "144231238",
+  "144254863",
+  "144254829",
+  "144254837",
+  "144345694",
+  "144345156",
+  "144435440",
+  "144404768",
+  "144345679",
+  "144254675",
+  "144269214",
+  "144320754",
+  "144254693",
+  "144269550",
+  "144345650",
+  "144255082",
+  "144269208",
+  "144236109",
+  "144435508",
+  "144551444",
+  "144261730",
+  "144236100",
+  "144436775",
+  "144435524",
+  "144249651",
+  "144254871",
+  "144345637",
+  "144551452",
+  "144550111",
+  "144255083",
+  "144435428",
+  "144436770",
+  "144405897",
+  "144550115",
+  "144404758",
+  "144236162",
+  "144254686",
+  "144345646",
+  "144404801",
+  "144254827",
+  "144255114",
+  "144254694",
+  "144231219",
+  "144435520",
+  "144512521",
+  "144434285",
+  "144278929",
+  "144255095",
+  "144345628",
+  "144231236",
+  "144288902",
+  "144269220",
+  "144231213",
+  "144551464",
+  "144434301",
+  "144436767",
+  "144434280",
+  "144438087",
+  "144254843",
+  "144309906",
+  "144231228",
+  "144435435",
+  "144405891",
+  "144438084",
+  "144435449",
+  "144436756",
+  "144255113",
+  "144404738",
+  "144261729",
+  "144551451",
+  "144231231",
+  "144345633",
+  "144269212",
+  "144435512",
+  "144436762",
+  "144551467",
+  "144269533",
+  "144434290",
+  "144551453",
+  "144345173",
+  "144435478",
+  "144345664",
+  "144309907",
+  "144346232",
+  "144436789",
+  "144345620",
+  "144269521",
+  "144289249",
+  "144269225",
+  "144261734",
+  "144404786",
+  "144320743",
+  "144320746",
+  "144345640",
+  "144289248",
+  "144434287",
+  "144320751",
+  "144345612",
+  "144435482",
+  "144435497",
+  "144269235",
+  "144254841",
+  "144436777",
+  "144254884",
+  "144288895",
+  "144435499",
+  "144254820",
+  "144310272",
+  "144254860",
+  "144269553",
+  "144255085",
+  "144345170",
+  "144550112",
+  "144346770",
+  "144269530",
+  "144345682",
+  "144254699",
+  "144512519",
+  "144436803",
+  "144435469",
+  "144345683",
+  "144269221",
+  "144254677",
+  "144550110",
+  "144551458",
+  "144436776",
+  "144345169",
+  "144231278",
+  "144278925",
+  "144255079",
+  "144551465",
+  "144255081",
+  "144255069",
+  "144435441",
+  "144404760",
+  "144435433",
+  "144255073",
+  "144255093",
+  "144550118",
+  "144435489",
+  "144345653",
+  "144404770",
+  "144255097",
+  "144345644",
+  "144254684",
+  "144236105",
+  "144254700",
+  "144404766",
   "144435475",
-  "144435526",
+  "144404740",
+  "144346224",
+  "144435493",
+  "144346226",
+  "144254691",
+  "144345655",
+  "144255087",
+  "144345651",
+  "144309910",
+  "144278931",
+  "144321150",
+  "144345153",
+  "144321139",
+  "144236107",
+  "144345623",
+  "144254856",
+  "144254859",
+  "144435437",
+  "144345652",
+  "144435439",
+  "144321147",
+  "144254854",
+  "144345662",
+  "144404764",
+  "144269537",
+  "144345158",
+  "144345152",
+  "144269522",
+  "144345642",
+  "144345648",
+  "144345160",
+  "144231222",
+  "144434277",
+  "144345163",
+  "144345649",
+  "144269542",
+  "144261728",
+  "144435451",
+  "144405890",
+  "144269218",
+  "144436785",
+  "144254838",
+  "144551473",
+  "144345675",
+  "144435483",
+  "144404769",
+  "144321556",
+  "144255353",
+  "144288898",
+  "144249652",
+  "144435432",
+  "144254836",
+  "144254672",
+  "144435429",
+  "144552828",
+  "144434286",
+  "144404811",
+  "144254874",
+  "144288903",
+  "144435486",
+  "144345157",
+  "144231276",
+  "144345667",
+  "144321154",
+  "144435431",
+  "144247897",
+  "144269532",
+  "144405884",
+  "144332787",
+  "144404805",
+  "144254869",
+  "144436790",
+  "144512516",
+  "144345172",
+  "144435476",
+  "144254875",
+  "144345627",
+  "144434281",
+  "144345166",
+  "144332789",
+  "144345680",
+  "144435480",
+  "144269540",
+  "144435473",
+  "144511225",
+  "144255088",
+  "144320753",
+  "144254865",
+  "144269206",
+  "144436759",
+  "144255101",
+  "144254695",
+  "144269556",
+  "144254828",
+  "144345165",
+  "144404788",
+  "144436771",
+  "144434291",
+  "144435496",
+  "144405907",
+  "144436753",
+  "144345654",
+  "144436792",
+  "144255072",
+  "144435516",
   "144404803",
-  "144435481",
+  "144434292",
+  "144404737",
+  "144254678",
+  "144438086",
+  "144404736",
+  "144436761",
+  "144255109",
+  "144261980",
+  "144436802",
+  "144435438",
+  "144309909",
+  "144435423",
+  "144321146",
+  "144436772",
+  "144435510",
+  "144404741",
+  "144261981",
+  "144435430",
+  "144404799",
+  "144254866",
+  "144269545",
+  "144345692",
+  "144254883",
+  "144435494",
+  "144255099",
+  "144332788",
+  "144435472",
+  "144435424",
+  "144237760",
+  "144269529",
   "144435477",
   "144255091",
-  "144254827",
-  "144435433",
-  "144434290",
-  "144255095",
-  "144404779",
-  "144436788",
-  "144345661",
-  "144405907",
-  "144321137",
+  "144249648",
+  "144254858",
+  "144269211",
+  "144231230",
+  "144436781",
+  "144278924",
+  "144435526",
+  "144435420",
+  "144346771",
+  "144404781",
+  "144434295",
+  "144551469",
+  "144434279",
+  "144289251",
+  "144320747",
+  "144434297",
+  "144346225",
+  "144254853",
+  "144404802",
+  "144254826",
+  "144404759",
+  "144255076",
+  "144345671",
+  "144254880",
+  "144405904",
+  "144435517",
+  "144269228",
+  "144405894",
+  "144345636",
+  "144231226",
+  "144435447",
+  "144438083",
+  "144404785",
+  "144435457",
+  "144254681",
+  "144435448",
+  "144404774",
+  "144269234",
+  "144255098",
+  "144321151",
+  "144435500",
+  "144254824",
+  "144249568",
+  "144345618",
+  "144321136",
+  "144435427",
+  "144249653",
+  "144404772",
+  "144436760",
+  "144345634",
   "144345638",
-  "144288894",
-  "144269550",
-  "144345626",
-  "144436789",
-  "144255088",
-  "144269523",
-  "144231221",
-  "144404737",
+  "144435492",
+  "144345661",
+  "144404815",
+  "144254810",
+  "144345639",
+  "144255086",
+  "144550120",
+  "144404754",
+  "144435444",
+  "144333201",
+  "144345676",
+  "144278928",
+  "144551471",
+  "144269548",
+  "144438088",
+  "144288896",
+  "144254855",
+  "144231277",
+  "144269216",
+  "144405905",
   "144231212",
-  "144434285",
-  "144345689",
-  "144320752",
+  "144435471",
+  "144254842",
+  "144435509",
+  "144404779",
+  "144435514",
+  "144345631",
+  "144254852",
+  "144404763",
+  "144231215",
+  "144405892",
+  "144254674",
+  "144435442",
+  "144254868",
+  "144269554",
+  "144345688",
+  "144435421",
+  "144254881",
+  "144254882",
+  "144269231",
+  "144436757",
+  "144435505",
+  "144321135",
+  "144404787",
+  "144436773",
+  "144435507",
+  "144249645",
+  "144345691",
+  "144436752",
+  "144321155",
+  "144345164",
+  "144254850",
+  "144254679",
+  "144231214",
+  "144269217",
+  "144269525",
+  "144405903",
+  "144269528",
+  "144345619",
+  "144436765",
+  "144435464",
+  "144404771",
+  "144404761",
+  "144249554",
+  "144254876",
+  "144435479",
+  "144255092",
+  "144278932",
+  "144254845",
+  "144345690",
+  "144434288",
+  "144345161",
+  "144249558",
+  "144345167",
+  "144551454",
+  "144231211",
+  "144249563",
+  "144249559",
+  "144261731",
+  "144436786",
+  "144269207",
+  "144435467",
+  "144404735",
+  "144435466",
+  "144249564",
+  "144551443",
+  "144254840",
+  "144320749",
+  "144236164",
+  "144249650",
+  "144405895",
+  "144435481",
+  "144320755",
+  "144269547",
+  "144321156",
+  "144254878",
+  "144278927",
+  "144236103",
+  "144435462",
+  "144269229",
+  "144550116",
+  "144254867",
+  "144552827",
+  "144404812",
+  "144404783",
+  "144231223",
+  "144320748",
+  "144231225",
+  "144255116",
+  "144435425",
+  "144346774",
+  "144404795",
+  "144404790",
+  "144404753",
+  "144551456",
+  "144288901",
+  "144231216",
+  "144435484",
+  "144345616",
+  "144435491",
+  "144249649",
+  "144254861",
+  "144288893",
+  "144345687",
+  "144321153",
+  "144333200",
+  "144405901",
+  "144404775",
   "144236161",
-  "144249652",
-  "144436801",
-  "144345631"
+  "144435458",
+  "144321145",
+  "144551448",
+  "144345629",
+  "144434278",
+  "144249561",
+  "144435511",
+  "144249556",
+  "144345613",
+  "144550117",
+  "144512522",
+  "144551449",
+  "144269233",
+  "144345162",
+  "144345630",
+  "144254669"
  ]
 }
