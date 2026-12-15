@@ -110,7 +110,7 @@ def load_sec_tickers(session=requests):
     r.raise_for_status()
     by_cik, by_name = {}, {}
     for row in r.json().values():
-        cik, ticker, title = int(row["cik_str"]), row["ticker"], row["title"]
+        cik, ticker, title = int(row["cik_str"]), row["ticker"].replace("-", "."), row["title"]
         by_cik.setdefault(cik, (ticker, title))  # first listed ticker is the main one
         by_name.setdefault(normalize_company(title), ticker)
     return by_cik, by_name

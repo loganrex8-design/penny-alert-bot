@@ -177,3 +177,30 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(config._list("FILING_FORMS", "8-K,6-K"), ["8-K", "6-K"])
             self.assertEqual(config._float("MAX_PRICE", 5), 5.0)
             self.assertEqual(config._str("ALPACA_TRADING_URL", "x"), "x")
+
+
+class AlpacaSymbolTests(unittest.TestCase):
+    def test_drops_invalid_symbols_and_retries(self):
+        import requests
+        from alertbot.alpaca import Alpaca
+        sess = mock.Mock()
+        sess.headers = {}
+        bad = mock.Mock(status_code=400, text='{"message":"code=400, message=invalid symbol: ABCD"}')
+        err = requests.HTTPError(response=bad)
+        calls = []
+
+        def get(url, params=None, timeout=None):
+            calls.append(params["symbols"])
+            if "ABCD" in params["symbols"]:
+                r = mock.Mock(status_code=400, ok=False)
+                r.raise_for_status.side_effect = err
+                return r
+            r = mock.Mock(status_code=200, ok=True)
+            r.json.return_value = {s: {"latestTrade": {"p": 1}} for s in params["symbols"].split(",")}
+            return r
+
+        sess.get.side_effect = get
+        api = Alpaca("k", "s", session=sess)
+        out = api.snapshots(["AAA", "ABCD", "ICR-PA", "BRK.B"])
+        self.assertEqual(sorted(out), ["AAA", "BRK.B"])
+        self.assertNotIn("ICR-PA", ",".join(calls))

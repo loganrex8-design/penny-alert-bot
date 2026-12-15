@@ -1,5 +1,6 @@
 """Small client for Alpaca's free market data (IEX feed)."""
 import logging
+import re
 import time
 from collections import deque
 
@@ -10,6 +11,7 @@ from . import config
 log = logging.getLogger(__name__)
 
 SNAPSHOT_CHUNK = 100  # symbols per request
+VALID_SYMBOL = re.compile(r"^[A-Z]{1,5}(\.[A-Z])?$")
 
 
 class RateLimiter:
@@ -74,12 +76,26 @@ class Alpaca:
         """Return {symbol: snapshot} for many symbols, using the free IEX feed."""
         out = {}
         symbols = list(symbols)
+        # Alpaca rejects a whole request if one symbol is unknown (e.g. preferred shares like "ICR-PA"),
+        # so skip obviously unsupported symbols and drop any others Alpaca names as invalid.
+        symbols = [x for x in symbols if VALID_SYMBOL.match(x)]
         for i in range(0, len(symbols), SNAPSHOT_CHUNK):
             chunk = symbols[i : i + SNAPSHOT_CHUNK]
-            data = self._get(
-                f"{config.ALPACA_DATA_URL}/v2/stocks/snapshots",
-                {"symbols": ",".join(chunk), "feed": "iex"},
-            )
+            data = None
+            while chunk:
+                try:
+                    data = self._get(
+                        f"{config.ALPACA_DATA_URL}/v2/stocks/snapshots",
+                        {"symbols": ",".join(chunk), "feed": "iex"},
+                    )
+                    break
+                except requests.HTTPError as exc:
+                    bad = re.search(r"invalid symbol: ([^\s\"']+)", getattr(exc.response, "text", "") or "")
+                    if not bad or bad.group(1) not in chunk:
+                        raise
+                    chunk = [x for x in chunk if x != bad.group(1)]
+            if data is None:
+                continue
             # Older API versions wrap results in "snapshots"
             if isinstance(data, dict) and "snapshots" in data and isinstance(data["snapshots"], dict):
                 data = data["snapshots"]
