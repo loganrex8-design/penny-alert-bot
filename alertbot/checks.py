@@ -453,9 +453,19 @@ def main(argv):
             else:
                 sys.exit(f"Unknown check: {job}")
             log.info("%s: %d alerts, %d sent", job, len(alerts), post(alerts, state))
-        except Exception:
+            state.setdefault("diag_errors", {}).pop(job, None)
+        except Exception as exc:
             failures += 1
             log.exception("%s check failed", job)
+            # Saved so the problem can be diagnosed from the repository (no secrets are included)
+            detail = f"{type(exc).__name__}: {str(exc)[:300]}"
+            resp = getattr(exc, "response", None)
+            if resp is not None:
+                detail += f" | HTTP {resp.status_code} {resp.url.split('?')[0]} | {resp.text[:300]!r}"
+            state.setdefault("diag_errors", {})[job] = {
+                "when": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "error": detail,
+            }
         save_state(state)  # save after each job so one failure doesn't lose the others' progress
     try:
         prune_notes(state)
