@@ -40,7 +40,7 @@ log = logging.getLogger("checks")
 
 STATE_PATH = os.environ.get("ALERTBOT_STATE", os.path.join("state", "state.json"))
 MAX_SEEN = 3000
-MAX_ALERTS_PER_RUN = 15  # protects your channel from a flood
+MAX_ALERTS_PER_RUN = 6  # protects your channel from a flood (most important first)
 FOOTER = "Signal only, not a prediction. Do your own research."
 
 SEC_FEED = "https://www.sec.gov/cgi-bin/browse-edgar"
@@ -255,11 +255,14 @@ def check_filings(state, api, by_cik, session=requests):
                     url=f["url"],
                     footer=FOOTER,
                     _score=(f["ticker"], "dilution", info[0] if info else None),
+                    _rank=50,
                 )
             )
             continue
         items = [f"**{i}** {IMPORTANT_ITEMS.get(i, '')}".strip() for i in f["items"]]
         flagged = any(i in IMPORTANT_ITEMS for i in f["items"])
+        if not flagged and not (info and (info[1] or 0) >= config.NEWS_MIN_PCT_TODAY):
+            continue  # routine filing on a stock that isn't moving
         alerts.append(
             dict(
                 title=f"📄 ${f['ticker']} filed a {f['form']}" + (" ⭐" if flagged else ""),
@@ -269,6 +272,7 @@ def check_filings(state, api, by_cik, session=requests):
                 url=f["url"],
                 footer=FOOTER,
                 _score=(f["ticker"], "filing", info[0] if info else None),
+                _rank=(30 if flagged else 0) + ((info[1] or 0) if info else 0),
             )
         )
     return alerts
@@ -301,6 +305,10 @@ def check_news(state, api, now=None):
         if not syms:
             continue
         tags = hot_words(f"{a.get('headline', '')} {a.get('summary', '')}")
+        # Only news that matters: a hot keyword, or the stock is already moving today
+        moving = any((prices[x][1] or 0) >= config.NEWS_MIN_PCT_TODAY for x in syms)
+        if not tags and not moving:
+            continue
         alerts.append(
             dict(
                 title=("🔥 " if tags else "📰 ") + " ".join(f"${s}" for s in syms[:5]) + ": " + a.get("headline", ""),
@@ -311,6 +319,7 @@ def check_news(state, api, now=None):
                 url=a.get("url"),
                 footer=f"{a.get('source', '')} · {FOOTER}",
                 _score=(syms[0], "news", prices[syms[0]][0]),
+                _rank=max(prices[x][1] or 0 for x in syms) + (20 if tags else 0),
             )
         )
     return alerts
@@ -393,27 +402,48 @@ def check_contracts(state, api, by_name, session=requests, today=None):
                 url=f"https://www.usaspending.gov/award/{c.get('generated_internal_id', '')}",
                 footer="USAspending.gov data can lag days (DoD: ~90 days). " + FOOTER,
                 _score=(c["ticker"], "contract", info[0] if info else None),
+                _rank=60 if penny else 10,
             )
         )
     return alerts
 
 
 # ----------------------------------------------------------------------------- main
-def post(alerts, state=None):
+def post(alerts, state=None, now=None):
+    """Send the most important alerts first: at most one per stock per day (dilution warnings once per
+    stock per 30 days), MAX_ALERTS_PER_RUN per run and MAX_CHECK_ALERTS_PER_DAY per day. The rest are skipped."""
+    state = state if state is not None else {}
+    today = ny_day(now)
+    if state.get("check_day") != today:
+        state["check_day"], state["check_sent_today"], state["check_alerted"] = today, 0, {}
+    alerted = state["check_alerted"]
+    warned = state.setdefault("dilution_warned", {})
+    dil_cut = ny_day((now or datetime.now(timezone.utc)) - timedelta(days=30))
+    state["dilution_warned"] = warned = {k: v for k, v in warned.items() if v >= dil_cut}
+
     sent = 0
-    for a in alerts[:MAX_ALERTS_PER_RUN]:
+    for a in sorted(alerts, key=lambda x: x.get("_rank", 0), reverse=True):
         score = a.pop("_score", None)
-        ok = discord.send(config.DISCORD_WEBHOOK_URL_CHECKS, **a)
-        sent += ok
-        if ok and score and state is not None:
+        a.pop("_rank", None)
+        if sent >= MAX_ALERTS_PER_RUN or state["check_sent_today"] >= config.MAX_CHECK_ALERTS_PER_DAY:
+            break
+        sym, kind = (score[0], score[1]) if score else (None, None)
+        if sym and kind == "dilution":
+            if sym in warned:
+                continue
+        elif sym and sym in alerted:
+            continue
+        if not discord.send(config.DISCORD_WEBHOOK_URL_CHECKS, **a):
+            continue
+        sent += 1
+        state["check_sent_today"] += 1
+        if sym:
+            if kind == "dilution":
+                warned[sym] = today
+            else:
+                alerted[sym] = kind
+        if score:
             scorecard.record(state.setdefault("scorelog", []), *score)
-    if len(alerts) > MAX_ALERTS_PER_RUN:
-        discord.send(
-            config.DISCORD_WEBHOOK_URL_CHECKS,
-            f"…and {len(alerts) - MAX_ALERTS_PER_RUN} more",
-            "Too many alerts at once. Consider tightening your filters.",
-            color=discord.GREY,
-        )
     return sent
 
 

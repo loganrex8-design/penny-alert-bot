@@ -204,3 +204,43 @@ class AlpacaSymbolTests(unittest.TestCase):
         out = api.snapshots(["AAA", "ABCD", "ICR-PA", "BRK.B"])
         self.assertEqual(sorted(out), ["AAA", "BRK.B"])
         self.assertNotIn("ICR-PA", ",".join(calls))
+
+
+class CheckPostLimitTests(unittest.TestCase):
+    def test_dedupe_rank_and_caps(self):
+        now = datetime(2026, 12, 15, 23, 30, tzinfo=timezone.utc)
+        alerts = [dict(title=f"n{i}", _score=("AAA", "news", 1.0), _rank=i) for i in range(3)]
+        alerts += [dict(title="dil", _score=("BBB", "dilution", 2.0), _rank=50),
+                   dict(title="dil2", _score=("BBB", "dilution", 2.0), _rank=50)]
+        alerts += [dict(title=f"x{i}", _score=(f"S{i}", "news", 1.0), _rank=1) for i in range(10)]
+        state = {}
+        with mock.patch.object(checks.discord, "send", return_value=True) as send:
+            sent = checks.post(alerts, state, now)
+        titles = [c.kwargs["title"] for c in send.call_args_list]
+        self.assertEqual(sent, checks.MAX_ALERTS_PER_RUN)
+        self.assertEqual(titles[0], "dil")          # most important first
+        self.assertEqual(titles.count("dil2"), 0)   # one dilution warning per stock
+        self.assertEqual(sum(t.startswith("n") for t in titles), 1)  # one news alert per stock per day
+        with mock.patch.object(checks.discord, "send", return_value=True) as send:
+            checks.post([dict(title="again", _score=("BBB", "dilution", 2.0))], state, now)
+        send.assert_not_called()
+
+    def test_daily_cap(self):
+        now = datetime(2026, 12, 15, 15, 0, tzinfo=timezone.utc)
+        state = {}
+        with mock.patch.object(checks.config, "MAX_CHECK_ALERTS_PER_DAY", 4), \
+             mock.patch.object(checks.discord, "send", return_value=True) as send:
+            checks.post([dict(title=f"a{i}", _score=(f"S{i}", "news", 1.0)) for i in range(3)], state, now)
+            checks.post([dict(title=f"b{i}", _score=(f"T{i}", "news", 1.0)) for i in range(3)], state, now)
+            self.assertEqual(send.call_count, 4)
+            checks.post([dict(title="c", _score=("U", "news", 1.0))], state, now + timedelta(days=1))
+            self.assertEqual(send.call_count, 5)  # new day resets
+
+    def test_quiet_news_skipped(self):
+        api = mock.Mock()
+        api.snapshots.side_effect = lambda syms: {s: {"latestTrade": {"p": 2.0}, "prevDailyBar": {"c": 2.0}} for s in syms}
+        api.news.return_value = [{"id": 1, "headline": "old", "symbols": ["AAA"]}]
+        state = {}
+        checks.check_news(state, api, T0)
+        api.news.return_value = [{"id": 2, "headline": "Company to present at conference", "symbols": ["QQQ"]}]
+        self.assertEqual(checks.check_news(state, api, T0 + timedelta(minutes=15)), [])

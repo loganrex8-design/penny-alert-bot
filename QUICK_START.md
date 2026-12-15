@@ -22,6 +22,11 @@ It needs a **score of 50 or more**, and at least $25,000 traded on IEX today, so
 
 Examples: +25% on 8x volume scores 70 ✅. +40% on normal volume scores 40 ❌ (no buyers behind it). +30% with news on normal volume scores 59 ✅.
 
+## How news, filing and contract alerts are limited
+- News is only sent if the headline has a hot keyword (contract, FDA, merger, acquisition...) or the stock is already up 5%+ today. Routine filings follow the same rule; important 8-K items always count.
+- One alert per stock per day. Dilution warnings: once per stock per 30 days.
+- At most 6 per check and **20 per day**, most important first (contracts and dilution warnings, then the biggest movers). The rest are skipped, not saved for later.
+
 ## Reading an alert
 - **✅ catalyst** in the title: the same stock had news, an SEC filing or a contract in the last day. The details are in the alert.
 - **No news or filing found yet**: nothing explains the move so far. These moves often fade quickly. News can show up a few minutes later, though.
@@ -70,6 +75,8 @@ Repository → **Settings** → **Secrets and variables** → **Actions** → **
 | `PICK_MIN_PRICE` | `1.00` | No price alerts below this price |
 | `MIN_IEX_DOLLAR_VOLUME` | `25000` | Minimum dollars traded today on IEX |
 | `HALT_MIN_PCT_TODAY` | `10` | Only alert halts on stocks up at least this % |
+| `MAX_CHECK_ALERTS_PER_DAY` | `20` | Most news/filing/contract alerts in one day |
+| `NEWS_MIN_PCT_TODAY` | `5` | News without a hot keyword is only sent if the stock is up this % |
 
 To see the scorecard any time: **Actions** tab → **Weekly alert scorecard** → **Run workflow**.
 

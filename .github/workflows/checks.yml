@@ -43,6 +43,9 @@ jobs:
           CONTRACTS_PENNY_ONLY: ${{ vars.CONTRACTS_PENNY_ONLY }}
           FILING_FORMS: ${{ vars.FILING_FORMS }}
           DILUTION_FORMS: ${{ vars.DILUTION_FORMS }}
+          MAX_CHECK_ALERTS_PER_DAY: ${{ vars.MAX_CHECK_ALERTS_PER_DAY }}
+          NEWS_MIN_PCT_TODAY: ${{ vars.NEWS_MIN_PCT_TODAY }}
+          PICK_MIN_PRICE: ${{ vars.PICK_MIN_PRICE }}
           MODE: ${{ github.event.inputs.mode || 'all' }}
         run: |
           if [ "$MODE" = "test" ]; then

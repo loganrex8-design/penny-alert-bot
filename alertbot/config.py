@@ -113,6 +113,10 @@ NEWS_PENNY_ONLY = _bool("NEWS_PENNY_ONLY", True)
 MIN_CONTRACT_USD = _float("MIN_CONTRACT_USD", 1_000_000)
 CONTRACT_LOOKBACK_DAYS = _int("CONTRACT_LOOKBACK_DAYS", 7)
 CONTRACTS_PENNY_ONLY = _bool("CONTRACTS_PENNY_ONLY", False)
+# News and routine filings are only sent if they have a hot keyword or the stock is up this % today.
+NEWS_MIN_PCT_TODAY = _float("NEWS_MIN_PCT_TODAY", 5)
+# Most news/filing/contract alerts in one day (New York time).
+MAX_CHECK_ALERTS_PER_DAY = _int("MAX_CHECK_ALERTS_PER_DAY", 20)
 # Headlines containing these words get a "🔥 keyword" tag.
 HOT_KEYWORDS = _list(
     "HOT_KEYWORDS",
