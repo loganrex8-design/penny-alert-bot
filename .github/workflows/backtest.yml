@@ -3,7 +3,7 @@ name: Research backtest (no Discord)
 on:
   push:
     branches: [claude/project-thread-hwgmxn]
-    paths: [research/backtest.py, research/run.txt, .github/workflows/backtest.yml]
+    paths: [research/fetch.py, research/run.txt, .github/workflows/backtest.yml]
   workflow_dispatch:
 
 permissions:
@@ -24,15 +24,15 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-          BT_DAYS: "60"
-        run: python research/backtest.py 2>&1 | tee research/out_log.txt
+          BT_DAYS: "120"
+        run: python research/fetch.py 2>&1 | tee research/out_log.txt
       - name: Save results to this branch
         if: always()
         run: |
           mkdir -p research/out && mv research/out_log.txt research/out/log.txt || true
           git config user.name "alert-bot"
           git config user.email "alert-bot@users.noreply.github.com"
-          git add research/out
+          git add research/out research/data
           git diff --cached --quiet && exit 0
           git commit -m "Backtest results [skip ci]"
           git push -q origin HEAD:claude/project-thread-hwgmxn
