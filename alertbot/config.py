@@ -90,7 +90,11 @@ MIN_DAY_VOLUME = _int("MIN_DAY_VOLUME", 20000)
 MIN_SURGE_PCT_TODAY = _float("MIN_SURGE_PCT_TODAY", 5)
 
 # --- Scheduled checks (GitHub Actions) ---------------------------------------
-FILING_FORMS = _list("FILING_FORMS", "8-K,6-K")
+FILING_FORMS = _list("FILING_FORMS", "8-K,6-K,S-1,S-1/A,F-1,S-3,F-3,424B3,424B4,424B5")
+# Forms that usually mean the company is selling new shares (dilution). 8-K Item 3.02 counts too.
+DILUTION_FORMS = _list("DILUTION_FORMS", "S-1,S-1/A,F-1,S-3,F-3,424B3,424B4,424B5")
+# Show alerts for halts of stocks in your price range. Set false to turn halt alerts off.
+HALT_ALERTS = _bool("HALT_ALERTS", True)
 FILINGS_PENNY_ONLY = _bool("FILINGS_PENNY_ONLY", True)
 NEWS_PENNY_ONLY = _bool("NEWS_PENNY_ONLY", True)
 MIN_CONTRACT_USD = _float("MIN_CONTRACT_USD", 1_000_000)

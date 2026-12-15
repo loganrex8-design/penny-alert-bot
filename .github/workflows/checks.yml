@@ -2,9 +2,9 @@ name: Scheduled checks (filings, news, contracts)
 
 on:
   schedule:
-    # Every 15 minutes, Monday-Friday, 11:00-23:45 UTC (about 5 AM - 5:45 PM Winnipeg time in winter).
+    # Every 15 minutes, around the clock (filings and news also arrive before and after market hours).
     # GitHub often starts scheduled runs 5-20 minutes late. That's normal.
-    - cron: "*/15 11-23 * * 1-5"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -42,6 +42,7 @@ jobs:
           MIN_CONTRACT_USD: ${{ vars.MIN_CONTRACT_USD }}
           CONTRACTS_PENNY_ONLY: ${{ vars.CONTRACTS_PENNY_ONLY }}
           FILING_FORMS: ${{ vars.FILING_FORMS }}
+          DILUTION_FORMS: ${{ vars.DILUTION_FORMS }}
           MODE: ${{ github.event.inputs.mode || 'all' }}
         run: |
           if [ "$MODE" = "test" ]; then

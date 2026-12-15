@@ -16,11 +16,25 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 
-from . import config, discord
+from . import config, discord, scorecard
 from .alpaca import Alpaca, in_price_range, last_price, prev_close
+
+NY = ZoneInfo("America/New_York")
+DILUTION_EXPLAINED = {
+    "S-1": "Registering new shares to sell",
+    "S-1/A": "Updated registration of new shares to sell",
+    "F-1": "Registering new shares to sell (foreign company)",
+    "S-3": "Shelf registration: can sell new shares at any time",
+    "F-3": "Shelf registration: can sell new shares at any time (foreign company)",
+    "424B3": "Prospectus: shares being offered/resold",
+    "424B4": "Final prospectus: offering priced",
+    "424B5": "Prospectus supplement: shares being sold now (often from a shelf)",
+    "3.02": "8-K Item 3.02: sold unregistered shares",
+}
 
 log = logging.getLogger("checks")
 
@@ -125,6 +139,35 @@ def hot_words(text):
     return [k for k in config.HOT_KEYWORDS if re.search(r"\b" + re.escape(k.lower()) + r"\b", low)]
 
 
+def ny_day(now=None):
+    return (now or datetime.now(timezone.utc)).astimezone(NY).strftime("%Y-%m-%d")
+
+
+def note_catalyst(state, sym, what, now=None):
+    """Remember that `sym` had news / a filing / a contract today, so price alerts can say 'catalyst confirmed'."""
+    cats = state.setdefault("catalysts", {})
+    lst = cats.setdefault(sym, [])
+    lst.append({"day": ny_day(now), "what": what[:150]})
+    cats[sym] = lst[-5:]
+
+
+def note_dilution(state, sym, what, now=None):
+    state.setdefault("dilution", {})[sym] = {"day": ny_day(now), "what": what}
+
+
+def prune_notes(state, now=None):
+    now = now or datetime.now(timezone.utc)
+    cat_cut = ny_day(now - timedelta(days=4))
+    dil_cut = ny_day(now - timedelta(days=30))
+    cats = {}
+    for sym, lst in state.get("catalysts", {}).items():
+        lst = [c for c in lst if c["day"] >= cat_cut]
+        if lst:
+            cats[sym] = lst
+    state["catalysts"] = cats
+    state["dilution"] = {k: v for k, v in state.get("dilution", {}).items() if v["day"] >= dil_cut}
+
+
 # ----------------------------------------------------------------------------- SEC filings
 def parse_filings_feed(xml_text):
     """Parse the EDGAR 'latest filings' Atom feed into dicts."""
@@ -184,6 +227,11 @@ def check_filings(state, api, by_cik, session=requests):
             seen.add(f["accession"])
             if f["cik"] in by_cik:
                 f["ticker"] = by_cik[f["cik"]][0]
+                f["dilution"] = [x for x in [f["form"]] + f["items"] if x in config.DILUTION_FORMS or x == "3.02"]
+                if f["dilution"]:
+                    note_dilution(state, f["ticker"], DILUTION_EXPLAINED.get(f["dilution"][0], f["dilution"][0]))
+                else:
+                    note_catalyst(state, f["ticker"], f"{f['form']} filing" + (f" (items {', '.join(f['items'])})" if f["items"] else ""))
                 new.append(f)
     state["seen_filings"] = list(seen)
     if first:
@@ -196,6 +244,20 @@ def check_filings(state, api, by_cik, session=requests):
         info = prices.get(f["ticker"])
         if config.FILINGS_PENNY_ONLY and not (info and in_price_range(info[0])):
             continue
+        if f["dilution"]:
+            alerts.append(
+                dict(
+                    title=f"⚠️ ${f['ticker']} dilution risk: filed {f['form']}",
+                    description=f"{f['company']}\n" + "\n".join(DILUTION_EXPLAINED.get(d, d) for d in f["dilution"])
+                    + "\nNew shares often push the price down, especially right after a spike.",
+                    fields=[("Price", price_text(info), True)],
+                    color=discord.ORANGE,
+                    url=f["url"],
+                    footer=FOOTER,
+                    _score=(f["ticker"], "dilution", info[0] if info else None),
+                )
+            )
+            continue
         items = [f"**{i}** {IMPORTANT_ITEMS.get(i, '')}".strip() for i in f["items"]]
         flagged = any(i in IMPORTANT_ITEMS for i in f["items"])
         alerts.append(
@@ -206,6 +268,7 @@ def check_filings(state, api, by_cik, session=requests):
                 color=discord.BLUE,
                 url=f["url"],
                 footer=FOOTER,
+                _score=(f["ticker"], "filing", info[0] if info else None),
             )
         )
     return alerts
@@ -220,6 +283,8 @@ def check_news(state, api, now=None):
     articles = [a for a in api.news(start) if str(a.get("id")) not in seen]
     for a in articles:
         seen.add(str(a.get("id")))
+        for sym in a.get("symbols", []):
+            note_catalyst(state, sym, "News: " + (a.get("headline") or ""), now)
     state["seen_news"] = list(seen)
     # overlap the window a little in case of late-arriving articles; the seen list prevents repeats
     state["news_since"] = (now - timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -245,6 +310,7 @@ def check_news(state, api, now=None):
                 color=discord.PURPLE,
                 url=a.get("url"),
                 footer=f"{a.get('source', '')} · {FOOTER}",
+                _score=(syms[0], "news", prices[syms[0]][0]),
             )
         )
     return alerts
@@ -299,6 +365,7 @@ def check_contracts(state, api, by_name, session=requests, today=None):
         if ticker:
             c["ticker"] = ticker
             matched.append(c)
+            note_catalyst(state, ticker, f"Federal contract ${float(c.get('Award Amount') or 0):,.0f}")
     state["seen_contracts"] = list(seen)
     if first:
         log.info("Contracts: first run, remembered %d awards without alerting", len(seen))
@@ -325,16 +392,21 @@ def check_contracts(state, api, by_name, session=requests, today=None):
                 color=discord.GREEN,
                 url=f"https://www.usaspending.gov/award/{c.get('generated_internal_id', '')}",
                 footer="USAspending.gov data can lag days (DoD: ~90 days). " + FOOTER,
+                _score=(c["ticker"], "contract", info[0] if info else None),
             )
         )
     return alerts
 
 
 # ----------------------------------------------------------------------------- main
-def post(alerts):
+def post(alerts, state=None):
     sent = 0
     for a in alerts[:MAX_ALERTS_PER_RUN]:
-        sent += discord.send(config.DISCORD_WEBHOOK_URL_CHECKS, **a)
+        score = a.pop("_score", None)
+        ok = discord.send(config.DISCORD_WEBHOOK_URL_CHECKS, **a)
+        sent += ok
+        if ok and score and state is not None:
+            scorecard.record(state.setdefault("scorelog", []), *score)
     if len(alerts) > MAX_ALERTS_PER_RUN:
         discord.send(
             config.DISCORD_WEBHOOK_URL_CHECKS,
@@ -380,11 +452,19 @@ def main(argv):
                 alerts = check_contracts(state, api, sec()[1])
             else:
                 sys.exit(f"Unknown check: {job}")
-            log.info("%s: %d alerts, %d sent", job, len(alerts), post(alerts))
+            log.info("%s: %d alerts, %d sent", job, len(alerts), post(alerts, state))
         except Exception:
             failures += 1
             log.exception("%s check failed", job)
         save_state(state)  # save after each job so one failure doesn't lose the others' progress
+    try:
+        prune_notes(state)
+        log_entries = state.setdefault("scorelog", [])
+        pending = scorecard.pending_symbols(log_entries)
+        scorecard.fill(log_entries, api.snapshots(pending) if pending else {})
+        save_state(state)
+    except Exception:
+        log.exception("scorecard update failed")
     if failures == len(jobs):
         sys.exit(1)
 

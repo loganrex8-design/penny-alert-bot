@@ -6,7 +6,15 @@ Everything runs on GitHub's servers. You only use your web browser.
 | Job | How often | Alerts on |
 |---|---|---|
 | **Price scan** | Every 5 minutes during market hours (GitHub can run a few minutes late) | Stocks $0.20 to $5 that cross +15%, +20% or +40% today; jump 8%+ since the last check; or trade unusually heavy volume while rising |
-| **Scheduled checks** | Every 15 minutes, weekdays | New SEC filings (8-K, 6-K), news headlines, new federal contracts won by public companies |
+| **Trading halts** | Every 5 minutes during market hours | A stock in your price range is halted (with the reason) or resumes trading |
+| **Scheduled checks** | Every 15 minutes, around the clock | New SEC filings (8-K, 6-K), **dilution warnings** (S-1, S-3, 424B prospectuses, 8-K Item 3.02), news headlines, new federal contracts won by public companies |
+| **Weekly scorecard** | Fridays after the close | How each alert type actually did: average % change 15 minutes, 1 hour and at the close after the alert, and how often it went up |
+
+## Reading an alert
+- **✅ catalyst** in the title: the same stock had news, an SEC filing or a contract in the last day. The details are in the alert.
+- **No news or filing found yet**: nothing explains the move so far. These moves often fade quickly. News can show up a few minutes later, though.
+- **⚠️ dilution**: the company filed to sell new shares in the last 30 days. New share sales often land right after a spike and push the price down.
+- **⏸️ HALTED / ⏯️ resumes**: the exchange paused trading. **LUDP** means the price moved too fast (very common on penny runners). **T1** means news is pending. Prices can gap hard either way when trading resumes.
 
 ## Your steps
 1. **New Discord webhook.** In Discord: hover your alerts channel → gear icon → **Integrations** → **Webhooks**. Click the old webhook → **Delete Webhook**. Then **New Webhook** → **Copy Webhook URL**.
@@ -44,5 +52,8 @@ Repository → **Settings** → **Secrets and variables** → **Actions** → **
 | `MIN_SURGE_PCT_TODAY` | `5` | ...and the stock up at least this % today |
 | `MIN_CONTRACT_USD` | `1000000` | Smallest government contract to alert on |
 | `CONTRACTS_PENNY_ONLY` | `false` | `true` = only contracts won by stocks in your price range |
+| `HALT_ALERTS` | `true` | `false` turns halt alerts off |
+
+To see the scorecard any time: **Actions** tab → **Weekly alert scorecard** → **Run workflow**.
 
 To pause everything: **Actions** tab → pick a workflow → **⋯** → **Disable workflow**.

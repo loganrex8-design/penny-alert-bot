@@ -39,13 +39,14 @@ jobs:
           VOLUME_SURGE_MULTIPLIER: ${{ vars.VOLUME_SURGE_MULTIPLIER }}
           MIN_DAY_VOLUME: ${{ vars.MIN_DAY_VOLUME }}
           MIN_SURGE_PCT_TODAY: ${{ vars.MIN_SURGE_PCT_TODAY }}
+          HALT_ALERTS: ${{ vars.HALT_ALERTS }}
         run: python -m alertbot.quickscan
       - name: Save what was already alerted on
         if: always()
         run: |
           git config user.name "alert-bot"
           git config user.email "alert-bot@users.noreply.github.com"
-          git add state/quickscan.json
+          git add state/quickscan.json state/scorelog_scan.json
           git diff --cached --quiet && exit 0
           git commit -m "Update scan state [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done

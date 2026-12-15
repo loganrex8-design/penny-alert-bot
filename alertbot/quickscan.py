@@ -14,15 +14,18 @@ import json
 import logging
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
-from . import config, discord
+from . import config, discord, halts, scorecard
 from .alpaca import Alpaca, last_price, prev_close
 from .scanner import FOOTER, parse_ts, scan_snapshots
 
 log = logging.getLogger("quickscan")
 
 STATE_PATH = os.environ.get("ALERTBOT_QUICKSCAN_STATE", os.path.join("state", "quickscan.json"))
+CHECKS_STATE_PATH = os.path.join("state", "state.json")  # read-only here: catalysts + dilution notes
+NY = ZoneInfo("America/New_York")
 SESSION_MINUTES = 390  # 9:30 AM to 4:00 PM Eastern
 MAX_ALERTS_PER_RUN = 20
 QUICK_FOOTER = FOOTER + " Checked every few minutes, not live."
@@ -54,8 +57,11 @@ def session_fraction(clock, now):
 def evaluate(stocks, state, day, fraction):
     """Pure logic. stocks = {sym: (name, snapshot)}. Updates state in place, returns alert dicts."""
     if state.get("day") != day:
+        halts = state.get("halts")
         state.clear()
         state["day"] = day
+        if halts is not None:
+            state["halts"] = halts
     levels_hit = state.setdefault("levels", {})
     surged = set(state.setdefault("surged", []))
     last_prices = state.get("last_prices", {})
@@ -101,7 +107,25 @@ def evaluate(stocks, state, day, fraction):
     return alerts
 
 
-def format_alert(a):
+def context_fields(sym, notes, now=None):
+    """'Catalyst confirmed' and dilution notes for a symbol, from what the scheduled checks found."""
+    now = now or datetime.now(timezone.utc)
+    fields, tags = [], []
+    since = (now.astimezone(NY) - timedelta(days=1)).strftime("%Y-%m-%d")
+    cats = [c for c in (notes.get("catalysts") or {}).get(sym, []) if c.get("day", "") >= since]
+    if cats:
+        tags.append("✅ catalyst")
+        fields.append(("✅ Catalyst confirmed", "\n".join(f"{c['what']} ({c['day']})" for c in cats[-3:]), False))
+    else:
+        fields.append(("Catalyst", "No news or filing found yet. Moves without news often fade fast.", False))
+    dil = (notes.get("dilution") or {}).get(sym)
+    if dil:
+        tags.append("⚠️ dilution")
+        fields.append(("⚠️ Dilution risk", f"{dil['what']} ({dil['day']})", False))
+    return fields, tags
+
+
+def format_alert(a, notes=None, now=None):
     sym = a["symbol"]
     chart = f"https://www.tradingview.com/chart/?symbol={sym}"
     today = f"{a['pct_today']:+.1f}%" if a.get("pct_today") is not None else "n/a"
@@ -114,7 +138,46 @@ def format_alert(a):
     else:
         title, color = f"📊 ${sym} heavy volume ({a['ratio']:.0f}x normal so far today)", discord.ORANGE
         fields.append(("Volume today (IEX)", f"{a['volume']:,.0f}", True))
-    return dict(title=title, description=a.get("name", ""), fields=fields, color=color, url=chart, footer=QUICK_FOOTER)
+    extra, tags = context_fields(sym, notes or {}, now)
+    if tags:
+        title += " · " + " ".join(tags)
+    return dict(title=title, description=a.get("name", ""), fields=fields + extra, color=color, url=chart,
+                footer=QUICK_FOOTER)
+
+
+def format_halt(kind, h, stock, notes=None, now=None):
+    sym = h.get("IssueSymbol")
+    name, snap = stock
+    price, pc = last_price(snap), prev_close(snap)
+    pct = (price - pc) / pc * 100 if price and pc else None
+    reason = halts.reason_text(h.get("ReasonCode"))
+    if kind == "halted":
+        title, color = f"⏸️ ${sym} HALTED ({h.get('ReasonCode') or '?'})", discord.GREY
+    else:
+        title, color = f"⏯️ ${sym} trading resumes", discord.PURPLE
+    fields = [
+        ("Reason", reason, False),
+        ("Last price", f"${price:.4g}" if price else "n/a", True),
+        ("Change today", f"{pct:+.1f}%" if pct is not None else "n/a", True),
+        ("Halted at (ET)", f"{h.get('HaltDate', '')} {h.get('HaltTime', '')}".strip(), True),
+    ]
+    if h.get("PauseThresholdPrice"):
+        fields.append(("Pause price", h["PauseThresholdPrice"], True))
+    if h.get("ResumptionTradeTime"):
+        fields.append(("Resumes (ET)", f"{h.get('ResumptionDate', '')} {h['ResumptionTradeTime']}".strip(), True))
+    extra, tags = context_fields(sym, notes or {}, now)
+    if tags:
+        title += " · " + " ".join(tags)
+    return dict(title=title, description=name, fields=fields + extra, color=color,
+                url=f"https://www.tradingview.com/chart/?symbol={sym}", footer=QUICK_FOOTER)
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
 
 
 def main():
@@ -143,13 +206,41 @@ def main():
             f"${config.MAX_PRICE:.2f} every few minutes.",
             color=discord.GREY,
         )
+    notes = load_json(CHECKS_STATE_PATH, {})
+    score_log = load_json(scorecard.SCAN_LOG, [])
+
+    # Trading halts (Nasdaq feed covers all U.S. exchanges)
+    halt_events = []
+    if config.HALT_ALERTS:
+        try:
+            halt_events = halts.check_halts(halts.fetch_halts(), state, stocks)
+        except Exception:
+            log.exception("Halt feed failed")
+    for kind, h in halt_events[:MAX_ALERTS_PER_RUN]:
+        sym = h["IssueSymbol"]
+        if discord.send(config.DISCORD_WEBHOOK_URL, **format_halt(kind, h, stocks[sym], notes, now)) and kind != "halted":
+            scorecard.record(score_log, sym, "halt_resumed", last_price(stocks[sym][1]), now)
+
     for a in alerts[:MAX_ALERTS_PER_RUN]:
-        discord.send(config.DISCORD_WEBHOOK_URL, **format_alert(a))
+        if discord.send(config.DISCORD_WEBHOOK_URL, **format_alert(a, notes, now)):
+            scorecard.record(score_log, a["symbol"], a["type"], a["price"], now)
     if len(alerts) > MAX_ALERTS_PER_RUN:
         rest = ", ".join(f"${a['symbol']}" for a in alerts[MAX_ALERTS_PER_RUN:][:40])
         discord.send(config.DISCORD_WEBHOOK_URL, f"…and {len(alerts) - MAX_ALERTS_PER_RUN} more", rest, color=discord.GREY)
+
+    # Scorecard: fill in prices 15 min / 1 hour / close after earlier alerts
+    try:
+        snaps = {sym: snap for sym, (_, snap) in stocks.items()}
+        missing = [sym for sym in scorecard.pending_symbols(score_log) if sym not in snaps]
+        if missing:
+            snaps.update(api.snapshots(missing))
+        scorecard.fill(score_log, snaps, now)
+        save_state(score_log, scorecard.SCAN_LOG)
+    except Exception:
+        log.exception("Scorecard update failed")
+
     save_state(state)
-    log.info("Scanned %d stocks, %d alerts", len(stocks), len(alerts))
+    log.info("Scanned %d stocks, %d alerts, %d halt events", len(stocks), len(alerts), len(halt_events))
 
 
 if __name__ == "__main__":
