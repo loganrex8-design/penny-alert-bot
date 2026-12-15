@@ -1,0 +1,377 @@
+"""Scheduled checks, run by GitHub Actions every 15 minutes on weekdays.
+
+  filings   - new SEC 8-K / 6-K filings from small companies (often where contract wins and deals appear first)
+  news      - news headlines that mention a stock in your price range (Alpaca's free news feed)
+  contracts - newly signed U.S. federal contracts (USAspending.gov) won by a publicly traded company
+
+Usage:
+  python -m alertbot.checks all
+  python -m alertbot.checks filings
+  python -m alertbot.checks --test
+"""
+import json
+import logging
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+
+import requests
+
+from . import config, discord
+from .alpaca import Alpaca, in_price_range, last_price, prev_close
+
+log = logging.getLogger("checks")
+
+STATE_PATH = os.environ.get("ALERTBOT_STATE", os.path.join("state", "state.json"))
+MAX_SEEN = 3000
+MAX_ALERTS_PER_RUN = 15  # protects your channel from a flood
+FOOTER = "Signal only, not a prediction. Do your own research."
+
+SEC_FEED = "https://www.sec.gov/cgi-bin/browse-edgar"
+SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
+USASPENDING = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+IMPORTANT_ITEMS = {
+    "1.01": "Material agreement (often contracts, deals)",
+    "1.02": "Agreement terminated",
+    "2.01": "Acquisition or sale completed",
+    "3.01": "Delisting notice / exchange rule issue",
+    "3.02": "Unregistered share sale (possible dilution)",
+    "5.01": "Change in control",
+    "7.01": "Reg FD disclosure (press release)",
+    "8.01": "Other events (often press releases)",
+}
+
+SUFFIXES = {
+    "INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LLC", "LTD", "LIMITED",
+    "PLC", "HOLDINGS", "HOLDING", "GROUP", "THE", "LP", "NV", "SA", "AG", "SE", "DE", "NEW",
+}
+
+
+# ----------------------------------------------------------------------------- state
+def load_state(path=STATE_PATH):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def save_state(state, path=STATE_PATH):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    for key, val in state.items():
+        if isinstance(val, list):
+            state[key] = val[-MAX_SEEN:]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+
+
+def first_run(state, key):
+    """On the very first run of a check we only remember what exists, so you aren't flooded with old items."""
+    return key not in state
+
+
+# ----------------------------------------------------------------------------- helpers
+def normalize_company(name):
+    words = re.sub(r"[^A-Z0-9 ]", " ", (name or "").upper().replace("&", " AND ")).split()
+    while words and words[-1] in SUFFIXES:
+        words.pop()
+    while words and words[0] == "THE":
+        words.pop(0)
+    return " ".join(words)
+
+
+def sec_headers():
+    if not config.SEC_USER_AGENT:
+        raise RuntimeError('SEC_USER_AGENT is not set. Use something like "PennyAlertBot you@example.com".')
+    return {"User-Agent": config.SEC_USER_AGENT, "Accept-Encoding": "gzip, deflate"}
+
+
+def load_sec_tickers(session=requests):
+    """Returns (cik -> (ticker, title), normalized name -> ticker)."""
+    r = session.get(SEC_TICKERS, headers=sec_headers(), timeout=30)
+    r.raise_for_status()
+    by_cik, by_name = {}, {}
+    for row in r.json().values():
+        cik, ticker, title = int(row["cik_str"]), row["ticker"], row["title"]
+        by_cik.setdefault(cik, (ticker, title))  # first listed ticker is the main one
+        by_name.setdefault(normalize_company(title), ticker)
+    return by_cik, by_name
+
+
+def price_info(api, tickers):
+    """{ticker: (price, pct_today)} for tickers Alpaca knows about."""
+    if not tickers or api is None:
+        return {}
+    out = {}
+    for sym, snap in api.snapshots(sorted(set(tickers))).items():
+        p, pc = last_price(snap), prev_close(snap)
+        out[sym] = (p, (p - pc) / pc * 100 if p and pc else None)
+    return out
+
+
+def price_text(info):
+    if not info or info[0] is None:
+        return "n/a"
+    p, pct = info
+    return f"${p:.4g}" + (f" ({pct:+.1f}% today)" if pct is not None else "")
+
+
+def hot_words(text):
+    low = (text or "").lower()
+    return [k for k in config.HOT_KEYWORDS if re.search(r"\b" + re.escape(k.lower()) + r"\b", low)]
+
+
+# ----------------------------------------------------------------------------- SEC filings
+def parse_filings_feed(xml_text):
+    """Parse the EDGAR 'latest filings' Atom feed into dicts."""
+    root = ET.fromstring(xml_text)
+    out = []
+    for e in root.findall(f"{ATOM}entry"):
+        title = (e.findtext(f"{ATOM}title") or "").strip()
+        m = re.match(r"(?P<form>[^ ]+) - (?P<name>.+?) \((?P<cik>\d{6,10})\) \((?P<role>[^)]+)\)", title)
+        if not m or m.group("role").lower() not in ("filer", "subject"):
+            continue
+        summary = e.findtext(f"{ATOM}summary") or ""
+        acc = re.search(r"AccNo:\s*</b>\s*([\d-]+)|AccNo:\s*([\d-]+)", summary)
+        eid = e.findtext(f"{ATOM}id") or ""
+        accession = (acc.group(1) or acc.group(2)) if acc else eid.split("=")[-1]
+        link = e.find(f"{ATOM}link")
+        out.append(
+            {
+                "form": m.group("form"),
+                "company": m.group("name"),
+                "cik": int(m.group("cik")),
+                "accession": accession,
+                "items": sorted(set(re.findall(r"Item (\d\.\d\d)", summary))),
+                "url": link.get("href") if link is not None else "",
+                "updated": e.findtext(f"{ATOM}updated") or "",
+            }
+        )
+    return out
+
+
+def check_filings(state, api, by_cik, session=requests):
+    first = first_run(state, "seen_filings")
+    seen = set(state.get("seen_filings", []))
+    new = []
+    for form in config.FILING_FORMS:
+        params = {"action": "getcurrent", "type": form, "owner": "include", "count": 100, "output": "atom"}
+        r = session.get(SEC_FEED, params=params, headers=sec_headers(), timeout=30)
+        r.raise_for_status()
+        for f in parse_filings_feed(r.text):
+            if f["accession"] in seen or f["form"] != form:
+                continue
+            seen.add(f["accession"])
+            if f["cik"] in by_cik:
+                f["ticker"] = by_cik[f["cik"]][0]
+                new.append(f)
+    state["seen_filings"] = list(seen)
+    if first:
+        log.info("Filings: first run, remembered %d existing filings without alerting", len(seen))
+        return []
+
+    prices = price_info(api, [f["ticker"] for f in new])
+    alerts = []
+    for f in new:
+        info = prices.get(f["ticker"])
+        if config.FILINGS_PENNY_ONLY and not (info and in_price_range(info[0])):
+            continue
+        items = [f"**{i}** {IMPORTANT_ITEMS.get(i, '')}".strip() for i in f["items"]]
+        flagged = any(i in IMPORTANT_ITEMS for i in f["items"])
+        alerts.append(
+            dict(
+                title=f"📄 ${f['ticker']} filed a {f['form']}" + (" ⭐" if flagged else ""),
+                description=f["company"],
+                fields=[("Price", price_text(info), True), ("Items", "\n".join(items) or "see filing", False)],
+                color=discord.BLUE,
+                url=f["url"],
+                footer=FOOTER,
+            )
+        )
+    return alerts
+
+
+# ----------------------------------------------------------------------------- news
+def check_news(state, api, now=None):
+    now = now or datetime.now(timezone.utc)
+    first = first_run(state, "seen_news")
+    seen = set(str(x) for x in state.get("seen_news", []))
+    start = state.get("news_since") or (now - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    articles = [a for a in api.news(start) if str(a.get("id")) not in seen]
+    for a in articles:
+        seen.add(str(a.get("id")))
+    state["seen_news"] = list(seen)
+    # overlap the window a little in case of late-arriving articles; the seen list prevents repeats
+    state["news_since"] = (now - timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if first:
+        log.info("News: first run, remembered %d articles without alerting", len(articles))
+        return []
+
+    prices = price_info(api, [s for a in articles for s in a.get("symbols", [])])
+    alerts = []
+    for a in reversed(articles):  # oldest first
+        syms = [s for s in a.get("symbols", []) if s in prices]
+        if config.NEWS_PENNY_ONLY:
+            syms = [s for s in syms if in_price_range(prices[s][0])]
+        if not syms:
+            continue
+        tags = hot_words(f"{a.get('headline', '')} {a.get('summary', '')}")
+        alerts.append(
+            dict(
+                title=("🔥 " if tags else "📰 ") + " ".join(f"${s}" for s in syms[:5]) + ": " + a.get("headline", ""),
+                description=(a.get("summary") or "")[:500],
+                fields=[(f"${s}", price_text(prices.get(s)), True) for s in syms[:5]]
+                + ([("Keywords", ", ".join(tags), False)] if tags else []),
+                color=discord.PURPLE,
+                url=a.get("url"),
+                footer=f"{a.get('source', '')} · {FOOTER}",
+            )
+        )
+    return alerts
+
+
+# ----------------------------------------------------------------------------- government contracts
+def fetch_new_contracts(today=None, session=requests):
+    today = today or date.today()
+    body = {
+        "filters": {
+            "award_type_codes": ["A", "B", "C", "D"],  # contracts, purchase orders, delivery orders
+            "time_period": [
+                {
+                    "start_date": (today - timedelta(days=config.CONTRACT_LOOKBACK_DAYS)).isoformat(),
+                    "end_date": today.isoformat(),
+                    "date_type": "new_awards_only",
+                }
+            ],
+            "award_amounts": [{"lower_bound": config.MIN_CONTRACT_USD}],
+        },
+        "fields": [
+            "Award ID", "Recipient Name", "Award Amount", "Awarding Agency",
+            "Description", "Start Date", "generated_internal_id",
+        ],
+        "sort": "Award Amount",
+        "order": "desc",
+        "limit": 100,
+        "page": 1,
+    }
+    results = []
+    for page in range(1, 6):
+        body["page"] = page
+        r = session.post(USASPENDING, json=body, timeout=60)
+        r.raise_for_status()
+        data = r.json()
+        results.extend(data.get("results", []))
+        if not (data.get("page_metadata") or {}).get("hasNext"):
+            break
+    return results
+
+
+def check_contracts(state, api, by_name, session=requests, today=None):
+    first = first_run(state, "seen_contracts")
+    seen = set(state.get("seen_contracts", []))
+    matched = []
+    for c in fetch_new_contracts(today, session):
+        cid = c.get("generated_internal_id") or c.get("Award ID")
+        if not cid or cid in seen:
+            continue
+        seen.add(cid)
+        ticker = by_name.get(normalize_company(c.get("Recipient Name")))
+        if ticker:
+            c["ticker"] = ticker
+            matched.append(c)
+    state["seen_contracts"] = list(seen)
+    if first:
+        log.info("Contracts: first run, remembered %d awards without alerting", len(seen))
+        return []
+
+    prices = price_info(api, [c["ticker"] for c in matched])
+    alerts = []
+    for c in matched:
+        info = prices.get(c["ticker"])
+        penny = bool(info and in_price_range(info[0]))
+        if config.CONTRACTS_PENNY_ONLY and not penny:
+            continue
+        amount = float(c.get("Award Amount") or 0)
+        alerts.append(
+            dict(
+                title=f"🏛️ ${c['ticker']} won a ${amount:,.0f} federal contract" + (" (small cap)" if penny else ""),
+                description=(c.get("Description") or "")[:500],
+                fields=[
+                    ("Recipient", c.get("Recipient Name", ""), True),
+                    ("Agency", c.get("Awarding Agency", ""), True),
+                    ("Start date", c.get("Start Date", ""), True),
+                    ("Price", price_text(info), True),
+                ],
+                color=discord.GREEN,
+                url=f"https://www.usaspending.gov/award/{c.get('generated_internal_id', '')}",
+                footer="USAspending.gov data can lag days (DoD: ~90 days). " + FOOTER,
+            )
+        )
+    return alerts
+
+
+# ----------------------------------------------------------------------------- main
+def post(alerts):
+    sent = 0
+    for a in alerts[:MAX_ALERTS_PER_RUN]:
+        sent += discord.send(config.DISCORD_WEBHOOK_URL_CHECKS, **a)
+    if len(alerts) > MAX_ALERTS_PER_RUN:
+        discord.send(
+            config.DISCORD_WEBHOOK_URL_CHECKS,
+            f"…and {len(alerts) - MAX_ALERTS_PER_RUN} more",
+            "Too many alerts at once. Consider tightening your filters.",
+            color=discord.GREY,
+        )
+    return sent
+
+
+def main(argv):
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    if not config.DISCORD_WEBHOOK_URL_CHECKS:
+        sys.exit("DISCORD_WEBHOOK_URL is not set. Add it as a GitHub secret (see the setup guide).")
+    if "--test" in argv:
+        ok = discord.send(
+            config.DISCORD_WEBHOOK_URL_CHECKS,
+            "✅ Scheduled checks test message",
+            "If you can read this, GitHub Actions can post to this channel.",
+            color=discord.GREEN,
+        )
+        sys.exit(0 if ok else 1)
+
+    which = argv[0] if argv else "all"
+    jobs = ["filings", "news", "contracts"] if which == "all" else [which]
+    state = load_state()
+    api = Alpaca()
+    sec_cache = {}
+    failures = 0
+
+    def sec():
+        if not sec_cache:
+            sec_cache["by_cik"], sec_cache["by_name"] = load_sec_tickers()
+        return sec_cache["by_cik"], sec_cache["by_name"]
+
+    for job in jobs:
+        try:
+            if job == "filings":
+                alerts = check_filings(state, api, sec()[0])
+            elif job == "news":
+                alerts = check_news(state, api)
+            elif job == "contracts":
+                alerts = check_contracts(state, api, sec()[1])
+            else:
+                sys.exit(f"Unknown check: {job}")
+            log.info("%s: %d alerts, %d sent", job, len(alerts), post(alerts))
+        except Exception:
+            failures += 1
+            log.exception("%s check failed", job)
+        save_state(state)  # save after each job so one failure doesn't lose the others' progress
+    if failures == len(jobs):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

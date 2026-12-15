@@ -1,0 +1,61 @@
+name: Scheduled checks (filings, news, contracts)
+
+on:
+  schedule:
+    # Every 15 minutes, Monday-Friday, 11:00-23:45 UTC (about 5 AM - 5:45 PM Winnipeg time in winter).
+    # GitHub often starts scheduled runs 5-20 minutes late. That's normal.
+    - cron: "*/15 11-23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to run: all, filings, news, contracts, or test"
+        default: "test"
+
+permissions:
+  contents: write   # lets the workflow save state/state.json (what it has already alerted on)
+
+concurrency:
+  group: checks
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run checks
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_CHECKS: ${{ secrets.DISCORD_WEBHOOK_URL_CHECKS }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          # Optional settings: add them under Settings > Secrets and variables > Actions > Variables
+          MAX_PRICE: ${{ vars.MAX_PRICE }}
+          MIN_PRICE: ${{ vars.MIN_PRICE }}
+          MIN_CONTRACT_USD: ${{ vars.MIN_CONTRACT_USD }}
+          CONTRACTS_PENNY_ONLY: ${{ vars.CONTRACTS_PENNY_ONLY }}
+          FILING_FORMS: ${{ vars.FILING_FORMS }}
+          MODE: ${{ github.event.inputs.mode || 'all' }}
+        run: |
+          if [ "$MODE" = "test" ]; then
+            python -m alertbot.checks --test
+          else
+            python -m alertbot.checks "$MODE"
+          fi
+      - name: Save what was already alerted on
+        if: always()
+        run: |
+          git config user.name "alert-bot"
+          git config user.email "alert-bot@users.noreply.github.com"
+          git add state/state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update alert state [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1

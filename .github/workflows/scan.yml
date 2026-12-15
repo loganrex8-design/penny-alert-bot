@@ -1,0 +1,52 @@
+name: Price scan (every 5 minutes)
+
+on:
+  schedule:
+    # Every 5 minutes, Monday-Friday, 13:00-21:55 UTC. That covers market hours (9:30 AM - 4 PM New York time)
+    # in both winter and summer. Runs outside market hours stop right away.
+    # GitHub often starts scheduled runs a few minutes late, and sometimes skips some when it's busy.
+    - cron: "*/5 13-21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # lets the workflow save state/quickscan.json
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Scan prices
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          # Optional settings: Settings > Secrets and variables > Actions > Variables
+          MIN_PRICE: ${{ vars.MIN_PRICE }}
+          MAX_PRICE: ${{ vars.MAX_PRICE }}
+          PCT_CHANGE_LEVELS: ${{ vars.PCT_CHANGE_LEVELS }}
+          JUMP_PCT_SINCE_LAST: ${{ vars.JUMP_PCT_SINCE_LAST }}
+          VOLUME_SURGE_MULTIPLIER: ${{ vars.VOLUME_SURGE_MULTIPLIER }}
+          MIN_DAY_VOLUME: ${{ vars.MIN_DAY_VOLUME }}
+          MIN_SURGE_PCT_TODAY: ${{ vars.MIN_SURGE_PCT_TODAY }}
+        run: python -m alertbot.quickscan
+      - name: Save what was already alerted on
+        if: always()
+        run: |
+          git config user.name "alert-bot"
+          git config user.email "alert-bot@users.noreply.github.com"
+          git add state/quickscan.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update scan state [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1
