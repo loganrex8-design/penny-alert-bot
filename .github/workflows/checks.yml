@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "What to run: all, filings, news, contracts, or test"
-        default: "test"
+        description: "What to run: all, filings, news, contracts, or test (sends a test message)"
+        default: "all"
 
 permissions:
   contents: write   # lets the workflow save state/state.json (what it has already alerted on)

@@ -33,7 +33,7 @@ This token can **only** start workflows in this one repository. It can't read yo
    - **URL:** `https://api.github.com/repos/loganrex8-design/penny-alert-bot/actions/workflows/checks.yml/dispatches`
    - **Execution schedule:** every 15 minutes, every day, all hours.
    - **Advanced:** same method and three headers as above.
-   - **Request body:** `{"ref":"main","inputs":{"mode":"all"}}`
+   - **Request body:** `{"ref":"main"}` (the same as the price scan job)
    - Click **Create**.
 
 ## Step 3. Check it works

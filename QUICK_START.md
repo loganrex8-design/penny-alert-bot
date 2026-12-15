@@ -28,7 +28,7 @@ Everything runs on GitHub's servers. You only use your web browser.
    | `ALPACA_API_SECRET` | your Alpaca Secret Key |
    | `SEC_USER_AGENT` | a name plus your email, like `PennyAlertBot you@gmail.com` (the SEC requires this) |
 
-4. **Test it.** Repository → **Actions** tab → **Scheduled checks** → **Run workflow** (leave "test") → green **Run workflow**. A "✅ test message" should appear in Discord within a minute or two.
+4. **Test it.** Repository → **Actions** tab → **Scheduled checks** → **Run workflow**, change `all` to `test` → green **Run workflow**. A "✅ test message" should appear in Discord within a minute or two.
 
 That's it. Everything else runs on its own.
 
