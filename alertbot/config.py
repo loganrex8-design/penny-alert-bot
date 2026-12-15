@@ -25,7 +25,7 @@ _load_dotenv(os.environ.get("ALERTBOT_ENV_FILE", ".env"))
 
 
 def _str(name, default=""):
-    return os.environ.get(name, default).strip()
+    return os.environ.get(name, "").strip() or default
 
 
 def _float(name, default):
@@ -46,7 +46,8 @@ def _bool(name, default):
 
 
 def _list(name, default):
-    raw = _str(name, default)
+    # An empty value (e.g. an unset GitHub variable) means "use the default"
+    raw = _str(name) or default
     return [x.strip() for x in raw.split(",") if x.strip()]
 
 

@@ -168,3 +168,12 @@ class QuickScanStateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConfigTests(unittest.TestCase):
+    def test_empty_env_uses_default(self):
+        from alertbot import config
+        with mock.patch.dict(os.environ, {"FILING_FORMS": "", "MAX_PRICE": ""}):
+            self.assertEqual(config._list("FILING_FORMS", "8-K,6-K"), ["8-K", "6-K"])
+            self.assertEqual(config._float("MAX_PRICE", 5), 5.0)
+            self.assertEqual(config._str("ALPACA_TRADING_URL", "x"), "x")
