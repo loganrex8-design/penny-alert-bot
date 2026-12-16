@@ -3,7 +3,7 @@ name: Research backtest (no Discord)
 on:
   push:
     branches: [claude/project-thread-hwgmxn]
-    paths: [research/fetch.py, research/daily.py, research/sec.py, research/run.txt, .github/workflows/backtest.yml]
+    paths: [research/fetch.py, research/daily.py, research/sec.py, research/contracts.py, research/run.txt, .github/workflows/backtest.yml]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           BT_DAYS: "120"
-        run: python research/sec.py 2>&1 | tee research/out_log.txt
+        run: python research/contracts.py 2>&1 | tee research/out_log.txt
       - name: Save results to this branch
         if: always()
         run: |
