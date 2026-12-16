@@ -32,7 +32,7 @@ jobs:
           mkdir -p research/out && mv research/out_log.txt research/out/log.txt || true
           git config user.name "alert-bot"
           git config user.email "alert-bot@users.noreply.github.com"
-          git add research/out research/data
+          ls -la research/data; git add -f research/out research/data
           git diff --cached --quiet && exit 0
           git commit -m "Backtest results [skip ci]"
           git push -q origin HEAD:claude/project-thread-hwgmxn
