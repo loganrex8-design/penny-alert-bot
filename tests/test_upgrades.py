@@ -226,7 +226,7 @@ class CheckPostLimitTests(unittest.TestCase):
         send.assert_not_called()
 
     def test_daily_cap(self):
-        now = datetime(2026, 12, 15, 15, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 15, 21, 30, tzinfo=timezone.utc)  # after the close: full budget
         state = {}
         with mock.patch.object(checks.config, "MAX_CHECK_ALERTS_PER_DAY", 4), \
              mock.patch.object(checks.discord, "send", return_value=True) as send:
@@ -235,6 +235,11 @@ class CheckPostLimitTests(unittest.TestCase):
             self.assertEqual(send.call_count, 4)
             checks.post([dict(title="c", _score=("U", "news", 1.0))], state, now + timedelta(days=1))
             self.assertEqual(send.call_count, 5)  # new day resets
+
+    def test_allowance_paced(self):
+        with mock.patch.object(checks.config, "MAX_CHECK_ALERTS_PER_DAY", 20):
+            self.assertEqual(checks.daily_allowance(datetime(2026, 12, 16, 11, 0, tzinfo=timezone.utc)), 8)
+            self.assertEqual(checks.daily_allowance(datetime(2026, 12, 16, 21, 0, tzinfo=timezone.utc)), 20)
 
     def test_quiet_news_skipped(self):
         api = mock.Mock()

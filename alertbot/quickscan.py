@@ -129,7 +129,9 @@ def evaluate(stocks, state, day, fraction, notes=None, now=None):
         })
 
     candidates.sort(key=lambda a: a["score"], reverse=True)
-    picks = candidates[: max(0, config.MAX_PRICE_ALERTS_PER_DAY - sent_today)]
+    # Pace the daily budget so the open doesn't use it all: 30% available at the open, 100% by the close
+    allowed = math.ceil(config.MAX_PRICE_ALERTS_PER_DAY * (0.3 + 0.7 * fraction))
+    picks = candidates[: max(0, min(allowed, config.MAX_PRICE_ALERTS_PER_DAY) - sent_today)]
     for a in picks:
         if a["follow_up"]:
             followed.add(a["symbol"])

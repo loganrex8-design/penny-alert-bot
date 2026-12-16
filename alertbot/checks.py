@@ -11,6 +11,7 @@ Usage:
 """
 import json
 import logging
+import math
 import os
 import re
 import sys
@@ -409,6 +410,15 @@ def check_contracts(state, api, by_name, session=requests, today=None):
 
 
 # ----------------------------------------------------------------------------- main
+def daily_allowance(now=None):
+    """Pace the day's budget so overnight news can't use it all: 40% before the 9:30 AM New York open,
+    then rising evenly to 100% at the 4 PM close."""
+    ny = (now or datetime.now(timezone.utc)).astimezone(NY)
+    minutes = ny.hour * 60 + ny.minute
+    frac = min(1.0, max(0.0, (minutes - 570) / 390))
+    return math.ceil(config.MAX_CHECK_ALERTS_PER_DAY * (0.4 + 0.6 * frac))
+
+
 def post(alerts, state=None, now=None):
     """Send the most important alerts first: at most one per stock per day (dilution warnings once per
     stock per 30 days), MAX_ALERTS_PER_RUN per run and MAX_CHECK_ALERTS_PER_DAY per day. The rest are skipped."""
@@ -425,7 +435,7 @@ def post(alerts, state=None, now=None):
     for a in sorted(alerts, key=lambda x: x.get("_rank", 0), reverse=True):
         score = a.pop("_score", None)
         a.pop("_rank", None)
-        if sent >= MAX_ALERTS_PER_RUN or state["check_sent_today"] >= config.MAX_CHECK_ALERTS_PER_DAY:
+        if sent >= MAX_ALERTS_PER_RUN or state["check_sent_today"] >= daily_allowance(now):
             break
         sym, kind = (score[0], score[1]) if score else (None, None)
         if sym and kind == "dilution":

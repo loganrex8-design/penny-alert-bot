@@ -49,11 +49,18 @@ class QuickScanTests(unittest.TestCase):
         with unittest.mock.patch.object(quickscan.config, "MAX_PRICE_ALERTS_PER_DAY", 3):
             st = {}
             stocks = {f"S{i}": (f"S{i}", s(1.2 + i / 100, vol=400000)) for i in range(5)}
-            a = quickscan.evaluate(stocks, st, "d", 0.5)
+            a = quickscan.evaluate(stocks, st, "d", 1.0)
             self.assertEqual([x["symbol"] for x in a], ["S4", "S3", "S2"])  # best scores first
             more = {f"T{i}": (f"T{i}", s(1.5, vol=900000)) for i in range(3)}
-            self.assertEqual(quickscan.evaluate(more, st, "d", 0.5), [])
-            self.assertEqual(len(quickscan.evaluate(more, st, "d2", 0.5)), 3)  # new day resets
+            self.assertEqual(quickscan.evaluate(more, st, "d", 1.0), [])
+            self.assertEqual(len(quickscan.evaluate(more, st, "d2", 1.0)), 3)  # new day resets
+
+    def test_budget_paced_from_the_open(self):
+        with unittest.mock.patch.object(quickscan.config, "MAX_PRICE_ALERTS_PER_DAY", 20):
+            st = {}
+            stocks = {f"S{i}": (f"S{i}", s(1.3, vol=4000000)) for i in range(30)}
+            self.assertEqual(len(quickscan.evaluate(stocks, st, "d", 0.05)), 7)   # ~30% at the open
+            self.assertEqual(len(quickscan.evaluate(stocks, st, "d", 1.0)), 13)  # the rest later
 
     def test_session_fraction(self):
         now = datetime(2026, 12, 14, 17, 45, tzinfo=timezone.utc)  # 12:45 ET

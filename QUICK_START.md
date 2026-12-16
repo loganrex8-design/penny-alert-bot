@@ -18,14 +18,14 @@ Every 5 minutes, each stock priced $1 to $5 that's up at least 15% today (or 8%+
 - **+25 points** if it had news, an SEC filing or a contract in the last day
 - **−30 points** if it filed to sell new shares in the last 30 days
 
-It needs a **score of 50 or more**, and at least $25,000 traded on IEX today, so you can get in and out. You get **one alert per stock per day**, plus one "🔁 still running" follow-up if it later passes +40%. The bot stops at **20 price alerts a day**, and sends the best scores first. Halt alerts are only sent for stocks that are up 10%+ today. Leveraged ETFs and funds are skipped.
+It needs a **score of 50 or more**, and at least $25,000 traded on IEX today, so you can get in and out. You get **one alert per stock per day**, plus one "🔁 still running" follow-up if it later passes +40%. The bot stops at **20 price alerts a day**, and sends the best scores first. The budget is paced: about 6 are available at the open, and the rest open up gradually through the day, so late runners still get through. Halt alerts are only sent for stocks that are up 10%+ today. Leveraged ETFs and funds are skipped.
 
 Examples: +25% on 8x volume scores 70 ✅. +40% on normal volume scores 40 ❌ (no buyers behind it). +30% with news on normal volume scores 59 ✅.
 
 ## How news, filing and contract alerts are limited
 - News is only sent if the headline has a hot keyword (contract, FDA, merger, acquisition...) or the stock is already up 5%+ today. Routine filings follow the same rule; important 8-K items always count.
 - One alert per stock per day. Dilution warnings: once per stock per 30 days.
-- At most 6 per check and **20 per day**, most important first (contracts and dilution warnings, then the biggest movers). The rest are skipped, not saved for later.
+- At most 6 per check and **20 per day** (only 8 before the 9:30 AM New York open, so overnight news can't use up the day), most important first (contracts and dilution warnings, then the biggest movers). The rest are skipped, not saved for later.
 
 ## Reading an alert
 - **✅ catalyst** in the title: the same stock had news, an SEC filing or a contract in the last day. The details are in the alert.
