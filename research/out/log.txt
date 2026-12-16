@@ -1,1 +1,13 @@
-2200 2194
+INFO:root:2025-12-21..2026-01-19: 1707 awards, 137 matched
+INFO:root:2026-01-20..2026-02-18: 2493 awards, 218 matched
+INFO:root:2026-02-19..2026-03-20: 2896 awards, 217 matched
+INFO:root:2026-03-21..2026-04-19: 3057 awards, 223 matched
+INFO:root:2026-04-20..2026-05-19: 3097 awards, 228 matched
+INFO:root:2026-05-20..2026-06-18: 3211 awards, 247 matched
+INFO:root:2026-06-19..2026-07-18: 2994 awards, 192 matched
+INFO:root:2026-07-19..2026-08-17: 3502 awards, 214 matched
+INFO:root:2026-08-18..2026-09-16: 3438 awards, 179 matched
+INFO:root:2026-09-17..2026-10-16: 3085 awards, 144 matched
+INFO:root:2026-10-17..2026-11-15: 504 awards, 20 matched
+INFO:root:2026-11-16..2026-12-15: 579 awards, 30 matched
+INFO:root:done 2049 rows
